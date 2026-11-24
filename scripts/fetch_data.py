@@ -68,7 +68,8 @@ def main(ids: list[str]) -> None:
                 sys.exit(f"HASH MISMATCH for {iid}/{name}: expected {expected}, got {digest}")
             entry[name] = digest
             print(f"{iid}/{name}  {dst.stat().st_size / 1e6:8.2f} MB  sha256={digest[:12]}")
-    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n")
+    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(manifest, indent=2) + "\n")
 
 
 if __name__ == "__main__":
