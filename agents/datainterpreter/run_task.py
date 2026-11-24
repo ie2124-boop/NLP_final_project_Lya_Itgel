@@ -77,9 +77,6 @@ async def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     llm_cfg = write_metagpt_config()
 
-    # Import after config is written: MetaGPT loads config at import time.
-    from metagpt.roles.di.data_interpreter import DataInterpreter
-
     transcript = {
         "agent": "datainterpreter",
         "run_id": task.get("run_id"),
@@ -89,7 +86,16 @@ async def main() -> int:
         "error": None,
     }
     t0 = time.time()
-    di = DataInterpreter()  # upstream defaults: plan_and_act, no tools
+    try:
+        # Import after config is written: MetaGPT loads config at import time.
+        from metagpt.roles.di.data_interpreter import DataInterpreter
+
+        di = DataInterpreter()  # upstream defaults: plan_and_act, no tools
+    except Exception as e:
+        transcript["error"] = {"type": type(e).__name__, "message": str(e), "traceback": traceback.format_exc(),
+                               "stage": "startup"}
+        (OUT / "transcript.json").write_text(json.dumps(transcript, indent=2, ensure_ascii=False), encoding="utf-8")
+        return 1
     try:
         for i, prompt in enumerate(task["turns"]):
             ts = time.time()
