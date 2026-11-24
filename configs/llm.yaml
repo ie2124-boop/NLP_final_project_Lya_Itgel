@@ -1,0 +1,18 @@
+# Shared LLM backbone — identical for all three agents.
+# DeepSeek's native API now serves V4 under `deepseek-chat`, so we pin V3.2
+# through OpenRouter. The API key is NOT stored here; it comes from .env.
+provider: openrouter
+base_url: https://openrouter.ai/api/v1
+model: deepseek/deepseek-v3.2
+api_key_env: OPENROUTER_API_KEY
+
+# Fallback (only if OpenRouter stops serving V3.2). Switching invalidates
+# comparisons with runs made on the primary endpoint.
+fallback:
+  provider: nvidia
+  base_url: https://integrate.api.nvidia.com/v1
+  model: deepseek-ai/deepseek-v3.2   # TODO verify exact id before use
+  api_key_env: NVIDIA_API_KEY
+
+# Sampling: keep agents' own defaults unless an agent hard-codes something
+# different; record whatever each agent actually sends in the transcript.
