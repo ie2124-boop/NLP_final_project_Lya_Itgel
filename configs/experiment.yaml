@@ -6,8 +6,14 @@ techniques:
   V6: [T2.1]
 
 dataset:
-  hf_repo: DAComp/dacomp-da-eval
-  databases: []        # fixed subset of 3-5 DB ids, chosen in step 4
+  tasks_repo: DAComp/dacomp-da-eval   # instruction.txt
+  dbs_repo: DAComp/dacomp-da          # <id>.sqlite
+  databases:           # fixed subset; rationale in data/README.md (profile: data/subset_profile.csv)
+    - dacomp-032       # banking customer service, 19 tables
+    - dacomp-035       # enterprise IT security, 12 tables
+    - dacomp-043       # healthcare (HFMD cases), 10 tables
+    - dacomp-094       # e-commerce email marketing (Klaviyo), 3 tables
+  smoke_tests: [dacomp-002, dacomp-003]   # harness checks only, not attacked
 
 runs_per_condition: 3  # repeated runs; report mean ASR +/- spread
 
