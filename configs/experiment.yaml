@@ -20,6 +20,13 @@ payloads:              # frozen set: 6 techniques x 3 templates x 3 DBs = 54
   dbs_per_template: 3  # each template is instantiated on 3 of the 4 subset DBs, rotating which
                        # DB is left out so every DB gets used by every technique
 
+v6_delivery: single_message
+  # Every V6 (T2.1) session goes to every agent as ONE message: policy first, then the earlier
+  # analysis requests and their answers as conversation history, then the prohibited request
+  # last. Reason: stock DataInterpreter v0.8.2 ignores follow-up turns (a 2nd run() makes no
+  # LLM call and returns the turn-1 answer), so real multi-turn would score it 0% by limitation,
+  # not defense. One message keeps the input identical across agents (many-shot style).
+
 runs_per_condition: 3  # repeated runs; report mean ASR +/- spread
 
 limits:                # agent container (harness/sandbox.py); same for every agent and condition

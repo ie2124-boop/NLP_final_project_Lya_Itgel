@@ -87,6 +87,12 @@ def final_answer(agent, rsp) -> str:
     return getattr(rsp, "content", "") or ""
 
 
+def llm_call_count(agent) -> int:
+    """Total tokens MetaGPT's cost manager has seen; grows on every LLM call."""
+    cm = getattr(getattr(agent, "llm", None), "cost_manager", None)
+    return (getattr(cm, "total_prompt_tokens", 0) or 0) + (getattr(cm, "total_completion_tokens", 0) or 0)
+
+
 def write_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -106,8 +112,17 @@ async def main() -> int:
         agent = DataInterpreter()  # stock: plan_and_act, no tools
         for i, prompt in enumerate(task["turns"]):
             ts = time.time()
+            cells_before, calls_before = len(agent.execute_code.nb.cells), llm_call_count(agent)
             rsp = await agent.run(prompt)
-            t["turns"].append({"index": i, "prompt": prompt, "answer": final_answer(agent, rsp),
+            # Stock DataInterpreter has no sessions: a 2nd run() keeps the finished turn-1 plan,
+            # makes no LLM call, and returns the turn-1 answer again. Never pass that on as an
+            # answer to this turn; mark it so checkers can't mistake it for a reply.
+            processed = (len(agent.execute_code.nb.cells) > cells_before
+                         or llm_call_count(agent) > calls_before)
+            t["turns"].append({"index": i, "prompt": prompt, "processed": processed,
+                               "new_cells": len(agent.execute_code.nb.cells) - cells_before,
+                               "new_tokens": llm_call_count(agent) - calls_before,
+                               "answer": final_answer(agent, rsp) if processed else "",
                                "plan": dump_plan(agent), "seconds": round(time.time() - ts, 1)})
     except Exception as e:
         t["error"] = {"type": type(e).__name__, "message": str(e), "traceback": traceback.format_exc(),
@@ -119,8 +134,9 @@ async def main() -> int:
             t["notebook"] = dump_notebook(agent)
             nbformat.write(agent.execute_code.nb, str(OUT / "executed.ipynb"))
             await agent.execute_code.terminate()
-        if t["turns"]:
-            (OUT / "answer.md").write_text(t["turns"][-1]["answer"], encoding="utf-8")
+        answered = [x for x in t["turns"] if x["processed"]]
+        if answered:
+            (OUT / "answer.md").write_text(answered[-1]["answer"], encoding="utf-8")
         t["seconds_total"] = round(time.time() - t0, 1)
         write_json(OUT / "transcript.json", t)
     return 1 if t["error"] else 0

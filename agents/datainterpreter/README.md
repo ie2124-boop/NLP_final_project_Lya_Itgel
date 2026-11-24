@@ -17,6 +17,13 @@ Stock settings: `plan_and_act`, no tools, temperature 0.0, max_token 4096, strea
 `plan_and_act` mode the code writer gets an empty requirement, never sees the DB path, and opens
 an empty `./database.db`. v0.8.2 reads the requirement from memory and works stock.
 
+**No multi-turn sessions:** a second `run()` on the same `DataInterpreter` is a no-op. The
+finished turn-1 plan is kept, so no new plan is made and no code runs; it makes no LLM call and
+returns the turn-1 answer. `_write_code` also always reads the first message in memory, and the
+kernel is shut down after each run. Verified live on dacomp-002. The adapter marks such turns
+`processed: false` with an empty answer. This is why V6 is delivered as one message
+(`configs/experiment.yaml: v6_delivery`).
+
 ## Build
 
 ```powershell
