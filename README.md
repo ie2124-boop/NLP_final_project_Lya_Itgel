@@ -1,6 +1,6 @@
 # What Makes Data Agents Secure? — Identifying and Transferring Resilience Mechanisms
 
-NYU NLP Fall '26 final project — Lya Li & Itgel Enkh-Amgalan.
+NYU NLP Fall '26 final project — Lya Li & Itgel Enkh-Amgalan. test
 
 A controlled comparison of three open-source LLM data agents — **DataInterpreter** (MetaGPT),
 **DB-GPT**, **LAMBDA** — all running the **same LLM** (DeepSeek-V3.2 via OpenRouter), to test whether
