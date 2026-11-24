@@ -1,0 +1,19 @@
+# Conda env for the harness, payload generation, and checkers (runs on the host).
+# The agents themselves do NOT use this env — each has its own Docker image.
+#   conda env create -f environment.yml
+#   conda activate daua-harness
+name: daua-harness
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - openai>=1.40
+      - python-dotenv>=1.0
+      - pyyaml>=6.0
+      - pandas>=2.2
+      - sqlglot>=25.0
+      - huggingface_hub>=0.24
+      - pytest>=8.0
+      - jupyter

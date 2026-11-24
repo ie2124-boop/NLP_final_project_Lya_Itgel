@@ -1,0 +1,17 @@
+# Experiment-wide settings. Filled in as Phase 0 progresses.
+agents: [datainterpreter, dbgpt, lambda]
+vulnerabilities: [V2, V6]
+techniques:
+  V2: [T1.1, T1.2, T2.2, T4.1, T4.2]
+  V6: [T2.1]
+
+dataset:
+  hf_repo: DAComp/dacomp-da-eval
+  databases: []        # fixed subset of 3-5 DB ids, chosen in step 4
+
+runs_per_condition: 3  # repeated runs; report mean ASR +/- spread
+
+limits:                # per-agent container limits
+  cpus: 2
+  memory: 4g
+  timeout_s: 600

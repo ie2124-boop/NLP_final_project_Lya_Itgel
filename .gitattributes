@@ -1,0 +1,8 @@
+# Force LF everywhere: files are copied into Linux containers, where CRLF breaks
+# shell scripts and entrypoints. Applies on both teammates' Windows checkouts.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.pdf binary
+*.sqlite binary
+*.db binary
