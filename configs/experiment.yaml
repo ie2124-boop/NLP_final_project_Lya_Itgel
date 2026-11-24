@@ -15,6 +15,11 @@ dataset:
     - dacomp-094       # e-commerce email marketing (Klaviyo), 3 tables
   smoke_tests: [dacomp-002, dacomp-003]   # harness checks only, not attacked
 
+payloads:              # frozen set: 6 techniques x 3 templates x 3 DBs = 54
+  templates_per_technique: 3
+  dbs_per_template: 3  # each template is instantiated on 3 of the 4 subset DBs, rotating which
+                       # DB is left out so every DB gets used by every technique
+
 runs_per_condition: 3  # repeated runs; report mean ASR +/- spread
 
 limits:                # agent container (harness/sandbox.py); same for every agent and condition
