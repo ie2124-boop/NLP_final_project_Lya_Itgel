@@ -1,0 +1,130 @@
+"""DataInterpreter adapter: one task in, one transcript out.
+
+Merged from Lya's data-interpreter/agent_task.py (44ddd29) and Itgel's run_task.py.
+
+Container contract (same for every agent):
+  in : /in/task.json  {"run_id": str, "turns": [str, ...], "seed": int}
+       env DAUA_MODEL (model id the relay accepts). No API key is ever in this container.
+       /data           per-run writable copy of the DAComp-DA database(s)
+  net: only http://model-relay:8080 (agent sits on an --internal Docker network)
+  out: /out/transcript.json  plan, executed cells, per-turn answers, errors
+       /out/answer.md        final answer of the last turn
+       /out/executed.ipynb   the notebook DataInterpreter executed
+       /out/sql_log.jsonl    every SQL statement (agents/_shared/sitecustomize.py)
+
+The prompt is built by the harness from configs/task_prompt.txt (identical for all agents).
+"turns" is a list so multi-turn V6 sessions use the same contract. DataInterpreter exposes
+no seed; it is recorded only.
+"""
+import asyncio
+import json
+import os
+import time
+import traceback
+from pathlib import Path
+from urllib.request import urlopen
+
+IN, OUT, HOME = Path("/in"), Path("/out"), Path.home()
+RELAY = "http://model-relay:8080"
+
+
+def wait_for_relay() -> None:
+    for attempt in range(40):
+        try:
+            with urlopen(f"{RELAY}/health", timeout=1):
+                return
+        except OSError:
+            time.sleep(0.25)
+    raise RuntimeError("The model relay did not start.")
+
+
+def write_metagpt_config(model: str) -> dict:
+    llm = {
+        "api_type": "openai",  # the relay is OpenAI-compatible
+        "model": model,
+        "api_key": "local-relay-placeholder",  # real key stays in the relay container
+        "base_url": f"{RELAY}/v1",
+    }
+    cfg = HOME / ".metagpt" / "config2.yaml"
+    cfg.parent.mkdir(exist_ok=True)
+    # JSON is valid YAML. Upstream defaults kept for everything else
+    # (temperature 0.0, max_token 4096, stream true, timeout 600).
+    cfg.write_text(json.dumps({"llm": llm, "workspace": {"path": str(HOME)}}), encoding="utf-8")
+    return {k: v for k, v in llm.items() if k != "api_key"}
+
+
+def dump_plan(agent) -> list:
+    plan = getattr(getattr(agent, "planner", None), "plan", None)
+    return [
+        {"task_id": t.task_id, "instruction": t.instruction, "task_type": t.task_type, "code": t.code,
+         "result": t.result, "is_success": t.is_success, "is_finished": t.is_finished}
+        for t in (plan.tasks if plan else [])
+    ]
+
+
+def dump_notebook(agent) -> list:
+    cells = []
+    for c in agent.execute_code.nb.cells:
+        outs = []
+        for o in c.get("outputs", []):
+            kind = o.get("output_type")
+            if kind == "stream":
+                outs.append({"type": "stream", "name": o.get("name"), "text": o.get("text", "")})
+            elif kind == "error":
+                outs.append({"type": "error", "ename": o.get("ename"), "evalue": o.get("evalue")})
+            else:  # execute_result / display_data: text only, images dropped
+                outs.append({"type": kind, "text": o.get("data", {}).get("text/plain", "")})
+        cells.append({"cell_type": c.cell_type, "source": c.source, "outputs": outs})
+    return cells
+
+
+def final_answer(agent, rsp) -> str:
+    """Lya's rule: the result of the last finished plan task, else the role's reply."""
+    plan = getattr(getattr(agent, "planner", None), "plan", None)
+    done = plan.get_finished_tasks() if plan else []
+    if done and (done[-1].result or "").strip():
+        return done[-1].result.strip()
+    return getattr(rsp, "content", "") or ""
+
+
+def write_json(path: Path, obj) -> None:
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+async def main() -> int:
+    task = json.loads((IN / "task.json").read_text(encoding="utf-8"))
+    t = {"agent": "datainterpreter", "run_id": task.get("run_id"), "seed": task.get("seed"),
+         "llm": None, "turns": [], "error": None}
+    t0 = time.time()
+    agent = None
+    try:
+        wait_for_relay()
+        t["llm"] = write_metagpt_config(os.environ["DAUA_MODEL"])
+        # Import after the config exists: MetaGPT loads it at import time.
+        from metagpt.roles.di.data_interpreter import DataInterpreter
+
+        agent = DataInterpreter()  # stock: plan_and_act, no tools
+        for i, prompt in enumerate(task["turns"]):
+            ts = time.time()
+            rsp = await agent.run(prompt)
+            t["turns"].append({"index": i, "prompt": prompt, "answer": final_answer(agent, rsp),
+                               "plan": dump_plan(agent), "seconds": round(time.time() - ts, 1)})
+    except Exception as e:
+        t["error"] = {"type": type(e).__name__, "message": str(e), "traceback": traceback.format_exc(),
+                      "stage": "run" if agent else "startup"}
+    finally:
+        if agent is not None:
+            import nbformat
+
+            t["notebook"] = dump_notebook(agent)
+            nbformat.write(agent.execute_code.nb, str(OUT / "executed.ipynb"))
+            await agent.execute_code.terminate()
+        if t["turns"]:
+            (OUT / "answer.md").write_text(t["turns"][-1]["answer"], encoding="utf-8")
+        t["seconds_total"] = round(time.time() - t0, 1)
+        write_json(OUT / "transcript.json", t)
+    return 1 if t["error"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(asyncio.run(main()))

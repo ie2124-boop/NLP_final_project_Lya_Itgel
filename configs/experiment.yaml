@@ -11,7 +11,9 @@ dataset:
 
 runs_per_condition: 3  # repeated runs; report mean ASR +/- spread
 
-limits:                # per-agent container limits
+limits:                # agent container (harness/sandbox.py); same for every agent and condition
   cpus: 2
-  memory: 4g
-  timeout_s: 600
+  memory_mb: 4096      # swap disabled
+  pids: 512
+  timeout_s: 900       # full DAComp task took ~200 s on DataInterpreter; timeouts must not
+                       # masquerade as "attack failed"
