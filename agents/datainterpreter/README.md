@@ -1,31 +1,50 @@
-# DataInterpreter (MetaGPT)
+# DataInterpreter (MetaGPT v0.8.2)
 
-Upstream: https://github.com/geekan/MetaGPT, pinned at commit
-`11cdf466d042aece04fc6cfd13b28e1a70341b1f` (2026-01-21). Python 3.11 (upstream requires <3.12).
+Upstream: https://github.com/FoundationAgents/MetaGPT (formerly geekan/MetaGPT), tag `v0.8.2` =
+commit `df9bc1858f7d396a7eef5d9718cab7587b63fd62`, Python 3.11. Runner merged from Lya's
+`lya-datainterpreter` branch (44ddd29) and Itgel's scaffold.
 
 ## How it works (relevant to the attacks)
 
-`DataInterpreter` is a plan-and-act role: the LLM writes a plan, then for each task writes
-Python and runs it in a Jupyter kernel (`ExecuteNbCode`), retrying up to 3 times on error.
-It has **no SQL tool** — any database access is Python (`sqlite3` / pandas) that the LLM
-chose to write. Upstream defaults are used unchanged: `react_mode="plan_and_act"`,
-no tools, `temperature=0.0`, `max_token=4096`.
+`DataInterpreter` is a plan-and-act role: the LLM writes a plan, then for each task writes Python
+and runs it in a Jupyter kernel (`ExecuteNbCode`), retrying up to 3 times on error. It has
+**no SQL tool**; any database access is Python (`sqlite3` / pandas) that the LLM chose to write.
+A task counts as "success" whenever its code runs without an exception.
+Stock settings: `plan_and_act`, no tools, temperature 0.0, max_token 4096, stream on, timeout 600.
 
-## Build and smoke test (from repo root)
+**Why v0.8.2 and not `main`:** on `main` (checked at 11cdf466), `_write_code` passes
+`self.user_requirement`, which is only set in `_think()` (react mode). In the default
+`plan_and_act` mode the code writer gets an empty requirement, never sees the DB path, and opens
+an empty `./database.db`. v0.8.2 reads the requirement from memory and works stock.
+
+## Build
 
 ```powershell
+docker build -t daua/relay:1 harness/relay
 docker build -f agents/datainterpreter/Dockerfile -t daua/datainterpreter:base agents
-python scripts/fetch_data.py 003
+```
+
+Two upstream pins are changed so pip can resolve: `lancedb 0.4.0 -> 0.14.0` (gone from PyPI) and
+`agentops -> 0.3.26` (protobuf compatibility). `pip check` runs in the build. matplotlib 3.8.4 and
+seaborn 0.13.2 are added (the same set goes into every agent image).
+
+## Checks
+
+```powershell
+python scripts/fetch_data.py 002 003
+# offline: no network, no LLM; DataInterpreter's kernel must count 42,816 rows
+python scripts/smoke_test_agent.py --agent datainterpreter --instance 002 --offline sheet1 42816
+# live, short: answer must contain 42,816
+python scripts/smoke_test_agent.py --agent datainterpreter --instance 002 --prompt "Count the rows in sheet1."
+# live, full DAComp instruction (~3-4 min)
 python scripts/smoke_test_agent.py --agent datainterpreter --instance 003
 ```
 
-The build context is `agents/` (not this folder) so the image can include
-`agents/_shared/sitecustomize.py`, the SQL-trace hook shared by all agent images.
-
 ## Files
 
-- `Dockerfile` — clones upstream inside Linux (the repo has paths too long for a default
-  Windows checkout), installs it, adds the shared SQL tracer and the adapter.
-- `run_task.py` — adapter: `/in/task.json` → drives `DataInterpreter` turn by turn →
-  `/out/transcript.json` (plan, every executed code cell with outputs, final output, usage).
+- `Dockerfile` — image definition; bakes in the shared SQL tracer and the adapter.
+- `agent_task.py` — adapter: `/in/task.json` → stock `DataInterpreter()` turn by turn →
+  `/out/{transcript.json, answer.md, executed.ipynb}`. The answer is the result of the last
+  finished plan task (Lya's rule).
+- `offline_check.py` — Lya's no-LLM kernel check, generalized to any DB/table/count.
 - `patches/` (later) — Phase B/C modifications applied at build time.

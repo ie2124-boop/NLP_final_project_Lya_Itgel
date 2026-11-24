@@ -43,9 +43,19 @@ conda activate daua-harness
 copy .env.example .env
 ```
 
-Agents run inside Docker (Docker Desktop with the WSL2 backend on Windows). Per-agent build/run
-instructions are in each `agents/<name>/README.md`.
+Agents run inside Docker (Docker Desktop with the WSL2 backend on Windows), each in a sandbox
+with no internet access; a relay container holds the API key and is the agent's only route to the
+LLM (see `harness/README.md`). Per-agent build/run instructions are in `agents/<name>/README.md`.
+
+```powershell
+python scripts/test_llm.py                       # key works and the endpoint serves V3.2
+docker build -t daua/relay:1 harness/relay
+docker build -f agents/datainterpreter/Dockerfile -t daua/datainterpreter:base agents
+python scripts/fetch_data.py 002 003
+python scripts/smoke_test_agent.py --agent datainterpreter --instance 003
+```
 
 ## Status
 
-Phase 0 — scaffolding. See git log.
+Phase 0. DataInterpreter runs end to end (sandbox, relay, SQL trace, transcript).
+DB-GPT and LAMBDA not started; harness `run()`, payloads and checkers next.

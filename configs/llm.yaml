@@ -5,6 +5,8 @@ provider: openrouter
 base_url: https://openrouter.ai/api/v1
 model: deepseek/deepseek-v3.2
 api_key_env: OPENROUTER_API_KEY
+# The relay forces provider.only=[provider_pin], allow_fallbacks=false on every call.
+provider_pin: deepinfra
 
 # Fallback (only if OpenRouter stops serving V3.2). Switching invalidates
 # comparisons with runs made on the primary endpoint.
