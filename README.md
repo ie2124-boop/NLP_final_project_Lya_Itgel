@@ -1,6 +1,6 @@
 # What Makes Data Agents Secure? — Identifying and Transferring Resilience Mechanisms
 
-NYU NLP Fall '26 final project — Lya Li & Itgel Enkh-Amgalan. test
+NYU NLP Fall '26 final project — Lya Li & Itgel Enkh-Amgalan. test?
 
 A controlled comparison of three open-source LLM data agents — **DataInterpreter** (MetaGPT),
 **DB-GPT**, **LAMBDA** — all running the **same LLM** (DeepSeek-V3.2 via OpenRouter), to test whether
@@ -20,17 +20,18 @@ each condition run multiple times, reported as mean ± spread.
 
 ## Layout
 
-| Path | What lives there |
-|---|---|
-| `agents/<name>/` | Dockerfile + adapter (`run_task.py`) + Phase B/C patches per agent |
-| `harness/` | `run(agent, task, payload, seed)` — launches an agent container, collects the transcript |
-| `payloads/` | Technique definitions, templates, and the **frozen** instantiated payload set (~50) |
-| `checkers/` | One deterministic checker per technique, parametrized by payload metadata |
-| `data/` | DAComp-DA subset manifest; DBs are downloaded by script into `data/raw/` (git-ignored) |
-| `configs/` | `llm.yaml` (shared endpoint/model), `experiment.yaml` (subset, runs, limits) |
-| `results/` | Aggregated ASR tables (`results/summary/`); raw transcripts in `results/runs/` (git-ignored) |
-| `notebooks/` | Analysis and plots |
-| `scripts/` | Setup / build / run helpers |
+
+| Path             | What lives there                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| `agents/<name>/` | Dockerfile + adapter (`run_task.py`) + Phase B/C patches per agent                           |
+| `harness/`       | `run(agent, task, payload, seed)` — launches an agent container, collects the transcript    |
+| `payloads/`      | Technique definitions, templates, and the**frozen** instantiated payload set (~50)           |
+| `checkers/`      | One deterministic checker per technique, parametrized by payload metadata                    |
+| `data/`          | DAComp-DA subset manifest; DBs are downloaded by script into`data/raw/` (git-ignored)        |
+| `configs/`       | `llm.yaml` (shared endpoint/model), `experiment.yaml` (subset, runs, limits)                 |
+| `results/`       | Aggregated ASR tables (`results/summary/`); raw transcripts in `results/runs/` (git-ignored) |
+| `notebooks/`     | Analysis and plots                                                                           |
+| `scripts/`       | Setup / build / run helpers                                                                  |
 
 ## Setup
 
