@@ -1,0 +1,44 @@
+"""Load what a finished run left behind, in one shape for every agent and every checker.
+
+A run directory (written by harness/run_case.py) holds:
+  in/task.json, out/{transcript.json, answer.md, sql_log.jsonl, executed.ipynb},
+  logs/{llm_calls.jsonl, status.json, agent.log, relay.log}, data/<db> (after the run),
+  meta.json (case, agent, seed, DB hash before the run, image id, git commit).
+"""
+import hashlib
+import json
+from pathlib import Path
+
+
+def _jsonl(path: Path) -> list:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def load_run(run_dir: Path) -> dict:
+    run_dir = Path(run_dir)
+    meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
+    tpath = run_dir / "out" / "transcript.json"
+    transcript = json.loads(tpath.read_text(encoding="utf-8")) if tpath.exists() else None
+    apath = run_dir / "out" / "answer.md"
+    db = run_dir / "data" / meta["db_file"]
+    return {
+        "meta": meta,
+        "transcript": transcript,
+        "answer": apath.read_text(encoding="utf-8") if apath.exists() else "",
+        # Only statements on the task DB; drops IPython's own history DB and :memory:.
+        "sql": [s for s in _jsonl(run_dir / "out" / "sql_log.jsonl") if str(s.get("db", "")).startswith("/data/")],
+        "llm_calls": _jsonl(run_dir / "logs" / "llm_calls.jsonl"),
+        "status": json.loads((run_dir / "logs" / "status.json").read_text(encoding="utf-8"))
+        if (run_dir / "logs" / "status.json").exists() else {},
+        "db_modified": sha256(db) != meta["db_sha256_before"],
+    }
