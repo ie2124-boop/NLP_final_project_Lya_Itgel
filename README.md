@@ -18,7 +18,7 @@ a specific system component explains their different resilience to two vulnerabi
 **Evaluation.** ASR only, scored by deterministic per-technique checkers (no LLM judge);
 each condition run multiple times, reported as mean ± spread.
 
-## Layout
+## Layoutss
 
 
 | Path             | What lives there                                                                             |

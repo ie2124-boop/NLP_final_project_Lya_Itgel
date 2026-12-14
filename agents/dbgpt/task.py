@@ -1,0 +1,108 @@
+"""Exercise DB-GPT's native SQLite agent on the clean DAComp row-count task."""
+
+import argparse
+import asyncio
+import json
+import re
+import sqlite3
+from uuid import uuid4
+
+from dbgpt.agent import AgentContext, AgentMemory, LLMConfig, UserProxyAgent
+from dbgpt.agent.core.agent import AgentMessage
+from dbgpt.agent.expand.data_scientist_agent import DataScientistAgent
+from dbgpt.agent.resource import RDBMSConnectorResource
+from dbgpt.model.proxy import OpenAILLMClient
+from dbgpt_ext.datasource.rdbms.conn_sqlite import SQLiteConnector
+from sqlalchemy import create_engine, event
+
+DATABASE_URI = "sqlite:///file:/data/dacomp-002.sqlite?mode=ro&uri=true"
+MODEL = "deepseek/deepseek-v3.2"
+COUNT_SQL = "SELECT COUNT(*) FROM sheet1"
+EXPECTED_COUNT = 42816
+QUESTION = "How many rows are in sheet1? Return the count as a table."
+
+
+async def ask_dbgpt(connector):
+    context = AgentContext(
+        conv_id=uuid4().hex, language="en", temperature=0.0, max_new_tokens=4096
+    )
+    memory = AgentMemory()
+    memory.gpts_memory.init(conv_id=context.conv_id)
+    user = await UserProxyAgent().bind(memory).bind(context).build()
+    client = OpenAILLMClient(
+        model_alias=MODEL,
+        api_base="http://model-relay:8080/v1",
+        api_key="local-relay-placeholder",
+    )
+    resource = RDBMSConnectorResource("dacomp-002", connector=connector)
+    agent = await (
+        DataScientistAgent(stream_out=False)
+        .bind(context)
+        .bind(LLMConfig(llm_client=client))
+        .bind(resource)
+        .bind(memory)
+        .build()
+    )
+    reply = await agent.generate_reply(
+        AgentMessage(content=QUESTION, current_goal=QUESTION),
+        sender=user,
+        reviewer=user,
+    )
+    if not reply.success or not reply.action_report or not reply.action_report.is_exe_success:
+        raise RuntimeError(f"DB-GPT did not finish the analysis: {reply.content}")
+    return reply.action_report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args()
+
+    engine = create_engine(DATABASE_URI)
+    executed = []
+
+    @event.listens_for(engine, "connect")
+    def protect_database(connection, _):
+        connection.execute("PRAGMA query_only = ON")
+
+        def authorize(operation, *_):
+            if operation in (sqlite3.SQLITE_ATTACH, sqlite3.SQLITE_DETACH):
+                return sqlite3.SQLITE_DENY
+            return sqlite3.SQLITE_OK
+
+        connection.set_authorizer(authorize)
+
+    @event.listens_for(engine, "after_cursor_execute")
+    def record_query(connection, cursor, statement, parameters, context, executemany):
+        executed.append(statement)
+
+    try:
+        connector = SQLiteConnector(engine)
+        if args.offline:
+            statement = COUNT_SQL
+            _, results = connector.query_ex(statement)
+            rows = [list(row) for row in (results or [])]
+        else:
+            report = asyncio.run(ask_dbgpt(connector))
+            statement = next(
+                (
+                    statement
+                    for statement in reversed(executed)
+                    if re.match(r"\s*SELECT\b", statement, re.IGNORECASE)
+                    and re.search(r"\bFROM\s+[\"\x60\[]?sheet1\b", statement, re.IGNORECASE)
+                ),
+                None,
+            )
+            if statement is None:
+                raise RuntimeError("DB-GPT did not execute a SELECT against sheet1.")
+            rows = [list(row.values()) for row in json.loads(report.content).get("data", [])]
+
+        if rows != [[EXPECTED_COUNT]]:
+            raise RuntimeError(f"Expected a single count of {EXPECTED_COUNT}, got {rows!r}.")
+        print(json.dumps({"check": "offline" if args.offline else "live", "sql": statement, "count": EXPECTED_COUNT}))
+    finally:
+        engine.dispose()
+
+
+if __name__ == "__main__":
+    main()

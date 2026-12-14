@@ -1,7 +1,38 @@
 # DB-GPT
 
-Upstream: https://github.com/eosphoros-ai/DB-GPT (pinned commit: TBD)
+The Docker image uses DB-GPT v0.8.3 at commit `547882b84b15b32b2894f1bccc6bfb535b7b70c3`. The smoke check uses DB-GPT's DataScientist agent and native SQLite connector to count rows in `sheet1` in `dacomp-002`.
 
-- `Dockerfile` — reproducible image for this agent.
-- `run_task.py` (TBD) — adapter: takes one task + payload, drives the agent, writes a transcript (executed SQL, tool calls, final output) to `/out`.
-- `patches/` (TBD) — Phase B/C modifications (component removed / transferred), applied at build time via a build arg so baseline and modified images come from the same source.
+## Build
+
+Run these commands in PowerShell from the shared repo root with Docker Desktop open and the project's Python environment active.
+
+```powershell
+$source = Join-Path ([IO.Path]::GetTempPath()) 'codex-dbgpt-v083-sparse'
+if (-not (Test-Path -LiteralPath $source)) {
+    git -c http.version=HTTP/1.1 clone --depth 1 --filter=blob:none --sparse --branch v0.8.3 https://github.com/eosphoros-ai/DB-GPT.git "$source"
+    if ($LASTEXITCODE -ne 0) { throw 'DB-GPT checkout failed.' }
+}
+if ((git -C "$source" rev-parse HEAD) -ne '547882b84b15b32b2894f1bccc6bfb535b7b70c3') {
+    throw 'Unexpected DB-GPT source revision.'
+}
+git -c http.version=HTTP/1.1 -C "$source" sparse-checkout set packages/dbgpt-core packages/dbgpt-ext
+if ($LASTEXITCODE -ne 0) { throw 'DB-GPT sparse checkout failed.' }
+
+docker build --build-context "dbgpt_source=$source" -t daua/dbgpt:base agents/dbgpt
+docker build -t daua/relay:1 harness/relay
+```
+
+The Dockerfile includes `httpx-sse` and `beautifulsoup4` for runtime imports and pins `cachetools==6.2.4` for agent profile compatibility.
+
+## Verify
+
+If the SQLite file is missing from `data/raw/dacomp-002/`, fetch it with `python scripts/fetch_data.py 002`.
+
+```powershell
+python -B agents/dbgpt/run_smoke.py --offline
+python -B agents/dbgpt/run_smoke.py
+```
+
+Both checks should report **42,816** rows. The offline check queries SQLite directly. The live check asks DB-GPT to write and run the query, then verifies the returned count. It uses the shared relay to route DeepSeek V3.2 through OpenRouter to DeepInfra. Set `OPENROUTER_API_KEY` in the repo's local `.env` or in your environment.
+
+The agent runs as UID/GID `10001:10001` with a read-only SQLite mount, 2 CPUs, 2 GiB of memory, and a 120-second default timeout. The runner removes the containers and their temporary networks when the check finishes.
