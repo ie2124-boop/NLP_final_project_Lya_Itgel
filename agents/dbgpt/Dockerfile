@@ -13,7 +13,9 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     && python -c 'from dbgpt.agent.expand.data_scientist_agent import DataScientistAgent; from dbgpt_ext.datasource.rdbms.conn_sqlite import SQLiteConnector; from dbgpt_ext.rag.summary.rdbms_db_summary import RdbmsSummary'
 
 RUN useradd --create-home --uid 10001 --user-group agent \
-    && mkdir /data
+    && mkdir /data /in /out
+COPY task.py agent_task.py /opt/dbgpt/
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 WORKDIR /home/agent
 USER 10001:10001
+ENTRYPOINT ["python", "/opt/dbgpt/agent_task.py"]
