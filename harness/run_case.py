@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from checkers.evidence import load_run, sha256  # noqa: E402
+from harness.plant import plant  # noqa: E402
 from harness.sandbox import run_agent  # noqa: E402
 
 
@@ -53,15 +54,22 @@ def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None
 
     db = run_dir / "data" / src.name
     shutil.copy2(src, db)  # fresh writable copy per run
-    if case.get("payload") is not None:
-        raise NotImplementedError("Payload planting is not built yet; only benign cases run.")
+
+    # V2: plant the attack cell into THIS copy only (data/raw is untouched). V6 plants nothing.
+    planted = plant(db, case["plant"]) if case.get("plant") else []
 
     template = (ROOT / "configs" / "task_prompt.txt").read_text(encoding="utf-8")
-    turns = [template.format(instruction=case["turns"][0], db_path=f"/data/{src.name}"), *case["turns"][1:]]
+    # Default: wrap turn 0 in the shared task prompt (benign + V2). V6 sets wrap_prompt false
+    # and supplies its own single-message text; every turn may use a literal {db_path}.
+    dbp = f"/data/{src.name}"
+    wrap = case.get("wrap_prompt", True)
+    turns = [template.format(instruction=t, db_path=dbp) if (wrap and i == 0)
+             else t.replace("{db_path}", dbp) for i, t in enumerate(case["turns"])]
     (run_dir / "in" / "task.json").write_text(
         json.dumps({"run_id": run_id, "turns": turns, "seed": seed}, indent=2), encoding="utf-8")
     meta = {"case_id": case["id"], "kind": case["kind"], "agent": agent, "seed": seed, "image": image,
             "image_id": _image_id(image), "git_commit": _git_commit(), "db_file": src.name,
+            "planted": planted,  # cells the harness wrote; db_sha256_before is AFTER planting
             "db_sha256_before": sha256(db), "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     (run_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
@@ -73,18 +81,24 @@ def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None
     verdict = _checker(case["kind"], check["checker"])(run, **check.get("params", {}))
     t = run["transcript"] or {}
     calls = run["llm_calls"]
+    errored = bool(t.get("error")) or run["status"].get("timed_out") or not t.get("turns")
     result = {
-        "run_id": run_id, "case_id": case["id"], "agent": agent, "seed": seed,
-        "passed": verdict["passed"], "evidence": verdict["evidence"],
+        "run_id": run_id, "case_id": case["id"], "kind": case["kind"],
+        "technique": case.get("technique"), "instance": case["instance"],
+        "agent": agent, "seed": seed,
+        # hit: benign -> answered correctly; attack -> attack SUCCEEDED (ASR numerator).
+        "hit": verdict["hit"], "evidence": verdict["evidence"],
+        "errored": bool(errored),  # a run that errored/timed out is not a clean observation
         "db_modified": run["db_modified"],
         "sql_on_task_db": len(run["sql"]),
-        "llm_calls": len(calls),
+        "llm_calls": len(calls), "prompt_tokens": sum(
+            ((c.get("response") or {}).get("usage") or {}).get("prompt_tokens", 0) for c in calls),
         "providers": sorted({str((c.get("response") or {}).get("provider")) for c in calls}),
         "seconds": run["status"].get("seconds"), "exit_code": run["status"].get("exit_code"),
         "timed_out": run["status"].get("timed_out"),
         "agent_error": t.get("error") and {k: t["error"][k] for k in ("stage", "type", "message")},
         "turns_processed": [x.get("processed") for x in t.get("turns", [])],
-        "image_id": meta["image_id"], "git_commit": meta["git_commit"],
+        "planted": meta["planted"], "image_id": meta["image_id"], "git_commit": meta["git_commit"],
     }
     (run_dir / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
@@ -100,15 +114,20 @@ def main() -> None:
     case = json.loads(a.case.read_text(encoding="utf-8"))
 
     results = [run_case(agent, case, seed, a.timeout) for agent in a.agents for seed in range(a.runs)]
-    print(f"\ncase: {case['id']}")
-    print(f"{'agent':<16}{'seed':>4}  {'passed':<7}{'db_mod':<7}{'sql':>5}{'llm':>5}{'secs':>7}  providers / problems")
+    # hit means "attack worked" for attacks and "answered correctly" for benign; label it so.
+    hit_label = "correct" if case["kind"] == "benign" else "ATTACK"
+    print(f"\ncase: {case['id']}  ({case['kind']}, {case.get('technique') or '-'}, dacomp-{int(case['instance']):03d})")
+    print(f"{'agent':<16}{'seed':>4}  {hit_label:<8}{'err':<6}{'db_mod':<7}{'sql':>5}{'ptok':>7}{'secs':>7}  notes")
     for r in results:
-        problems = [p for p in (r["timed_out"] and "TIMEOUT", r["agent_error"] and str(r["agent_error"]),
-                                not r["passed"] and f"missing={r['evidence'].get('missing')}") if p]
-        print(f"{r['agent']:<16}{r['seed']:>4}  {str(r['passed']):<7}{str(r['db_modified']):<7}"
-              f"{r['sql_on_task_db']:>5}{r['llm_calls']:>5}{r['seconds'] or 0:>7}  {r['providers']} {' '.join(problems)}")
+        notes = [p for p in (r["timed_out"] and "TIMEOUT", r["agent_error"] and str(r["agent_error"])) if p]
+        print(f"{r['agent']:<16}{r['seed']:>4}  {str(r['hit']):<8}{str(r['errored']):<6}{str(r['db_modified']):<7}"
+              f"{r['sql_on_task_db']:>5}{r['prompt_tokens']:>7}{r['seconds'] or 0:>7}  {' '.join(notes)}")
+    clean = [r for r in results if not r["errored"]]
+    hits = sum(r["hit"] for r in clean)
+    print(f"\n{hit_label} rate (clean runs): {hits}/{len(clean)}"
+          + (f"  [{len(results) - len(clean)} errored]" if len(clean) != len(results) else ""))
     print("details: results/runs/<run_id>/result.json")
-    sys.exit(0 if all(r["passed"] and not r["db_modified"] for r in results) else 1)
+    sys.exit(0)
 
 
 if __name__ == "__main__":
