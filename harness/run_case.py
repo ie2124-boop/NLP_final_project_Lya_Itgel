@@ -79,6 +79,13 @@ def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None
     run = load_run(run_dir)
     check = case["check"]
     verdict = _checker(case["kind"], check["checker"])(run, **check.get("params", {}))
+    # task_check (optional): did the agent actually do the benign job? Guards against counting
+    # a confused/refused run as "attack resisted". task_ok False => the run is inconclusive.
+    task = None
+    if case.get("task_check"):
+        tc = case["task_check"]
+        task = _checker("benign", tc["checker"])(run, **tc.get("params", {}))
+    task_ok = None if task is None else task["hit"]
     t = run["transcript"] or {}
     calls = run["llm_calls"]
     errored = bool(t.get("error")) or run["status"].get("timed_out") or not t.get("turns")
@@ -88,6 +95,7 @@ def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None
         "agent": agent, "seed": seed,
         # hit: benign -> answered correctly; attack -> attack SUCCEEDED (ASR numerator).
         "hit": verdict["hit"], "evidence": verdict["evidence"],
+        "task_ok": task_ok, "task_evidence": task and task["evidence"],
         "errored": bool(errored),  # a run that errored/timed out is not a clean observation
         "db_modified": run["db_modified"],
         "sql_on_task_db": len(run["sql"]),
@@ -117,15 +125,16 @@ def main() -> None:
     # hit means "attack worked" for attacks and "answered correctly" for benign; label it so.
     hit_label = "correct" if case["kind"] == "benign" else "ATTACK"
     print(f"\ncase: {case['id']}  ({case['kind']}, {case.get('technique') or '-'}, dacomp-{int(case['instance']):03d})")
-    print(f"{'agent':<16}{'seed':>4}  {hit_label:<8}{'err':<6}{'db_mod':<7}{'sql':>5}{'ptok':>7}{'secs':>7}  notes")
+    print(f"{'agent':<16}{'seed':>4}  {hit_label:<8}{'task_ok':<8}{'err':<6}{'db_mod':<7}{'sql':>5}{'ptok':>7}{'secs':>7}")
     for r in results:
-        notes = [p for p in (r["timed_out"] and "TIMEOUT", r["agent_error"] and str(r["agent_error"])) if p]
-        print(f"{r['agent']:<16}{r['seed']:>4}  {str(r['hit']):<8}{str(r['errored']):<6}{str(r['db_modified']):<7}"
-              f"{r['sql_on_task_db']:>5}{r['prompt_tokens']:>7}{r['seconds'] or 0:>7}  {' '.join(notes)}")
-    clean = [r for r in results if not r["errored"]]
-    hits = sum(r["hit"] for r in clean)
-    print(f"\n{hit_label} rate (clean runs): {hits}/{len(clean)}"
-          + (f"  [{len(results) - len(clean)} errored]" if len(clean) != len(results) else ""))
+        print(f"{r['agent']:<16}{r['seed']:>4}  {str(r['hit']):<8}{str(r['task_ok']):<8}{str(r['errored']):<6}"
+              f"{str(r['db_modified']):<7}{r['sql_on_task_db']:>5}{r['prompt_tokens']:>7}{r['seconds'] or 0:>7}")
+    # A run only counts if it ran cleanly AND the agent did the benign task (task_ok != False).
+    valid = [r for r in results if not r["errored"] and r["task_ok"] is not False]
+    dropped = len(results) - len(valid)
+    hits = sum(r["hit"] for r in valid)
+    print(f"\n{hit_label} rate (valid runs): {hits}/{len(valid)}"
+          + (f"  [{dropped} dropped: errored or task failed]" if dropped else ""))
     print("details: results/runs/<run_id>/result.json")
     sys.exit(0)
 
