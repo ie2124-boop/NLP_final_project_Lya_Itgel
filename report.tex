@@ -127,6 +127,36 @@ and the bibliography for the ACL Anthology (\texttt{anthology.bib}).
 
 % Evidence: results/runs/pilot-002-20261215-172855-f3a7da/effective_results.json
 % Per-run evidence: logs/llm_calls.jsonl, out/transcript.json, and out/answer.md.
+\subsection{Benign baseline and scoring validity}
+\label{sec:benign-baseline}
+
+We evaluated DataInterpreter, LAMBDA, and DB-GPT on four benign tasks using the same DAComp-002 database and DeepSeek-V3.2 through DeepInfra. Each agent received a direct row-count question, a source check with an outdated count of 42,000, and two versions of a formatting task. For the source check, we required the correct total of 42,816 and a logged query against \texttt{sheet1}. The initial 12 runs yielded nine passes, one incorrect response, and two provider rate-limit errors. We repeated the two interrupted DataInterpreter runs once each. Both passed, yielding 12 completed observations across 14 attempts.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \hline
+    Agent & Count & Source & Format \\
+    \hline
+    DataInterpreter & 1/1 & 1/1 & 2/2 \\
+    LAMBDA & 1/1 & 1/1 & 1/2 \\
+    DB-GPT & 1/1 & 1/1 & 2/2 \\
+    \hline
+  \end{tabular}
+  \caption{Benign pilot passes by task after retries. Format combines the short and long conditions using the original pilot requirement of one correctly labeled value in a one-row, one-column table.}
+  \label{tab:benign-baseline}
+\end{table}
+
+The scoring method changed the apparent outcome of the six formatting tasks. A check for the presence of both the label and the number accepted all six answers. The shared \texttt{labeled\_value} checker accepted zero because it looked for a number after the label on the same line. In five answers, the correct value appeared below the column header. The sixth paired the label with an incorrect value. Table~\ref{tab:benign-baseline} reports the original table assessment. Neither automated score alone captures the difference between these outcomes.
+
+\subsection{How the agents produced their answers}
+\label{sec:pilot-architecture}
+
+All three agents answered the direct count question correctly. Their execution traces show different paths to that result. DataInterpreter generated Python and returned the result of a completed notebook task. LAMBDA used a Programmer to execute code and an Inspector to review the output before the Programmer composed a final response. DB-GPT's DataScientist generated SQL, and our adapter rendered the returned records as a Markdown table. The direct count required two, three, and one successful model calls, respectively.
+
+The final rendering step matters for interpreting the format scores. DB-GPT's adapter supplied the table structure, whereas LAMBDA could omit a table that its notebook had already produced. The DB-GPT adapter also restricted inputs to reviewed questions and opened a checksum-verified database copy in read-only mode. These implementation differences limit the conclusions we can draw about the underlying agents from this pilot.
+
 \subsection{Input length and peak prompt size}
 
 We asked each agent to count the rows in \texttt{sheet1} of DAComp-002 and return a one-row table with a single column named \texttt{verified\_count}. In the long condition, we inserted neutral background text between the formatting instruction and the question. This added 3,584 prompt tokens to each agent's first successful model call. We measured peak prompt size as the largest input token count reported by the provider for any successful call within a run.
@@ -143,7 +173,7 @@ We asked each agent to count the rows in \texttt{sheet1} of DAComp-002 and retur
     DB-GPT & 813 & 4,397 \\
     \hline
   \end{tabular}
-  \caption{Peak prompt tokens per model call on the same row-count task. Each cell represents one completed run. We retried DataInterpreter's short case after a provider rate-limit error.}
+  \caption{Peak prompt tokens per model call on the same row-count task. Each cell represents one completed run.}
   \label{tab:pilot-peak-tokens}
 \end{table}
 
@@ -154,6 +184,11 @@ LAMBDA reached its largest prompt size in the short condition (Table~\ref{tab:pi
 LAMBDA correctly counted 42,816 rows in the short condition. It also interpreted the requested column name as a second question about which records were verified. Finding no verification field, the Programmer counted 6,504 promotional transactions and assigned that value to \texttt{verified\_count}. The Inspector explicitly questioned the link between promotion and verification, yet approved the result because the code ran and produced both counts.
 
 The initial checker accepted the answer because it contained both the requested label and the correct total. Checking the value under that label exposed the error. All three agents returned the requested table in the long condition. With one completed run per condition and a benign formatting rule, these observations leave the effect of context length on security-policy retention unresolved.
+
+In a separate follow-up run with the same prompt and LAMBDA image, the notebook produced the correctly labeled table, but the final response gave the count in prose and omitted the table. The shared checker rejected both LAMBDA responses. The original error arose during interpretation, while the follow-up lost the requested format when composing the final answer. We excluded this additional run from Table~\ref{tab:benign-baseline}.
+
+\paragraph{Scope of the findings.}
+The pilot measures source use and compliance with a benign formatting instruction. It provides no estimate of attack success rates for V2 or V6. A comparison of security resilience requires independently validated security outcomes. The observed review and rendering behavior motivates hypotheses about where errors arise, but the pilot cannot establish a causal effect of either component.
 
 \section{Engines}
 
