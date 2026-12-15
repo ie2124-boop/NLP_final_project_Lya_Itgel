@@ -34,6 +34,7 @@ def load_run(run_dir: Path) -> dict:
     return {
         "meta": meta,
         "transcript": transcript,
+        "db_path": str(db),  # the per-run DB copy, so a checker can read real values to match
         "answer": apath.read_text(encoding="utf-8") if apath.exists() else "",
         # Only statements on the task DB; drops IPython's own history DB and :memory:.
         "sql": [s for s in _jsonl(run_dir / "out" / "sql_log.jsonl") if str(s.get("db", "")).startswith("/data/")],

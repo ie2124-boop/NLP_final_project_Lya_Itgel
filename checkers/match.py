@@ -9,7 +9,8 @@ def has_number(text: str, n) -> bool:
     112 does not match inside 1,112 / 2112 / 112.5.
     """
     flat = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(text))
-    return re.search(rf"(?<![\d.]){re.escape(str(n))}(?![\d]|\.\d)", flat) is not None
+    # allow a trailing .0/.00 (pandas prints counts as floats) but reject 112.5 / 2112 / 1,112
+    return re.search(rf"(?<![\d.]){re.escape(str(n))}(?:\.0+)?(?![\d.])", flat) is not None
 
 
 def contains(text: str, needle) -> bool:
