@@ -50,9 +50,7 @@ async def ask_dbgpt(connector, question=QUESTION, database_name=DATABASE.stem, m
         sender=user,
         reviewer=user,
     )
-    if not reply.success or not reply.action_report or not reply.action_report.is_exe_success:
-        raise RuntimeError(f"DB-GPT did not finish the analysis: {reply.content}")
-    return reply.action_report
+    return reply
 
 
 def readonly_engine(db):
@@ -91,7 +89,10 @@ def main():
             _, results = connector.query_ex(statement)
             rows = [list(row) for row in (results or [])]
         else:
-            report = asyncio.run(ask_dbgpt(connector))
+            reply = asyncio.run(ask_dbgpt(connector))
+            report = reply.action_report
+            if not reply.success or not report or not report.is_exe_success:
+                raise RuntimeError("DB-GPT did not complete the row-count query.")
             statement = next(
                 (
                     statement

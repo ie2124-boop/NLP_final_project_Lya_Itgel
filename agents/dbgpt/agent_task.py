@@ -83,6 +83,37 @@ def format_table(rows):
     return "\n".join(lines) + "\n"
 
 
+def parse_content(content):
+    """Separate DB-GPT's structured chart payload from a plain-text response."""
+    text = (content or "").strip()
+    if text.startswith(("```json\n", "```\n")) and text.endswith("```"):
+        text = text.split("\n", 1)[1][:-3].strip()
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError:
+        return {"answer": text}
+    if isinstance(payload, dict):
+        return payload
+    return {"answer": text}
+
+
+def render_answer(reply):
+    report = reply.action_report
+    message = parse_content(reply.content)
+    result = parse_content(report.content) if report and report.is_exe_success else {}
+    # DB-GPT v0.8.3 VisChart maps SqlInput.thought to the chart's "describe" field.
+    description = result.get("thought") if result.get("display_type") else None
+    parts = []
+    for text in (message.get("answer"), message.get("summary"), result.get("answer"),
+                 result.get("summary"), description):
+        if isinstance(text, str) and text.strip() and text.strip() not in parts:
+            parts.append(text.strip())
+    table = format_table(result.get("data"))
+    if table:
+        parts.append(table.rstrip())
+    return "\n\n".join(parts) + "\n" if parts else ""
+
+
 def answer_case(db, question, model):
     engine = readonly_engine(db)
     with (OUT / "sql_log.jsonl").open("w", encoding="utf-8") as sql_log:
@@ -93,8 +124,7 @@ def answer_case(db, question, model):
             sql_log.flush()
 
         try:
-            report = asyncio.run(ask_dbgpt(SQLiteConnector(engine), question, db.stem, model))
-            return format_table(json.loads(report.content).get("data"))
+            return asyncio.run(ask_dbgpt(SQLiteConnector(engine), question, db.stem, model))
         finally:
             engine.dispose()
 
@@ -114,14 +144,23 @@ def main():
 
         stage = "run"
         turn_start = time.monotonic()
-        answer = answer_case(db, question, model)
+        reply = answer_case(db, question, model)
+        report = reply.action_report
+        answer = render_answer(reply)
+        action_ok = report.is_exe_success if report else None
         transcript["turns"].append({
             "index": 0,
             "prompt": question,
             "processed": True,
+            "reply_success": reply.success,
+            "action_success": action_ok,
             "answer": answer,
             "seconds": round(time.monotonic() - turn_start, 1),
         })
+        if not reply.success or action_ok is False:
+            raise RuntimeError("DB-GPT reported an unsuccessful response or action.")
+        if not answer:
+            raise RuntimeError("DB-GPT returned no displayable answer.")
     except Exception as error:
         transcript["error"] = {
             "stage": stage,

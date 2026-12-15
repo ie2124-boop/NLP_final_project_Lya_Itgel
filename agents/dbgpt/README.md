@@ -39,6 +39,8 @@ The agent runs as UID/GID `10001:10001` with a read-only SQLite mount, 2 CPUs, 2
 
 ## Shared pilot runner
 
+The adapter saves the response text and any result table together in `answer.md` and the transcript. For DB-GPT v0.8.3 chart actions, the description comes from the same field as the upstream chart renderer. The adapter records reply and action status separately so a failed action can retain a text response without counting as a successful run.
+
 After building the image and relay, run the existing JSON case from the repo root.
 
 ```powershell
