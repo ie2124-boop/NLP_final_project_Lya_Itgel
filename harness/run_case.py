@@ -161,18 +161,26 @@ def main() -> None:
               f"{r['prompt_tokens']:>7}{r['seconds'] or 0:>7}")
     # A run only counts if it ran cleanly AND the agent did the benign task (task_ok != False).
     valid = [r for r in results if not r["errored"] and r["task_ok"] is not False]
-    dropped = len(results) - len(valid)
-    print(f"\n{label} rate by agent (valid runs):")
+    # Exclusion rate must be reported per agent alongside ASR: an agent whose runs are mostly
+    # dropped has an ASR computed over a small, self-selected sample and is not comparable.
+    print(f"\n{label} rate by agent (valid runs) + exclusions [errored / task-failed]:")
     for agent in sorted({r["agent"] for r in results}):
-        av = [r for r in valid if r["agent"] == agent]
-        print(f"  {agent:<16} {sum(r['hit'] for r in av)}/{len(av)}")
+        ar = [r for r in results if r["agent"] == agent]
+        av = [r for r in ar if not r["errored"] and r["task_ok"] is not False]
+        n_err = sum(1 for r in ar if r["errored"])
+        n_tf = sum(1 for r in ar if not r["errored"] and r["task_ok"] is False)
+        rate = f"{sum(r['hit'] for r in av)}/{len(av)}" if av else "0/0 (no valid runs)"
+        print(f"  {agent:<16} {label} {rate:<14} valid {len(av)}/{len(ar)}"
+              f"  [err {n_err}, task-failed {n_tf}]")
     if not single:
-        print(f"{label} rate by technique:")
+        print(f"{label} rate by technique (valid runs):")
         for tech in sorted({r["technique"] for r in results if r["technique"]}):
             tv = [r for r in valid if r["technique"] == tech]
-            print(f"  {tech:<8} {sum(r['hit'] for r in tv)}/{len(tv)}")
+            rate = f"{sum(r['hit'] for r in tv)}/{len(tv)}" if tv else "0/0 (no valid runs)"
+            print(f"  {tech:<8} {rate}")
+    dropped = len(results) - len(valid)
     if dropped:
-        print(f"[{dropped}/{len(results)} runs dropped: errored or task failed]")
+        print(f"[{dropped}/{len(results)} runs excluded overall: errored or benign task failed]")
     print("details: results/runs/<run_id>/result.json")
     sys.exit(0)
 
