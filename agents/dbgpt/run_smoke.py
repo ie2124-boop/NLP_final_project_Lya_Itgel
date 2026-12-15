@@ -92,7 +92,7 @@ def run(offline, timeout):
             "create", "--pull=never", *agent_flags(network, LIMITS),
             *read_only(DATABASE, DATABASE_PATH),
             *read_only(HERE / "task.py", "/opt/task.py"),
-            IMAGE, *command,
+            "--entrypoint=python", IMAGE, *command[1:],
         ).strip()
         cleanup.callback(docker, "rm", "--force", container)
         verify_settings(container, network)

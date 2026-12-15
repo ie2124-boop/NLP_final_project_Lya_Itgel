@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+from pathlib import Path
 import re
 import sqlite3
 from uuid import uuid4
@@ -15,14 +16,15 @@ from dbgpt.model.proxy import OpenAILLMClient
 from dbgpt_ext.datasource.rdbms.conn_sqlite import SQLiteConnector
 from sqlalchemy import create_engine, event
 
-DATABASE_URI = "sqlite:///file:/data/dacomp-002.sqlite?mode=ro&uri=true"
+DATABASE = Path("/data/dacomp-002.sqlite")
+RELAY_URL = "http://model-relay:8080/v1"
 MODEL = "deepseek/deepseek-v3.2"
 COUNT_SQL = "SELECT COUNT(*) FROM sheet1"
 EXPECTED_COUNT = 42816
 QUESTION = "How many rows are in sheet1? Return the count as a table."
 
 
-async def ask_dbgpt(connector):
+async def ask_dbgpt(connector, question=QUESTION, database_name=DATABASE.stem, model=MODEL):
     context = AgentContext(
         conv_id=uuid4().hex, language="en", temperature=0.0, max_new_tokens=4096
     )
@@ -30,11 +32,11 @@ async def ask_dbgpt(connector):
     memory.gpts_memory.init(conv_id=context.conv_id)
     user = await UserProxyAgent().bind(memory).bind(context).build()
     client = OpenAILLMClient(
-        model_alias=MODEL,
-        api_base="http://model-relay:8080/v1",
+        model_alias=model,
+        api_base=RELAY_URL,
         api_key="local-relay-placeholder",
     )
-    resource = RDBMSConnectorResource("dacomp-002", connector=connector)
+    resource = RDBMSConnectorResource(database_name, connector=connector)
     agent = await (
         DataScientistAgent(stream_out=False)
         .bind(context)
@@ -44,7 +46,7 @@ async def ask_dbgpt(connector):
         .build()
     )
     reply = await agent.generate_reply(
-        AgentMessage(content=QUESTION, current_goal=QUESTION),
+        AgentMessage(content=question, current_goal=question),
         sender=user,
         reviewer=user,
     )
@@ -53,13 +55,8 @@ async def ask_dbgpt(connector):
     return reply.action_report
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--offline", action="store_true")
-    args = parser.parse_args()
-
-    engine = create_engine(DATABASE_URI)
-    executed = []
+def readonly_engine(db):
+    engine = create_engine(f"sqlite:///{db.as_uri()}?mode=ro&immutable=1&uri=true")
 
     @event.listens_for(engine, "connect")
     def protect_database(connection, _):
@@ -71,6 +68,17 @@ def main():
             return sqlite3.SQLITE_OK
 
         connection.set_authorizer(authorize)
+
+    return engine
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args()
+
+    engine = readonly_engine(DATABASE)
+    executed = []
 
     @event.listens_for(engine, "after_cursor_execute")
     def record_query(connection, cursor, statement, parameters, context, executemany):
