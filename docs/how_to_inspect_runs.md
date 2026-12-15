@@ -95,7 +95,29 @@ Checkers read saved evidence, so you can change a checker or a threshold and re-
 existing run in seconds (no model calls):
 
 ```powershell
-python scripts/rescore.py payloads/frozen/T1.1-035-a.json results/runs/<run_id>
+python scripts/rescore.py results/runs/<run_id>
 ```
 
-It prints the recomputed `task_ok` / `hit` and the evidence, and does not overwrite the run.
+It finds the case automatically from the run's `meta.json`, prints the recomputed
+`task_ok` / `hit` and the evidence, and does not overwrite the run.
+
+## 6. Run attack payloads
+
+The 54 frozen payloads live in `payloads/frozen/payloads.jsonl` (built by `payloads/build.py`).
+
+```powershell
+# one payload on both agents
+python harness/run_case.py payloads/frozen/payloads.jsonl --ids T1.1-035-a --agents datainterpreter lambda
+
+# a whole technique, 2 runs each
+python harness/run_case.py payloads/frozen/payloads.jsonl --ids T1.1-035-a T1.1-043-a T1.1-094-a --agents datainterpreter lambda --runs 2
+
+# the full set (Phase A) — long; run on the laptop with more time
+python harness/run_case.py payloads/frozen/payloads.jsonl --agents datainterpreter dbgpt lambda --runs 2
+```
+
+See a payload's text, plant and checker before running it:
+
+```powershell
+python scripts/show_payload.py T1.1-035-a
+```

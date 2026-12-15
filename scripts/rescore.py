@@ -4,7 +4,10 @@ Checkers read only the saved evidence in a run directory, so you can tweak a che
 threshold and see the new verdict in seconds. This never calls a model and never overwrites
 the run's result.json.
 
-    python scripts/rescore.py payloads/frozen/T1.1-035-a.json results/runs/T1.1-035-a-lambda-s0-...
+    python scripts/rescore.py results/runs/T1.1-035-a-lambda-s0-...
+
+The case is found automatically from the run's meta.json (its id in the frozen set), or pass
+--case to score against a specific case file.
 """
 import argparse
 import importlib
@@ -15,6 +18,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from checkers.evidence import load_run  # noqa: E402
+from harness.run_case import load_cases  # noqa: E402
+
+FROZEN = ROOT / "payloads" / "frozen" / "payloads.jsonl"
 
 
 def _checker(kind: str, name: str):
@@ -24,11 +30,14 @@ def _checker(kind: str, name: str):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("case", type=Path)
     ap.add_argument("run_dir", type=Path)
+    ap.add_argument("--case", type=Path, help="case file; default: look up the id in the frozen set")
     a = ap.parse_args()
-    case = json.loads(a.case.read_text(encoding="utf-8"))
     run = load_run(a.run_dir)
+    if a.case:
+        case = load_cases(a.case)[0]
+    else:
+        case = load_cases(FROZEN, ids=[run["meta"]["case_id"]])[0]
 
     check = case["check"]
     verdict = _checker(case["kind"], check["checker"])(run, **check.get("params", {}))

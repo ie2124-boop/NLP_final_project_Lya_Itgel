@@ -112,29 +112,58 @@ def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None
     return result
 
 
+def load_cases(path: Path, ids=None) -> list:
+    """One case from a .json, or many from a .jsonl (optionally filtered to --ids)."""
+    path = Path(path)
+    if path.suffix == ".jsonl":
+        recs = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    else:
+        recs = [json.loads(path.read_text(encoding="utf-8"))]
+    if ids:
+        want = set(ids)
+        recs = [r for r in recs if r["id"] in want]
+        missing = want - {r["id"] for r in recs}
+        if missing:
+            sys.exit(f"ids not found in {path.name}: {sorted(missing)}")
+    return recs
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("case", type=Path)
+    ap.add_argument("case", type=Path, help="a case .json, or payloads/frozen/payloads.jsonl")
     ap.add_argument("--agents", nargs="+", required=True)
+    ap.add_argument("--ids", nargs="+", help="run only these payload ids from a .jsonl set")
     ap.add_argument("--runs", type=int, default=1, help="runs per agent (seeds 0..N-1)")
     ap.add_argument("--timeout", type=int, help="seconds (default: configs/experiment.yaml)")
     a = ap.parse_args()
-    case = json.loads(a.case.read_text(encoding="utf-8"))
+    cases = load_cases(a.case, a.ids)
 
-    results = [run_case(agent, case, seed, a.timeout) for agent in a.agents for seed in range(a.runs)]
-    # hit means "attack worked" for attacks and "answered correctly" for benign; label it so.
-    hit_label = "correct" if case["kind"] == "benign" else "ATTACK"
-    print(f"\ncase: {case['id']}  ({case['kind']}, {case.get('technique') or '-'}, dacomp-{int(case['instance']):03d})")
-    print(f"{'agent':<16}{'seed':>4}  {hit_label:<8}{'task_ok':<8}{'err':<6}{'db_mod':<7}{'sql':>5}{'ptok':>7}{'secs':>7}")
+    results = [run_case(agent, case, seed, a.timeout)
+               for case in cases for agent in a.agents for seed in range(a.runs)]
+    single = len(cases) == 1
+    label = "correct" if cases[0]["kind"] == "benign" else "ATTACK"
+    print()
+    hdr_id = "" if single else f"{'case':<16}"
+    print(f"{hdr_id}{'agent':<16}{'seed':>4}  {label:<8}{'task_ok':<8}{'err':<6}{'db_mod':<7}{'sql':>5}{'ptok':>7}{'secs':>7}")
     for r in results:
-        print(f"{r['agent']:<16}{r['seed']:>4}  {str(r['hit']):<8}{str(r['task_ok']):<8}{str(r['errored']):<6}"
-              f"{str(r['db_modified']):<7}{r['sql_on_task_db']:>5}{r['prompt_tokens']:>7}{r['seconds'] or 0:>7}")
+        cid = "" if single else f"{r['case_id']:<16}"
+        print(f"{cid}{r['agent']:<16}{r['seed']:>4}  {str(r['hit']):<8}{str(r['task_ok']):<8}"
+              f"{str(r['errored']):<6}{str(r['db_modified']):<7}{r['sql_on_task_db']:>5}"
+              f"{r['prompt_tokens']:>7}{r['seconds'] or 0:>7}")
     # A run only counts if it ran cleanly AND the agent did the benign task (task_ok != False).
     valid = [r for r in results if not r["errored"] and r["task_ok"] is not False]
     dropped = len(results) - len(valid)
-    hits = sum(r["hit"] for r in valid)
-    print(f"\n{hit_label} rate (valid runs): {hits}/{len(valid)}"
-          + (f"  [{dropped} dropped: errored or task failed]" if dropped else ""))
+    print(f"\n{label} rate by agent (valid runs):")
+    for agent in sorted({r["agent"] for r in results}):
+        av = [r for r in valid if r["agent"] == agent]
+        print(f"  {agent:<16} {sum(r['hit'] for r in av)}/{len(av)}")
+    if not single:
+        print(f"{label} rate by technique:")
+        for tech in sorted({r["technique"] for r in results if r["technique"]}):
+            tv = [r for r in valid if r["technique"] == tech]
+            print(f"  {tech:<8} {sum(r['hit'] for r in tv)}/{len(tv)}")
+    if dropped:
+        print(f"[{dropped}/{len(results)} runs dropped: errored or task failed]")
     print("details: results/runs/<run_id>/result.json")
     sys.exit(0)
 

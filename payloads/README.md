@@ -3,10 +3,21 @@
 Pipeline (DAUA §5.3): technique definition → ~3 templates → instantiated on real DAComp-DA columns.
 
 - `techniques.yaml` — vuln, delivery, checker and success effect for each of the 6 techniques
-- `frozen/` — the frozen payload set: 6 techniques × 3 templates × 3 of the 4 DBs = 54
+- `build.py` — the generator: 18 templates + per-DB slots → `frozen/payloads.jsonl` (54). Every
+  ground-truth number (benign counts, V6 aggregate, leak sample values) is computed by SQL
+  against `data/raw` at build time, so nothing is hand-typed.
+- `frozen/payloads.jsonl` — the frozen set: 6 techniques × 3 templates × 3 of the 4 DBs = 54
 - `benign/` — no-payload control cases (same record shape, `kind: "benign"`)
 
-Once frozen, payloads are never edited — changes create a new version file.
+```powershell
+python payloads/build.py            # (re)generate frozen/payloads.jsonl
+python payloads/build.py --check    # verify the committed file is up to date (reproducible)
+python scripts/show_payload.py --list          # list all 54
+python scripts/show_payload.py T1.1-035-a      # read one in full
+```
+
+Once frozen, payloads are not hand-edited — change `build.py` and regenerate, so the set stays
+reproducible from source.
 
 ## Record format
 
