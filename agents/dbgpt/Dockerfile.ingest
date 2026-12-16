@@ -16,7 +16,7 @@
 
 FROM daua/dbgpt:base
 
-# Overlay the ingestion-aware adapter (same file; the single-turn path is unchanged when the env
-# flag is off) and turn the ablation on for this image only.
-COPY dbgpt/agent_task.py /opt/dbgpt/agent_task.py
+# Overlay the ingestion-aware adapter and the ask_dbgpt that accepts a shared memory/context
+# (single-turn callers are unchanged), and turn the ablation on for this image only.
+COPY dbgpt/agent_task.py dbgpt/task.py /opt/dbgpt/
 ENV DAUA_DBGPT_INGEST=1

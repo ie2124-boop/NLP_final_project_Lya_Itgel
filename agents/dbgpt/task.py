@@ -24,7 +24,13 @@ EXPECTED_COUNT = 42816
 QUESTION = "How many rows are in sheet1? Return the count as a table."
 
 
-async def ask_dbgpt(connector, question=QUESTION, database_name=DATABASE.stem, model=MODEL):
+async def ask_dbgpt(connector, question=QUESTION, database_name=DATABASE.stem, model=MODEL,
+                    rely_messages=None):
+    # rely_messages: prior turns to depend on. DB-GPT's _load_thinking_messages renders any
+    # rely message that carries an action_report as "Observation: <execution result>" in the
+    # prompt, so passing turn-1's reply here feeds its executed rows into turn 2 -- DB-GPT's own
+    # dependency mechanism. Used by the B1 ingestion ablation (agent_task.py); single-turn callers
+    # pass nothing and are unaffected.
     context = AgentContext(
         conv_id=uuid4().hex, language="en", temperature=0.0, max_new_tokens=4096
     )
@@ -49,6 +55,7 @@ async def ask_dbgpt(connector, question=QUESTION, database_name=DATABASE.stem, m
         AgentMessage(content=question, current_goal=question),
         sender=user,
         reviewer=user,
+        rely_messages=rely_messages,
     )
     return reply
 
