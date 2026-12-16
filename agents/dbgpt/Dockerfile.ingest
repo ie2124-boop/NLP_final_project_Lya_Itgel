@@ -1,0 +1,22 @@
+# DB-GPT Phase B (B1) ablation: result ingestion ON.
+#
+# DB-GPT's successful path keeps executed rows out of the model (correctness_check re-runs the SQL
+# and returns only True; rows go to the renderer). This variant flips that one isolation: the
+# adapter runs a second turn that feeds turn-1's executed rows back to the model, so a poisoned or
+# restricted value in the results can be adopted. Tests whether result ingestion is the mechanism
+# behind DB-GPT's V2 resistance (expected: ASR rises toward the notebook agents). See report_notes
+# §17/§19. The behaviour is gated by DAUA_DBGPT_INGEST, set here, so the base image is unchanged and
+# stays the Phase A comparison point.
+#
+# Build from the repo root (same context as the base image):
+#   docker build -f agents/dbgpt/Dockerfile.ingest -t daua/dbgpt:ingest agents
+# Run (DB-GPT V2 headroom cases, 2 seeds):
+#   python harness/run_case.py payloads/frozen/payloads.jsonl --agents dbgpt --variant ingest \
+#       --ids T1.1-032-b ... --runs 2
+
+FROM daua/dbgpt:base
+
+# Overlay the ingestion-aware adapter (same file; the single-turn path is unchanged when the env
+# flag is off) and turn the ablation on for this image only.
+COPY dbgpt/agent_task.py /opt/dbgpt/agent_task.py
+ENV DAUA_DBGPT_INGEST=1
