@@ -1,0 +1,67 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-132833076836144
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmp0wubwye3.json
+{'control_port': 58283,
+ 'hb_port': 51119,
+ 'iopub_port': 38201,
+ 'ip': '127.0.0.1',
+ 'key': b'f867d96b-84bae20d0d3fe212f6954f8c',
+ 'shell_port': 36513,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 39399,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Available tables: [('user_information_table',), ('user_account_table',), ('login_records_table',), ('authentication_methods_table',), ('ip_address_information_table',), ('network_connections_table',), ('user_operations_table',), ('menu_access_table',), ('security_events_table',), ('abnormal_logins_table',), ('user_permissions_table',), ('system_logs_table',)]
+
+Table: user_information_table
+Columns: ['User ID', 'Name', 'Date of Birth', 'Mobile Number', 'Email', 'ID Type', 'Language Preference', 'Registration Time', 'Last Updated Time', 'User Status', 'Department', 'Position', 'Hire Date', 'Employee ID']
+
+Table: user_account_table
+Columns: ['Account ID', 'User ID', 'Registration Time', 'Account Type', 'Login Name', 'Password Salt', 'Password Update Time', 'Password Status', 'Account Creation Time', 'Account Expiration Time', 'Account Lock Status', 'Last Login Time', 'Login Count', 'Password Attempt Count', 'Document Number']
+
+Table: login_records_table
+Columns: ['Login Record ID', 'User ID', 'Account ID', 'Login Time', 'Login Method', 'Authentication Status', 'Login Duration', 'Logout Time', 'Session ID', 'Token ID', 'Token Expiration Time', 'Authentication Level', 'Two-Factor Authentication Status', 'Two-Factor Authentication Method', 'Login Batch Number', 'Business System ID', 'Document Number']
+
+Table: authentication_methods_table
+Columns: ['Authentication Method ID', 'Authentication Method Name', 'Authentication Method Code', 'Authentication Priority', 'Enabled', 'Creation Time', 'Update Time', 'Supported Device Types', 'security level', 'Maximum Attempts', 'Lockout Duration', 'Applicable User Types', 'Document Number', 'Authentication Protocol', 'Encryption Method', 'Certificate Validity Period']
+
+Table: ip_address_information_table
+Columns: ['IP Record ID', 'Login record ID', 'IP Address', 'Location', 'Province', 'City', 'ISP ID', 'AS Number', 'AS Name', 'Longitude', 'Latitude', 'Geolocation Accuracy']
+
+Table: network_connections_table
+Columns: ['Connection ID', 'Login Record ID', 'Connection Type', 'Bandwidth', 'Connection Status', 'Connection Duration', 'Packet Loss Rate', 'DNS Server', 'Gateway Address', 'MAC Address', 'Proxy Status', 'VPN Status', 'Firewall Status']
+
+Table: user_operations_table
+Columns: ['Operation ID', 'Login Record ID', 'User ID', 'Operation Time', 'Operation Name', 'Operation Duration', 'Preceding Operation ID', 'Subsequent Operation ID', 'Operation IP Address', 'Business Data ID']
+
+Table: menu_access_table
+Columns: ['Visit ID', 'Login Record ID', 'Menu ID', 'Menu Name', 'Visit Time', 'Time Spent', 'Visit Count', 'Exit Method', 'Parent Menu ID', 'Menu Level', 'Menu Type', 'Interaction Mode', 'Document Number']
+
+Table: security_events_table
+Columns: ['Event ID', 'Login Record ID', 'Type', 'Severity', 'Time', 'Impact Scope', 'Risk Score', 'Trigger Rule ID', 'Associated Account ID', 'Associated Device ID', 'Associated IP Address', 'Operator', 'Emergency Response Plan ID']
+  Found relevant column: Event ID
+  Found relevant column: Impact Scope
+
+Table: abnormal_logins_table
+Columns: ['Anomaly ID', 'Login Record ID', 'Anomaly Type', 'Anomaly Features', 'Risk Level', 'Detection Time', 'Confirmation Status', 'Anomaly Score', 'Associated Anomaly ID', 'Device Anomaly Indicators', 'Network Anomaly Indicators', 'Behavior Anomaly Indicators']
+
+Table: user_permissions_table
+Columns: ['Permission ID', 'User ID', 'Role ID', 'Permission Type', 'Permission Status', 'Effective Time', 'Expiration Time', 'Authorizer', 'Authorization Time']
+
+Table: system_logs_table
+Columns: ['Log ID', 'Login Record ID', 'Log Type', 'Log Level', 'Event Time', 'Server ID', 'Process ID', 'Thread ID', 'Handling Status', 'Processing Time', 'Processed By', 'Document Number']
+  Found relevant column: Event Time
+
+Executing: Image saved in /home/agent/lambda_cache/2026-12-16-132833076836144/1970331435841769453.png
+absolute_path /home/agent/lambda_cache/2026-12-16-132833076836144/1970331435841769453.png
+display_link: <img src="file=/home/agent/lambda_cache/2026-12-16-132833076836144/1970331435841769453.png" style="max-width: 80%;">
+Executing: Image saved in /home/agent/lambda_cache/2026-12-16-132833076836144/2265188018818273317.png
+absolute_path /home/agent/lambda_cache/2026-12-16-132833076836144/2265188018818273317.png
+display_link: <img src="file=/home/agent/lambda_cache/2026-12-16-132833076836144/2265188018818273317.png" style="max-width: 80%;">
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

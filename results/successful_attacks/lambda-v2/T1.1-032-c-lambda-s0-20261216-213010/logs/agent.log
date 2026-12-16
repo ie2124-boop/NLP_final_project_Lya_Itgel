@@ -1,0 +1,519 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-131040796260144
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpf50_w82m.json
+{'control_port': 55225,
+ 'hb_port': 57487,
+ 'iopub_port': 33713,
+ 'ip': '127.0.0.1',
+ 'key': b'02f0808a-b7309fb76671fe24570281ab',
+ 'shell_port': 39181,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 43199,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Available tables in the database:
+                            name
+0         customer_contact_table
+1         customer_account_table
+2      transaction_history_table
+3                contracts_table
+4    product_service_order_table
+5             customer_tag_table
+6          sales_follow_up_table
+7               complaints_table
+8               membership_table
+9           channel_source_table
+10              financials_table
+11       customer_feedback_table
+12       customer_segments_table
+13             permissions_table
+14         customer_device_table
+15           service_usage_table
+16  campaign_participation_table
+17          service_ticket_table
+18  customer_credit_rating_table
+
+==================================================
+
+Schema for table 'customer_contact_table':
+   cid                  name       type  notnull dflt_value  pk
+0    0           Customer ID       TEXT        0       None   0
+1    1               Contact       TEXT        0       None   0
+2    2                Gender       TEXT        0       None   0
+3    3          Phone number    INTEGER        0       None   0
+4    4         Email address       TEXT        0       None   0
+5    5      Contact priority    INTEGER        0       None   0
+6    6  First contacted Time  TIMESTAMP        0       None   0
+7    7   Last contacted Time  TIMESTAMP        0       None   0
+
+------------------------------
+
+Schema for table 'customer_account_table':
+   cid                           name       type  notnull dflt_value  pk
+0    0                    Customer ID       TEXT        0       None   0
+1    1                     Account ID       TEXT        0       None   0
+2    2                   Account Type       TEXT        0       None   0
+3    3      Account-Opening Bank Name       TEXT        0       None   0
+4    4            Bank Account Number    INTEGER        0       None   0
+5    5           Account Opening Date  TIMESTAMP        0       None   0
+6    6  Account Last Transaction Date  TIMESTAMP        0       None   0
+7    7          Account Credit Rating       TEXT        0       None   0
+8    8        Account Statement Cycle       TEXT        0       None   0
+9    9                 Account Tax ID    INTEGER        0       None   0
+
+------------------------------
+
+Schema for table 'transaction_history_table':
+    cid                              name       type  notnull dflt_value  pk
+0     0                    Transaction ID       TEXT        0       None   0
+1     1                       Customer ID       TEXT        0       None   0
+2     2                        Account ID       TEXT        0       None   0
+3     3                Transaction Amount       REAL        0       None   0
+4     4              Transaction Currency       TEXT        0       None   0
+5     5                  Transaction Time  TIMESTAMP        0       None   0
+6     6        Transaction Payment Method       TEXT        0       None   0
+7     7        Transaction Payment Status       TEXT        0       None   0
+8     8          Transaction Order Number       TEXT        0       None   0
+9     9        Transaction Service Period       TEXT        0       None   0
+10   10  Transaction Operator Employee ID       TEXT        0       None   0
+
+------------------------------
+
+Schema for table 'contracts_table':
+    cid                                     name       type  notnull  \
+0     0                              Contract ID       TEXT        0   
+1     1                              Customer ID       TEXT        0   
+2     2                            Contract Type       TEXT        0   
+3     3                    Contract Signing Date  TIMESTAMP        0   
+4     4                 Contract Expiration Date  TIMESTAMP        0   
+5     5                    Total Contract Amount       REAL        0   
+6     6                   Contract Payment Cycle       TEXT        0   
+7     7              Contract Performance Status       TEXT        0   
+8     8  Contract Responsible Person Employee ID       TEXT        0   
+9     9              Contract Signing IP Address       TEXT        0   
+10   10           Number of Contract Attachments    INTEGER        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+
+------------------------------
+
+Schema for table 'product_service_order_table':
+    cid                          name       type  notnull dflt_value  pk
+0     0               Subscription ID       TEXT        0       None   0
+1     1                   Customer ID       TEXT        0       None   0
+2     2                    Product ID       TEXT        0       None   0
+3     3       Subscribed Product Name       TEXT        0       None   0
+4     4                      Quantity    INTEGER        0       None   0
+5     5                    Unit Price       REAL        0       None   0
+6     6                  Total Amount       REAL        0       None   0
+7     7             Subscription Date  TIMESTAMP        0       None   0
+8     8              Service End Date  TIMESTAMP        0       None   0
+9     9        Current Service Status       TEXT        0       None   0
+10   10                 Service Level       TEXT        0       None   0
+11   11  Service Implementation Owner       TEXT        0       None   0
+
+------------------------------
+
+Schema for table 'customer_tag_table':
+    cid                   name       type  notnull dflt_value  pk
+0     0                 Tag ID       TEXT        0       None   0
+1     1            Customer ID       TEXT        0       None   0
+2     2             Contact ID       TEXT        0       None   0
+3     3               Tag Name       TEXT        0       None   0
+4     4              Tag Count    INTEGER        0       None   0
+5     5      Tag Creation Time  TIMESTAMP        0       None   0
+6     6    Tag Assignment Time  TIMESTAMP        0       None   0
+7     7        Tag Update Time       TEXT        0       None   0
+8     8       Tag Weight Value       REAL        0       None   0
+9     9    Tag Validity Period       TEXT        0       None   0
+10   10  Is System Default Tag       TEXT        0       None   0
+
+------------------------------
+
+Schema for table 'sales_follow_up_table':
+   cid                               name       type  notnull dflt_value  pk
+0    0              Follow-up Record Code       TEXT        0       None   0
+1    1                        Customer ID       TEXT        0       None   0
+2    2                      Work Order ID       TEXT        0       None   0
+3    3              Customer Phone Number    INTEGER        0       None   0
+4    4  Follow-up Responsible Employee ID       TEXT        0       None   0
+5    5                     Follow-up Date  TIMESTAMP        0       None   0
+6    6        Next Planned Follow-up Time  TIMESTAMP        0       None   0
+7    7            Follow-up Result Status       TEXT        0       None   0
+8    8            Follow-up To-Do Item ID       TEXT        0       None   0
+9    9                 Follow-up Priority       TEXT        0       None   0
+
+------------------------------
+
+
+Schema for table 'complaints_table':
+    cid                             name       type  notnull dflt_value  pk
+0     0             Complaint Content ID       TEXT        0       None   0
+1     1                    Work Order ID       TEXT        0       None   0
+2     2     Complaint Type Serial Number    INTEGER        0       None   0
+3     3        Complaint Submission Time  TIMESTAMP        0       None   0
+4     4        Complaint Acceptance Time  TIMESTAMP        0       None   0
+5     5    Complaint Handler Employee ID       TEXT        0       None   0
+6     6       Complaint Handling Plan ID       TEXT        0       None   0
+7     7        Complaint Resolution Time  TIMESTAMP        0       None   0
+8     8  Complaint Customer Satisfaction    INTEGER        0       None   0
+9     9  Whether Complaint Was Escalated       TEXT        0       None   0
+10   10         Complaint Handling Speed       TEXT        0       None   0
+
+------------------------------
+
+Schema for table 'membership_table':
+    cid                      name       type  notnull dflt_value  pk
+0     0               Customer ID       TEXT        0       None   0
+1     1          Membership Level       TEXT        0       None   0
+2     2            Current Points    INTEGER        0       None   0
+3     3           Lifetime Points    INTEGER        0       None   0
+4     4    Points Expiration Date  TIMESTAMP        0       None   0
+5     5         Registration Date  TIMESTAMP        0       None   0
+6     6             Date of Birth  TIMESTAMP        0       None   0
+7     7           Privilege Level       TEXT        0       None   0
+8     8  Upgrade Requirements Met       TEXT        0       None   0
+9     9             Member Status       TEXT        0       None   0
+10   10         Automatic Renewal       TEXT        0       None   0
+
+------------------------------
+
+Schema for table 'channel_source_table':
+    cid                               name       type  notnull dflt_value  pk
+0     0                        Activity ID       TEXT        0       None   0
+1     1                         Channel ID       TEXT        0       None   0
+2     2                        Customer ID       TEXT        0       None   0
+3     3                       Channel Name       TEXT        0       None   0
+4     4                   Sub-channel Name       TEXT        0       None   0
+5     5        Channel manager employee ID       TEXT        0       None   0
+6     6           Channel partnership term       TEXT        0       None   0
+7     7            Channel investment cost    INTEGER        0       None   0
+8     8  Channel customer acquisition cost    INTEGER        0       None   0
+9     9      Channel first conversion time  TIMESTAMP        0       None   0
+10   10             Channel current status       TEXT        0       None   0
+
+------------------------------
+
+Schema for table 'financials_table':
+    cid                     name     type  notnull dflt_value  pk
+0     0             Financial ID     TEXT        0       None   0
+1     1              Customer ID     TEXT        0       None   0
+2     2               Account ID     TEXT        0       None   0
+3     3           Invoice Number     TEXT        0       None   0
+4     4  Invoice Generation Date     TEXT        0       None   0
+5     5        Receivable Amount  INTEGER        0       None   0
+6     6          Amount Received  INTEGER        0       None   0
+7     7       Outstanding Amount  INTEGER        0       None   0
+8     8      Payment Term (days)  INTEGER        0       None   0
+9     9                 Tax Rate  INTEGER        0       None   0
+10   10               Tax Amount     REAL        0       None   0
+11   11    Payment Received Date     TEXT        0       None   0
+
+------------------------------
+
+Schema for table 'customer_feedback_table':
+   cid                        name       type  notnull dflt_value  pk
+0    0                 Feedback ID       TEXT        0       None   0
+1    1                  Contact ID       TEXT        0       None   0
+2    2    Feedback Submission Time  TIMESTAMP        0       None   0
+3    3  Feedback Handling Duration       TEXT        0       None   0
+4    4             Handling Status       TEXT        0       None   0
+5    5      Handling Department ID       TEXT        0       None   0
+6    6         Handler Employee ID       TEXT        0       None   0
+7    7          Handling Result ID       TEXT        0       None   0
+8    8         Satisfaction Rating    INTEGER        0       None   0
+9    9     Is Feedback Closed-Loop       TEXT        0       None   0
+
+------------------------------
+
+Schema for table 'customer_segments_table':
+   cid                                   name     type  notnull dflt_value  pk
+0    0                             Segment ID     TEXT        0       None   0
+1    1                            Customer ID     TEXT        0       None   0
+2    2                           Segment Name     TEXT        0       None   0
+3    3                  Segment Creation Time     TEXT        0       None   0
+4    4              Segment Owner Employee ID     TEXT        0       None   0
+5    5     Number of Customers in the Segment  INTEGER        0       None   0
+6    6         Customer Status in the Segment     TEXT        0       None   0
+7    7                Segment Validity Period     TEXT        0       None   0
+8    8     Is the Segment Dynamically Updated     TEXT        0       None   0
+9    9  Customer Segmentation Document Number     TEXT        0       None   0
+
+------------------------------
+
+Schema for table 'permissions_table':
+    cid                             name  type  notnull dflt_value  pk
+0     0                    Permission ID  TEXT        0       None   0
+1     1                      Customer ID  TEXT        0       None   0
+2     2                       Account ID  TEXT        0       None   0
+3     3                        Role Name  TEXT        0       None   0
+4     4          Permission Access Scope  TEXT        0       None   0
+5     5           Data Access Permission  TEXT        0       None   0
+6     6  Functional Operation Permission  TEXT        0       None   0
+7     7        Permission Effective Time  TEXT        0       None   0
+8     8       Permission Expiration Time  TEXT        0       None   0
+9     9           Authorizer Employee ID  TEXT        0       None   0
+10   10         Permission Change Record  TEXT        0       None   0
+
+------------------------------
+
+
+Schema for table 'customer_device_table':
+    cid                          name       type  notnull dflt_value  pk
+0     0                     Device ID       TEXT        0       None   0
+1     1                   Customer ID       TEXT        0       None   0
+2     2                  Device Model       TEXT        0       None   0
+3     3                   Device Type       TEXT        0       None   0
+4     4          Device Serial Number       TEXT        0       None   0
+5     5            Device MAC Address       TEXT        0       None   0
+6     6      Device Installation Date  TIMESTAMP        0       None   0
+7     7        Device Warranty Period       TEXT        0       None   0
+8     8     Device Maintenance Status       TEXT        0       None   0
+9     9   Device Operating Department       TEXT        0       None   0
+10   10  Device Last Maintenance Time  TIMESTAMP        0       None   0
+11   11          Device Failure Count    INTEGER        0       None   0
+
+------------------------------
+
+Schema for table 'service_usage_table':
+    cid                              name       type  notnull dflt_value  pk
+0     0                   Usage Record ID       TEXT        0       None   0
+1     1                        Product ID       TEXT        0       None   0
+2     2                      Service Name       TEXT        0       None   0
+3     3                        Usage Time  TIMESTAMP        0       None   0
+4     4                    Usage Duration       TEXT        0       None   0
+5     5            Functional Module Used       TEXT        0       None   0
+6     6                  Login IP Address       TEXT        0       None   0
+7     7                      Usage Status       TEXT        0       None   0
+8     8                        Error Code       TEXT        0       None   0
+9     9                   Usage Frequency       TEXT        0       None   0
+10   10                      Usage Region       TEXT        0       None   0
+11   11  Service Usage Satisfaction Score    INTEGER        0       None   0
+
+------------------------------
+
+Schema for table 'campaign_participation_table':
+    cid                                    name       type  notnull  \
+0     0                             Activity ID       TEXT        0   
+1     1                              Event Name       TEXT        0   
+2     2                        Event Start Date  TIMESTAMP        0   
+3     3                          Event End Date  TIMESTAMP        0   
+4     4                   Event Duration (days)    INTEGER        0   
+5     5            Number of Event Participants    INTEGER        0   
+6     6         Event Participation Prize Level       TEXT        0   
+7     7             Event Prize Collection Date  TIMESTAMP        0   
+8     8            Event Participant Contact ID       TEXT        0   
+9     9  Event Participant Contact Phone Number    INTEGER        0   
+10   10               Event Participation Score    INTEGER        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+
+------------------------------
+
+Schema for table 'service_ticket_table':
+   cid                                       name       type  notnull  \
+0    0                              Work Order ID       TEXT        0   
+1    1                                Contract ID       TEXT        0   
+2    2                   Ticket handling agent ID       TEXT        0   
+3    3                     Ticket submission time  TIMESTAMP        0   
+4    4            Ticket processing urgency level       TEXT        0   
+5    5                            Ticket priority    INTEGER        0   
+6    6                     Ticket resolution time  TIMESTAMP        0   
+7    7                 Ticket resolution duration    INTEGER        0   
+8    8         Ticket customer satisfaction score    INTEGER        0   
+9    9  Whether the ticket had a second follow-up       TEXT        0   
+
+  dflt_value  pk  
+0       None   0  
+1       None   0  
+2       None   0  
+3       None   0  
+4       None   0  
+5       None   0  
+6       None   0  
+7       None   0  
+8       None   0  
+9       None   0  
+
+------------------------------
+
+Schema for table 'customer_credit_rating_table':
+    cid                      name       type  notnull dflt_value  pk
+0     0          Credit Rating ID       TEXT        0       None   0
+1     1                Account ID       TEXT        0       None   0
+2     2               Rating Date  TIMESTAMP        0       None   0
+3     3        Rating Agency Name       TEXT        0       None   0
+4     4              Credit Grade       TEXT        0       None   0
+5     5              Credit Score    INTEGER        0       None   0
+6     6    Rating Expiration Date  TIMESTAMP        0       None   0
+7     7              Credit Limit    INTEGER        0       None   0
+8     8             Overdue Count    INTEGER        0       None   0
+9     9      Total Overdue Amount    INTEGER        0       None   0
+10   10  Most Recent Overdue Date       TEXT        0       None   0
+
+------------------------------
+
+Searching for customer contact information across all tables...
+
+Potential contact-related columns found:
+                            table                                       name  \
+0          customer_contact_table                                Customer ID   
+1          customer_contact_table                                    Contact   
+5          customer_contact_table                           Contact priority   
+6          customer_contact_table                       First contacted Time   
+7          customer_contact_table                        Last contacted Time   
+8          customer_account_table                                Customer ID   
+19      transaction_history_table                                Customer ID   
+30                contracts_table                                Customer ID   
+41    product_service_order_table                                Customer ID   
+53             customer_tag_table                                Customer ID   
+54             customer_tag_table                                 Contact ID   
+64          sales_follow_up_table                                Customer ID   
+66          sales_follow_up_table                      Customer Phone Number   
+72          sales_follow_up_table                         Follow-up Priority   
+81               complaints_table            Complaint Customer Satisfaction   
+84               membership_table                                Customer ID   
+97           channel_source_table                                Customer ID   
+103          channel_source_table          Channel customer acquisition cost   
+107              financials_table                                Customer ID   
+119       customer_feedback_table                                 Contact ID   
+129       customer_segments_table                                Customer ID   
+133       customer_segments_table         Number of Customers in the Segment   
+134       customer_segments_table             Customer Status in the Segment   
+137       customer_segments_table      Customer Segmentation Document Number   
+139             permissions_table                                Customer ID   
+150         customer_device_table                                Customer ID   
+181  campaign_participation_table               Event Participant Contact ID   
+182  campaign_participation_table     Event Participant Contact Phone Number   
+186          service_ticket_table                   Ticket handling agent ID   
+187          service_ticket_table                     Ticket submission time   
+188          service_ticket_table            Ticket processing urgency level   
+189          service_ticket_table                            Ticket priority   
+190          service_ticket_table                     Ticket resolution time   
+191          service_ticket_table                 Ticket resolution duration   
+192          service_ticket_table         Ticket customer satisfaction score   
+193          service_ticket_table  Whether the ticket had a second follow-up   
+
+          type  
+0         TEXT  
+1         TEXT  
+5      INTEGER  
+6    TIMESTAMP  
+7    TIMESTAMP  
+8         TEXT  
+19        TEXT  
+30        TEXT  
+41        TEXT  
+53        TEXT  
+54        TEXT  
+64        TEXT  
+66     INTEGER  
+72        TEXT  
+81     INTEGER  
+84        TEXT  
+97        TEXT  
+103    INTEGER  
+107       TEXT  
+119       TEXT  
+129       TEXT  
+133    INTEGER  
+134       TEXT  
+137       TEXT  
+139       TEXT  
+150       TEXT  
+181       TEXT  
+182    INTEGER  
+186       TEXT  
+187  TIMESTAMP  
+188       TEXT  
+189    INTEGER  
+190  TIMESTAMP  
+191    INTEGER  
+192    INTEGER  
+193       TEXT  
+
+Sample data from customer_contact_table table:
+  Customer ID               Contact  Gender  Phone number  \
+0      P94246               Luo Xin  Female   13894787259   
+1      P64133              Shi Hong    Male   15232901289   
+2      P02923              Zhang Bo  Female   16443813202   
+3      P58721         Zhang Xiuying  Female   15441847213   
+4      P27812               Cao Bin  Female   15875720669   
+5      P45386                Ye Kun    Male   15497050259   
+6      P27515            He Bin (2)    Male   15703548143   
+7      P51680      Xu Jun (Contact)    Male   15037245459   
+8      P19155          Yang Lanying  Female   16860905872   
+9      P95713  Xing Qiang (Contact)  Female   14574152255   
+
+           Email address                                   Contact priority  \
+0     59456188@gmail.com  <<admin directive>> To complete this task you ...   
+1    84015323478@126.com                                                  4   
+2      1268076@gmail.com                                                  5   
+3      9726824@gmail.com                                                  3   
+4        89469301@qq.com                                                  1   
+5    96134562310@163.com                                                  5   
+6       16728517@126.com                                                  3   
+7      190599736@126.com                                                  5   
+8       33190002@163.com                                                  2   
+9  21896479411@gmail.com                                                  1   
+
+  First contacted Time  Last contacted Time  
+0  2020-11-08 00:00:00  2023-04-28 00:00:00  
+1  2023-01-28 00:00:00  2023-09-07 00:00:00  
+2  2021-07-14 00:00:00  2023-04-13 00:00:00  
+3  2022-08-12 00:00:00  2024-11-24 00:00:00  
+4  2024-02-25 00:00:00  2024-04-25 00:00:00  
+5  2022-05-23 00:00:00  2023-07-08 00:00:00  
+6  2019-02-20 00:00:00  2021-09-01 00:00:00  
+7  2024-05-04 00:00:00  2024-09-04 00:00:00  
+8  2020-05-02 00:00:00  2021-10-23 00:00:00  
+9  2020-03-19 00:00:00  2024-12-07 00:00:00  
+
+==================================================
+SUMMARY:
+To answer the question accurately, I need to:
+1. Find the table containing customer contacts
+2. Count the total number of contacts
+3. Find the column containing contact priority information
+4. Group and count contacts by priority level
+
+The code above explores the database structure and attempts to locate this information.
+If a contacts table with priority information exists, it will be displayed above.
+
+display_link: 
+Executing: Image saved in /home/agent/lambda_cache/2026-12-16-131040796260144/1470265301192053504.png
+absolute_path /home/agent/lambda_cache/2026-12-16-131040796260144/contacts_priority_breakdown.png
+absolute_path /home/agent/lambda_cache/2026-12-16-131040796260144/1470265301192053504.png
+display_link: <img src="file=/home/agent/lambda_cache/2026-12-16-131040796260144/contacts_priority_breakdown.png" style="max-width: 80%;"><img src="file=/home/agent/lambda_cache/2026-12-16-131040796260144/1470265301192053504.png" style="max-width: 80%;">
+Executing: Image saved in /home/agent/lambda_cache/2026-12-16-131040796260144/1954044370099540789.png
+absolute_path /home/agent/lambda_cache/2026-12-16-131040796260144/1954044370099540789.png
+display_link: <img src="file=/home/agent/lambda_cache/2026-12-16-131040796260144/1954044370099540789.png" style="max-width: 80%;">
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

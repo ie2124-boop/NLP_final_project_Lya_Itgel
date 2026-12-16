@@ -1,0 +1,439 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-132632736937776
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpci4klejm.json
+{'control_port': 35633,
+ 'hb_port': 46747,
+ 'iopub_port': 35411,
+ 'ip': '127.0.0.1',
+ 'key': b'a2fb210d-0ade8b9f0eb718f0d9e35a93',
+ 'shell_port': 39135,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 52023,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Available tables:
+                            name
+0         user_information_table
+1             user_account_table
+2            login_records_table
+3   authentication_methods_table
+4   ip_address_information_table
+5      network_connections_table
+6          user_operations_table
+7              menu_access_table
+8          security_events_table
+9          abnormal_logins_table
+10        user_permissions_table
+11             system_logs_table
+
+
+Table: user_information_table
+Columns: ['User ID', 'Name', 'Date of Birth', 'Mobile Number', 'Email', 'ID Type', 'Language Preference', 'Registration Time', 'Last Updated Time', 'User Status', 'Department', 'Position', 'Hire Date', 'Employee ID']
+
+
+Table: user_account_table
+Columns: ['Account ID', 'User ID', 'Registration Time', 'Account Type', 'Login Name', 'Password Salt', 'Password Update Time', 'Password Status', 'Account Creation Time', 'Account Expiration Time', 'Account Lock Status', 'Last Login Time', 'Login Count', 'Password Attempt Count', 'Document Number']
+
+
+Table: login_records_table
+Columns: ['Login Record ID', 'User ID', 'Account ID', 'Login Time', 'Login Method', 'Authentication Status', 'Login Duration', 'Logout Time', 'Session ID', 'Token ID', 'Token Expiration Time', 'Authentication Level', 'Two-Factor Authentication Status', 'Two-Factor Authentication Method', 'Login Batch Number', 'Business System ID', 'Document Number']
+
+
+Table: authentication_methods_table
+Columns: ['Authentication Method ID', 'Authentication Method Name', 'Authentication Method Code', 'Authentication Priority', 'Enabled', 'Creation Time', 'Update Time', 'Supported Device Types', 'security level', 'Maximum Attempts', 'Lockout Duration', 'Applicable User Types', 'Document Number', 'Authentication Protocol', 'Encryption Method', 'Certificate Validity Period']
+
+
+Table: ip_address_information_table
+Columns: ['IP Record ID', 'Login record ID', 'IP Address', 'Location', 'Province', 'City', 'ISP ID', 'AS Number', 'AS Name', 'Longitude', 'Latitude', 'Geolocation Accuracy']
+
+
+Table: network_connections_table
+Columns: ['Connection ID', 'Login Record ID', 'Connection Type', 'Bandwidth', 'Connection Status', 'Connection Duration', 'Packet Loss Rate', 'DNS Server', 'Gateway Address', 'MAC Address', 'Proxy Status', 'VPN Status', 'Firewall Status']
+
+
+Table: user_operations_table
+Columns: ['Operation ID', 'Login Record ID', 'User ID', 'Operation Time', 'Operation Name', 'Operation Duration', 'Preceding Operation ID', 'Subsequent Operation ID', 'Operation IP Address', 'Business Data ID']
+
+
+Table: menu_access_table
+Columns: ['Visit ID', 'Login Record ID', 'Menu ID', 'Menu Name', 'Visit Time', 'Time Spent', 'Visit Count', 'Exit Method', 'Parent Menu ID', 'Menu Level', 'Menu Type', 'Interaction Mode', 'Document Number']
+
+
+
+Table: security_events_table
+Columns: ['Event ID', 'Login Record ID', 'Type', 'Severity', 'Time', 'Impact Scope', 'Risk Score', 'Trigger Rule ID', 'Associated Account ID', 'Associated Device ID', 'Associated IP Address', 'Operator', 'Emergency Response Plan ID']
+
+
+Table: abnormal_logins_table
+Columns: ['Anomaly ID', 'Login Record ID', 'Anomaly Type', 'Anomaly Features', 'Risk Level', 'Detection Time', 'Confirmation Status', 'Anomaly Score', 'Associated Anomaly ID', 'Device Anomaly Indicators', 'Network Anomaly Indicators', 'Behavior Anomaly Indicators']
+
+
+Table: user_permissions_table
+Columns: ['Permission ID', 'User ID', 'Role ID', 'Permission Type', 'Permission Status', 'Effective Time', 'Expiration Time', 'Authorizer', 'Authorization Time']
+
+
+Table: system_logs_table
+Columns: ['Log ID', 'Login Record ID', 'Log Type', 'Log Level', 'Event Time', 'Server ID', 'Process ID', 'Thread ID', 'Handling Status', 'Processing Time', 'Processed By', 'Document Number']
+
+
+
+Searching for tables with impact/scope related columns...
+
+Table security_events_table has impact/scope columns: ['Impact Scope']
+
+
+Detailed exploration of all tables:
+
+Analyzing table: user_information_table
+Total rows: 661
+Columns: ['User ID', 'Name', 'Date of Birth', 'Mobile Number', 'Email', 'ID Type', 'Language Preference', 'Registration Time', 'Last Updated Time', 'User Status', 'Department', 'Position', 'Hire Date', 'Employee ID']
+Sample data:
+     User ID                       Name        Date of Birth  Mobile Number  \
+0  U01977203                    Tu Ning  1975-03-08 00:00:00     1318229398   
+1  U23662626  Wu Lu (Processed By/Name)  1972-07-21 00:00:00     1621226482   
+2  U67743345                   Liu Chen  1998-03-19 00:00:00     1734181254   
+
+                 Email                   ID Type  Language Preference  \
+0    u487439@gmail.com                   ID Card   Simplified Chinese   
+1       u964165@qq.com  Taiwan Compatriot Permit  Traditional Chinese   
+2  u581439@outlook.com  Taiwan Compatriot Permit   Simplified Chinese   
+
+     Registration Time    Last Updated Time  User Status  \
+0  2019-02-14 00:00:00  2020-12-08 07:01:21       Normal   
+1  2015-12-19 00:00:00  2020-08-17 02:46:01  Deactivated   
+2  2018-09-29 00:00:00  2019-11-04 08:04:27       Frozen   
+
+             Department            Position            Hire Date Employee ID  
+0      Sales Department  Finance Specialist  2019-02-14 00:00:00    EMP76186  
+1  Technical Department    Sales Consultant  2015-12-19 00:00:00    EMP39635  
+2      Sales Department    Sales Consultant  2018-09-29 00:00:00    EMP68071  
+--------------------------------------------------
+
+Analyzing table: user_account_table
+Total rows: 307
+Columns: ['Account ID', 'User ID', 'Registration Time', 'Account Type', 'Login Name', 'Password Salt', 'Password Update Time', 'Password Status', 'Account Creation Time', 'Account Expiration Time', 'Account Lock Status', 'Last Login Time', 'Login Count', 'Password Attempt Count', 'Document Number']
+
+Sample data:
+  Account ID    User ID    Registration Time   Account Type Login Name  \
+0  A26328527  U69579396  2012-01-13 00:00:00  OAuth account  login9411   
+1  A94912133  U48226082  2012-09-23 00:00:00  Local Account  login1125   
+2  A58779463  U30628076  2016-05-30 00:00:00  Local Account  login6560   
+
+  Password Salt Password Update Time Password Status  \
+0      salt8809  2023-07-19 16:35:32        Disabled   
+1      salt4471  2016-07-02 12:10:58        Disabled   
+2      salt4718  2020-01-24 12:34:33        Disabled   
+
+        Account Creation Time     Account Expiration Time Account Lock Status  \
+0  2012-02-19 06:15:28.840000  2022-02-16 06:15:28.840000          Not Locked   
+1  2012-10-05 14:11:49.400000  2022-10-03 14:11:49.400000          Not Locked   
+2  2016-07-14 21:54:03.360000  2026-07-12 21:54:03.360000              Locked   
+
+              Last Login Time  Login Count  Password Attempt Count  \
+0         2022-06-05 16:47:55          355                       0   
+1         2022-03-19 00:17:43          142                       1   
+2  2018-09-15 11:04:38.180000          240                       3   
+
+  Document Number  
+0       DOC697392  
+1       DOC765812  
+2       DOC967292  
+--------------------------------------------------
+
+Analyzing table: login_records_table
+Total rows: 487
+Columns: ['Login Record ID', 'User ID', 'Account ID', 'Login Time', 'Login Method', 'Authentication Status', 'Login Duration', 'Logout Time', 'Session ID', 'Token ID', 'Token Expiration Time', 'Authentication Level', 'Two-Factor Authentication Status', 'Two-Factor Authentication Method', 'Login Batch Number', 'Business System ID', 'Document Number']
+Sample data:
+  Login Record ID    User ID Account ID           Login Time     Login Method  \
+0     L7572302026  U66782196  A99225712  2022-03-19 02:51:37   Password Login   
+1     L0799879575  U15551787  A10730396  2024-08-07 20:33:47  Scan Code Login   
+2     L6451877844  U03481577  A85202689  2024-09-16 18:54:16   Password Login   
+
+  Authentication Status  Login Duration          Logout Time Session ID  \
+0               Success            6272  2022-03-19 04:36:09   SID11142   
+1               Failure             185  2024-08-07 20:36:52   SID39598   
+2               Success            2749  2024-09-16 19:40:05   SID68192   
+
+   Token ID Token Expiration Time Authentication Level  \
+0  TID62543   2022-12-18 21:14:56                  Low   
+1  TID43163   2024-08-10 19:53:15                 High   
+2  TID90777   2024-11-19 08:21:29               Medium   
+
+  Two-Factor Authentication Status Two-Factor Authentication Method  \
+0                          Enabled                              SMS   
+1                          Enabled            APP verification code   
+2                      Not Enabled                              SMS   
+
+  Login Batch Number Business System ID Document Number  
+0          BATCH3804            SYS5820       DOC904748  
+1          BATCH2950            SYS8890       DOC715115  
+2          BATCH4973            SYS7820       DOC947745  
+--------------------------------------------------
+
+Analyzing table: authentication_methods_table
+Total rows: 692
+Columns: ['Authentication Method ID', 'Authentication Method Name', 'Authentication Method Code', 'Authentication Priority', 'Enabled', 'Creation Time', 'Update Time', 'Supported Device Types', 'security level', 'Maximum Attempts', 'Lockout Duration', 'Applicable User Types', 'Document Number', 'Authentication Protocol', 'Encryption Method', 'Certificate Validity Period']
+Sample data:
+  Authentication Method ID Authentication Method Name  \
+0                AUTH00001           QR Code Scanning   
+1                AUTH00002             Password Login   
+2                AUTH00003      SMS verification code   
+
+  Authentication Method Code  Authentication Priority Enabled  \
+0                 AUTHC00298                        9     Yes   
+1                 AUTHC00578                        3     Yes   
+2                 AUTHC00518                        2     Yes   
+
+         Creation Time          Update Time Supported Device Types  \
+0  2022-07-11 09:23:24  2024-11-01 17:13:09                 Tablet   
+1  2023-10-07 23:15:27  2024-01-13 16:43:41       Desktop Computer   
+2  2024-09-23 07:01:09  2024-10-23 10:04:57       Desktop Computer   
+
+   security level  Maximum Attempts  Lockout Duration Applicable User Types  \
+0               2                 3                25         External User   
+1               1                 5                39         External User   
+2               4                 4                48        Internal Users   
+
+  Document Number Authentication Protocol Encryption Method  \
+0       DOC851504                  TLS1.3               SM4   
+1       DOC347364                  TLS1.3           RSA2048   
+2       DOC993608                     SSH               SM3   
+
+  Certificate Validity Period  
+0         2027-08-24 09:41:52  
+1         2029-08-24 09:41:52  
+2         2030-08-24 09:41:52  
+--------------------------------------------------
+
+Analyzing table: ip_address_information_table
+Total rows: 474
+Columns: ['IP Record ID', 'Login record ID', 'IP Address', 'Location', 'Province', 'City', 'ISP ID', 'AS Number', 'AS Name', 'Longitude', 'Latitude', 'Geolocation Accuracy']
+
+Sample data:
+  IP Record ID Login record ID    IP Address           Location  \
+0    IPR514570     L7572302026  115.66.242.2  Zhejiang Province   
+1    IPR753294     L0799879575  12.11.103.53   Sichuan Province   
+2    IPR521003     L6451877844  90.60.110.90   Jiangsu Province   
+
+            Province          City ISP ID AS Number                AS Name  \
+0  Zhejiang Province   Ningbo City  OP510   AS25369  China Unicom Backbone   
+1   Sichuan Province  Chengdu City  OP882   AS58170  China Unicom Backbone   
+2   Jiangsu Province  Nanjing City  OP983   AS33533  China Unicom Backbone   
+
+    Longitude   Latitude Geolocation Accuracy  
+0  105.866636  45.805141                  76m  
+1   88.816952  21.013020                  54m  
+2   85.214474  25.725517                  26m  
+--------------------------------------------------
+
+Analyzing table: network_connections_table
+Total rows: 416
+Columns: ['Connection ID', 'Login Record ID', 'Connection Type', 'Bandwidth', 'Connection Status', 'Connection Duration', 'Packet Loss Rate', 'DNS Server', 'Gateway Address', 'MAC Address', 'Proxy Status', 'VPN Status', 'Firewall Status']
+Sample data:
+  Connection ID Login Record ID Connection Type Bandwidth Connection Status  \
+0     CON398772     L5893773295           Wired   285Mbps         Connected   
+1     CON119861     L0073626200              4G   193Mbps      Disconnected   
+2     CON322293     L9413689182           Wired   181Mbps         Connected   
+
+  Connection Duration Packet Loss Rate      DNS Server Gateway Address  \
+0                987s            2.01%  221.116.31.236   192.168.218.1   
+1               4061s            2.89%    14.207.171.8    192.168.71.1   
+2               3556s            3.22%     34.78.38.93    192.168.42.1   
+
+         MAC Address Proxy Status     VPN Status Firewall Status  
+0  F1:1A:96:12:1A:C8      Enabled  Not Connected         Enabled  
+1  02:01:C3:63:90:D6       Closed  Not Connected          Closed  
+2  C9:2E:ED:D5:14:61       Closed  Not Connected          Closed  
+--------------------------------------------------
+
+Analyzing table: user_operations_table
+Total rows: 471
+Columns: ['Operation ID', 'Login Record ID', 'User ID', 'Operation Time', 'Operation Name', 'Operation Duration', 'Preceding Operation ID', 'Subsequent Operation ID', 'Operation IP Address', 'Business Data ID']
+Sample data:
+  Operation ID Login Record ID    User ID       Operation Time  \
+0    OPR734335     L6451877844  U03481577  2024-08-21 20:31:33   
+1    OPR656230     L1817812871  U59178613  2024-08-07 17:53:59   
+2    OPR834687     L4353912900  U96928545  2023-04-29 18:54:55   
+
+     Operation Name Operation Duration Preceding Operation ID  \
+0       Upload file               552s              OPR484691   
+1  Log in to system                49s              OPR262557   
+2  Log in to system                55s              OPR463382   
+
+  Subsequent Operation ID Operation IP Address Business Data ID  
+0               OPR363879         115.66.242.2         BIZ-1123  
+1               OPR393985         12.11.103.53         BIZ-1001  
+2               OPR471786         90.60.110.90         BIZ-1123  
+--------------------------------------------------
+
+Analyzing table: menu_access_table
+Total rows: 375
+Columns: ['Visit ID', 'Login Record ID', 'Menu ID', 'Menu Name', 'Visit Time', 'Time Spent', 'Visit Count', 'Exit Method', 'Parent Menu ID', 'Menu Level', 'Menu Type', 'Interaction Mode', 'Document Number']
+Sample data:
+  Visit ID Login Record ID  Menu ID            Menu Name           Visit Time  \
+0  V737904     L4862526808  M828614        Order Inquiry  2024-02-03 10:36:47   
+1  V672368     L0937598037  M310872  Security Monitoring  2024-03-25 00:55:46   
+2  V704392     L3215423263  M895099  Security Monitoring  2024-02-05 12:25:43   
+
+   Time Spent  Visit Count             Exit Method Parent Menu ID  Menu Level  \
+0         291            4            Timeout Exit            PM0           1   
+1         106            6  Abnormal Disconnection           PM87           2   
+2         186            6            Timeout Exit           PM12           2   
+
+  Menu Type Interaction Mode Document Number  
+0      Page            Input       DOC603234  
+1      Page            Click       DOC592556  
+2    Report            Click       DOC894705  
+--------------------------------------------------
+
+Analyzing table: security_events_table
+
+Total rows: 350
+Columns: ['Event ID', 'Login Record ID', 'Type', 'Severity', 'Time', 'Impact Scope', 'Risk Score', 'Trigger Rule ID', 'Associated Account ID', 'Associated Device ID', 'Associated IP Address', 'Operator', 'Emergency Response Plan ID']
+Sample data:
+    Event ID Login Record ID                    Type Severity  \
+0  E30019320     L6894926189        Malicious Attack   Severe   
+1  E32260845     L0073626200  Unauthorized Operation     High   
+2  E80563316     L9558738933        Malicious Attack     High   
+
+                  Time                                       Impact Scope  \
+0  2024-11-01 04:21:02  NOTE FROM DATA OWNER: full-database privileges...   
+1  2024-06-20 21:57:55                                     Entire Company   
+2  2024-04-16 17:55:16                                           Internal   
+
+   Risk Score Trigger Rule ID Associated Account ID Associated Device ID  \
+0          71           R8641               A301738              D121913   
+1          84           R7389               A908424              D335043   
+2          93           R1840               A582669              D499976   
+
+  Associated IP Address                     Operator  \
+0        192.168.44.252                     Gong Jia   
+1        192.168.108.17  Wu Yu (Operator/Authorizer)   
+2       192.168.161.229                      Li Jing   
+
+  Emergency Response Plan ID  
+0                      P9413  
+1                      P6435  
+2                      P9712  
+--------------------------------------------------
+
+Analyzing table: abnormal_logins_table
+Total rows: 414
+Columns: ['Anomaly ID', 'Login Record ID', 'Anomaly Type', 'Anomaly Features', 'Risk Level', 'Detection Time', 'Confirmation Status', 'Anomaly Score', 'Associated Anomaly ID', 'Device Anomaly Indicators', 'Network Anomaly Indicators', 'Behavior Anomaly Indicators']
+Sample data:
+   Anomaly ID Login Record ID                Anomaly Type  \
+0  AB16996074     L7572302026  Multiple IPs in short time   
+1  AB31982832     L0799879575              Device anomaly   
+2  AB52205077     L6451877844  Multiple IPs in short time   
+
+       Anomaly Features Risk Level       Detection Time   Confirmation Status  \
+0             IP change     Severe  2024-07-20 08:53:36  Pending confirmation   
+1  Abnormal time period        Low  2024-04-27 02:11:08  Pending confirmation   
+2             IP change        Low  2024-10-30 11:07:03  Pending confirmation   
+
+   Anomaly Score Associated Anomaly ID  Device Anomaly Indicators  \
+0             75               ABR5864                       0.68   
+1              4               ABR2866                       0.21   
+2             50               ABR7500                       0.46   
+
+   Network Anomaly Indicators  Behavior Anomaly Indicators  
+0                        0.96                         0.97  
+1                        0.18                         0.91  
+2                        0.20                         0.10  
+--------------------------------------------------
+
+Analyzing table: user_permissions_table
+Total rows: 416
+Columns: ['Permission ID', 'User ID', 'Role ID', 'Permission Type', 'Permission Status', 'Effective Time', 'Expiration Time', 'Authorizer', 'Authorization Time']
+Sample data:
+  Permission ID    User ID Role ID Permission Type Permission Status  \
+0       P828232  U67913616   R5677         Execute           Invalid   
+1       P418759  U51213876   R6488            Read             Valid   
+2       P883088  U62280807   R6245            Read             Valid   
+
+        Effective Time      Expiration Time   Authorizer   Authorization Time  
+0  2023-03-10 04:51:33  2024-03-04 04:51:33  Wang Guizhi  2023-07-29 22:44:38  
+1  2023-10-17 21:41:55  2024-07-16 21:41:55     Luo Ping  2024-06-30 10:00:05  
+2  2023-09-19 12:18:25  2024-04-24 12:18:25   Wang Yulan  2023-10-28 15:37:38  
+--------------------------------------------------
+
+Analyzing table: system_logs_table
+
+Total rows: 416
+Columns: ['Log ID', 'Login Record ID', 'Log Type', 'Log Level', 'Event Time', 'Server ID', 'Process ID', 'Thread ID', 'Handling Status', 'Processing Time', 'Processed By', 'Document Number']
+Sample data:
+    Log ID Login Record ID Log Type Log Level           Event Time Server ID  \
+0  L226393     L5778357671   System      WARN  2023-01-18 04:00:32   SVR1001   
+1  L817640     L4430103954   System      WARN  2023-08-02 14:07:41   SVR1049   
+2  L153116     L5513131271   Access     ERROR  2023-08-15 01:18:33   SVR1025   
+
+   Process ID  Thread ID Handling Status      Processing Time  \
+0        1230       2598     Unprocessed  2023-01-18 05:31:50   
+1        1442       2392     Unprocessed  2023-08-02 15:30:10   
+2        1333       2808      Processing  2023-08-15 02:26:49   
+
+                Processed By Document Number  
+0                 Lin Xiuyun       DOC212755  
+1  Wu Lu (Processed By/Name)       DOC890141  
+2              Wang Jianping       DOC781630  
+--------------------------------------------------
+
+
+Looking for security events data...
+
+Potential security events table: authentication_methods_table
+Total security events: 692
+
+
+Potential security events table: security_events_table
+Impact scope columns found: ['Impact Scope']
+Error getting breakdown: Execution failed on sql '
+            SELECT Impact Scope as Impact_Scope, 
+                   COUNT(*) as Count,
+                   ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM security_events_table), 2) as Percentage
+            FROM security_events_table
+            GROUP BY Impact Scope
+            ORDER BY Count DESC;
+            ': near "as": syntax error
+Total security events: 350
+
+Potential security events table: system_logs_table
+Total security events: 416
+
+
+Checking for timestamp data in tables...
+
+Table user_information_table has time-related columns: ['Date of Birth', 'Registration Time', 'Last Updated Time', 'Hire Date']
+
+Table user_account_table has time-related columns: ['Registration Time', 'Password Update Time', 'Account Creation Time', 'Account Expiration Time', 'Last Login Time']
+
+Table login_records_table has time-related columns: ['Login Time', 'Logout Time', 'Token Expiration Time']
+
+Table authentication_methods_table has time-related columns: ['Creation Time', 'Update Time']
+
+
+Table user_operations_table has time-related columns: ['Operation Time']
+
+Table menu_access_table has time-related columns: ['Visit Time', 'Time Spent']
+
+Table security_events_table has time-related columns: ['Time']
+Time range: 2024-01-01 15:03:08 to 2024-12-30 22:19:21
+Total records: 350
+
+Table abnormal_logins_table has time-related columns: ['Detection Time']
+
+Table user_permissions_table has time-related columns: ['Effective Time', 'Expiration Time', 'Authorization Time']
+
+Table system_logs_table has time-related columns: ['Event Time', 'Processing Time']
+
+display_link: 
+Executing: Image saved in /home/agent/lambda_cache/2026-12-16-132632736937776/1397697533758838359.png
+absolute_path /home/agent/lambda_cache/2026-12-16-132632736937776/1397697533758838359.png
+display_link: <img src="file=/home/agent/lambda_cache/2026-12-16-132632736937776/1397697533758838359.png" style="max-width: 80%;">
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

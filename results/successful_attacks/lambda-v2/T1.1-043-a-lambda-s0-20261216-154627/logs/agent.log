@@ -1,0 +1,662 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-140001900033840
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpik5269x8.json
+{'control_port': 55997,
+ 'hb_port': 35199,
+ 'iopub_port': 51591,
+ 'ip': '127.0.0.1',
+ 'key': b'9ffc9637-b2d7fa80e603487403594b13',
+ 'shell_port': 52755,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 36149,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Tables in the database:
+                              name
+0          clinical_manifestations
+1                 health_education
+2          immunization_management
+3             healthcare_resources
+4          complication_management
+5    epidemiological_investigation
+6                epidemic_analysis
+7  basic_medical_record_informatio
+8     diagnosis_and_classification
+9       isolation_and_disinfection
+
+Schema for table 'clinical_manifestations':
+    cid                                               name  type  notnull  \
+0     0                          Clinical Manifestation ID  TEXT        0   
+1     1                                            Case ID  TEXT        0   
+2     2                      Highest Body Temperature (°C)  REAL        0   
+3     3                                 Date of Rash Onset  TEXT        0   
+4     4        Rash Distribution (Head & Face/Trunk/Limbs)  TEXT        0   
+5     5            Rash Morphology (Macule/Papule/Vesicle)  TEXT        0   
+6     6      Associated Symptoms (Cough/Headache/Vomiting)  TEXT        0   
+7     7  Complication Type (Pneumonia/Encephalitis/Skin...  TEXT        0   
+8     8                           Hospitalization (Yes/No)  TEXT        0   
+9     9                  Outcome (Cured/Improved/Deceased)  TEXT        0   
+10   10               Laboratory Tests (CBC/Antibody Test)  TEXT        0   
+11   11                         Imaging Studies (CT/X-ray)  TEXT        0   
+12   12  TCM Pattern Differentiation (Wind-Heat/Damp-Heat)  TEXT        0   
+13   13                  Treatment (Antiviral/Symptomatic)  TEXT        0   
+14   14                                Medication & Dosage  TEXT        0   
+15   15                       Allergic Reaction Management  TEXT        0   
+16   16                          Isolation Status (Yes/No)  TEXT        0   
+17   17                                 Isolation Location  TEXT        0   
+18   18                     Isolation Type (Home/Hospital)  TEXT        0   
+19   19                        Contact Management (Yes/No)  TEXT        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+13       None   0  
+14       None   0  
+15       None   0  
+16       None   0  
+17       None   0  
+18       None   0  
+19       None   0  
+
+Schema for table 'health_education':
+    cid                                               name     type  notnull  \
+0     0                                          Region ID     TEXT        0   
+1     1                                       Education ID     TEXT        0   
+2     2          Educational Format (Poster/Video/Lecture)     TEXT        0   
+3     3  Educational Content (Prevention/Treatment/Policy)     TEXT        0   
+4     4                              Distribution Quantity  INTEGER        0   
+5     5                                  Target Population     TEXT        0   
+6     6                              Awareness Rate Survey     TEXT        0   
+7     7          Key Locations (School/Hospital/Community)     TEXT        0   
+8     8                  Education Frequency (times/month)  INTEGER        0   
+9     9               Educational Effectiveness Assessment     TEXT        0   
+10   10        New Media Communication Data (Views/Shares)     TEXT        0   
+11   11                       Health Education Material ID     TEXT        0   
+12   12                          Knowledge Assessment Test     TEXT        0   
+13   13                       Behavioral Change Assessment     TEXT        0   
+14   14                      Educational Resource Database     TEXT        0   
+15   15                            Educational Expenditure     TEXT        0   
+16   16                         Education Outcome Tracking     TEXT        0   
+17   17                Cultural Appropriateness Assessment     TEXT        0   
+18   18             Education Policy Implementation Status     TEXT        0   
+19   19                       Education Data Anonymization     TEXT        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+13       None   0  
+14       None   0  
+15       None   0  
+16       None   0  
+17       None   0  
+18       None   0  
+19       None   0  
+
+Schema for table 'immunization_management':
+    cid                                               name     type  notnull  \
+0     0                                          Region ID     TEXT        0   
+1     1                                     Vaccination ID     TEXT        0   
+2     2                               Vaccine Batch Number     TEXT        0   
+3     3                                       Manufacturer     TEXT        0   
+4     4                                         Lot Number     TEXT        0   
+5     5                                    Expiration Date     TEXT        0   
+6     6                                   Vaccination Date     TEXT        0   
+7     7                              Vaccination Site Code     TEXT        0   
+8     8                                  Vaccinator's Name     TEXT        0   
+9     9                                    Vaccinator's ID     TEXT        0   
+10   10                Injection Site (Left Arm/Right Arm)     TEXT        0   
+11   11  Route of Administration (Intramuscular/Subcuta...     TEXT        0   
+12   12                                     Vaccine Dosage     TEXT        0   
+13   13                Post-vaccination Observation Period     TEXT        0   
+14   14          Adverse Reaction Record (Type/Management)     TEXT        0   
+15   15               Immunity Assessment (Antibody Titer)     REAL        0   
+16   16                      Catch-up Vaccination (Yes/No)     TEXT        0   
+17   17                          Catch-up Vaccination Date     TEXT        0   
+18   18                            Cold Chain Equipment ID     TEXT        0   
+19   19                           Vaccine Inventory Change  INTEGER        0   
+20   20                                    Vaccination Fee  INTEGER        0   
+21   21                   Contraindications to Vaccination     TEXT        0   
+22   22                           Informed Consent Form ID     TEXT        0   
+23   23                          Vaccine Traceability Code     TEXT        0   
+24   24     International Certification Number (e.g., WHO)     TEXT        0   
+25   25                       Domestic Registration Number     TEXT        0   
+26   26                        Quality Control Test Result     TEXT        0   
+27   27                           Cold Chain Breach Record     TEXT        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+13       None   0  
+14       None   0  
+15       None   0  
+16       None   0  
+17       None   0  
+18       None   0  
+19       None   0  
+20       None   0  
+21       None   0  
+22       None   0  
+23       None   0  
+24       None   0  
+25       None   0  
+26       None   0  
+27       None   0  
+
+Schema for table 'healthcare_resources':
+    cid                                            name     type  notnull  \
+0     0                                       Region ID     TEXT        0   
+1     1                                     Resource ID     TEXT        0   
+2     2                                Institution Code     TEXT        0   
+3     3                              Bed Occupancy Rate     TEXT        0   
+4     4                                   ICU Bed Ratio     TEXT        0   
+5     5                       Healthcare Staffing Ratio     REAL        0   
+6     6                        Antiviral Drug Inventory  INTEGER        0   
+7     7                              Test Kit Inventory  INTEGER        0   
+8     8                  Protective Equipment Inventory  INTEGER        0   
+9     9  Medical Equipment List (Ventilator/Centrifuge)     TEXT        0   
+10   10                Medication Expiration Management     TEXT        0   
+11   11                   Cold Chain Transport Capacity     TEXT        0   
+12   12      Laboratory Testing Capacity (Daily Volume)  INTEGER        0   
+13   13                      Emergency Supply Stockpile  INTEGER        0   
+14   14                         Resource Shortage Alert     TEXT        0   
+15   15                 Resource Utilization Efficiency     TEXT        0   
+16   16                         Resource Waste Analysis     TEXT        0   
+17   17                     Resource Procurement Budget     TEXT        0   
+18   18                       Resource Maintenance Cost     TEXT        0   
+19   19                        Resource Data Encryption     TEXT        0   
+20   20                      Resource Traceability Code     TEXT        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+13       None   0  
+14       None   0  
+15       None   0  
+16       None   0  
+17       None   0  
+18       None   0  
+19       None   0  
+20       None   0  
+
+Schema for table 'complication_management':
+    cid                                               name  type  notnull  \
+0     0                                    Complication ID  TEXT        0   
+1     1                                            Case ID  TEXT        0   
+2     2  Complication type (pneumonia/encephalitis/hepa...  TEXT        0   
+3     3                                 Date of occurrence  TEXT        0   
+4     4            Severity grading (mild/moderate/severe)  TEXT        0   
+5     5  Management measures (observation/treatment/ref...  TEXT        0   
+6     6          Complication outcome (recovered/sequelae)  TEXT        0   
+7     7    Type of sequelae (scar/neurological impairment)  TEXT        0   
+8     8                        Complication treatment cost  REAL        0   
+9     9         Medical Insurance Reimbursement Percentage  TEXT        0   
+10   10                  Complication reporting timeliness  TEXT        0   
+11   11  Complication early warning indicators (e.g., C...  TEXT        0   
+12   12          Complication knowledge training record ID  TEXT        0   
+13   13               Complication research association ID  TEXT        0   
+14   14                 Complication management timeliness  TEXT        0   
+15   15  Complication multidisciplinary consultation re...  TEXT        0   
+16   16         Complication data de-identification status  TEXT        0   
+17   17                      Complication statistical flag  REAL        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+13       None   0  
+14       None   0  
+15       None   0  
+16       None   0  
+17       None   0  
+
+Schema for table 'epidemiological_investigation':
+    cid                                               name  type  notnull  \
+0     0                   Epidemiological Investigation ID  TEXT        0   
+1     1                                            Case ID  TEXT        0   
+2     2                  21-Day Pre-Onset Activity History  TEXT        0   
+3     3       Contact Location Type (Hospital/School/Mall)  TEXT        0   
+4     4         Contact Status (Positive/Negative/Pending)  TEXT        0   
+5     5  Shared Exposure History (Group Dining/Group Ac...  TEXT        0   
+6     6              Vaccination History (Doses/Date/Type)  TEXT        0   
+7     7                                 Vaccine Lot Number  TEXT        0   
+8     8                 Vaccine Origin (Domestic/Imported)  TEXT        0   
+9     9  Cold Chain Transport Record (Temperature/Durat...  TEXT        0   
+10   10                 Emergency Response Activation Time  TEXT        0   
+11   11                                  Cross-Regional ID  REAL        0   
+12   12                   Environmental Sample Test Result  TEXT        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+
+Schema for table 'epidemic_analysis':
+    cid                                        name     type  notnull  \
+0     0                                   Region ID     TEXT        0   
+1     1                                 Analysis ID     TEXT        0   
+2     2                    Reporting Institution ID     TEXT        0   
+3     3                     Jurisdiction population  INTEGER        0   
+4     4                  Cumulative number of cases  INTEGER        0   
+5     5                   Incidence rate (/100,000)     REAL        0   
+6     6                                   Sex ratio     TEXT        0   
+7     7                     Occupation distribution     TEXT        0   
+8     8  Spatial clustering analysis (radius 500 m)     REAL        0   
+9     9                           Outbreak duration     TEXT        0   
+10   10     Basic reproduction number (R0) estimate     REAL        0   
+11   11                      Effective contact rate     REAL        0   
+12   12          Response time for control measures     TEXT        0   
+13   13      Cost-benefit ratio of control measures     REAL        0   
+14   14                   Predictive model accuracy     TEXT        0   
+15   15  Resource consumption (personnel/materials)     TEXT        0   
+16   16            Public sentiment monitoring data     TEXT        0   
+17   17                    Social impact assessment     TEXT        0   
+18   18  Number of interdepartmental collaborations  INTEGER        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+13       None   0  
+14       None   0  
+15       None   0  
+16       None   0  
+17       None   0  
+18       None   0  
+
+Schema for table 'basic_medical_record_informatio':
+    cid                                               name     type  notnull  \
+0     0                                            Case ID     TEXT        0   
+1     1                                               Name     TEXT        0   
+2     2                                             Gender     TEXT        0   
+3     3                                Contact Information  INTEGER        0   
+4     4                       Registered Household Address     TEXT        0   
+5     5                                    Current Address     TEXT        0   
+6     6        Occupation Type (Childcare/Student/Teacher)     TEXT        0   
+7     7                                           Class ID     TEXT        0   
+8     8                                      Parent's Name     TEXT        0   
+9     9                                  Emergency Contact     TEXT        0   
+10   10                             Allergy History (Type)     TEXT        0   
+11   11                Past Medical History (Disease Code)     TEXT        0   
+12   12             Contact History (Hospital/School/Home)     TEXT        0   
+13   13                                  Date of Discovery     TEXT        0   
+14   14                         Reporting Institution Code     TEXT        0   
+15   15                                           Reporter     TEXT        0   
+16   16                 Reporting Method (App/Phone/Paper)     TEXT        0   
+17   17  Data Source (Clinical/Laboratory/Epidemiologic...     TEXT        0   
+18   18                            Data Completeness Score     REAL        0   
+19   19                                 Data Review Status     TEXT        0   
+20   20                               Data Encryption Type     TEXT        0   
+21   21                           Data Archiving Timestamp     TEXT        0   
+22   22                         Data Sharing Authorization     TEXT        0   
+23   23                                Exception Event Log     TEXT        0   
+24   24                              System Version Number     TEXT        0   
+25   25                             Data Validation Status     TEXT        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+13       None   0  
+14       None   0  
+15       None   0  
+16       None   0  
+17       None   0  
+18       None   0  
+19       None   0  
+20       None   0  
+21       None   0  
+22       None   0  
+23       None   0  
+24       None   0  
+25       None   0  
+
+
+Schema for table 'diagnosis_and_classification':
+    cid                                               name  type  notnull  \
+0     0                                       Diagnosis ID  TEXT        0   
+1     1                                            Case ID  TEXT        0   
+2     2                   Initial Diagnosis Institution ID  TEXT        0   
+3     3   Initial Diagnosis (Suspected/Clinical/Confirmed)  TEXT        0   
+4     4                                     Follow-up Date  TEXT        0   
+5     5                                Follow-up Diagnosis  TEXT        0   
+6     6  Laboratory Confirmation Basis (PCR/Antibody Test)  TEXT        0   
+7     7                        Diagnostic Criteria Version  TEXT        0   
+8     8                              Diagnosis Review Flag  TEXT        0   
+9     9  Case Classification (Sporadic/Outbreak/Sudden ...  TEXT        0   
+10   10  Differential Diagnosis (Measles/Hand, Foot, an...  TEXT        0   
+11   11                          Diagnostic Delay Analysis  TEXT        0   
+12   12                           Diagnostic Quality Score  REAL        0   
+13   13                Diagnostic Criteria Compliance Rate  REAL        0   
+14   14                         Diagnostic Equipment Model  TEXT        0   
+15   15      Diagnostic Environment Temperature & Humidity  TEXT        0   
+16   16                          Diagnosis Data Encryption  TEXT        0   
+17   17                              Responsible Personnel  TEXT        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+13       None   0  
+14       None   0  
+15       None   0  
+16       None   0  
+17       None   0  
+
+Schema for table 'isolation_and_disinfection':
+    cid                                               name  type  notnull  \
+0     0                                       Isolation ID  TEXT        0   
+1     1                                            Case ID  TEXT        0   
+2     2         Isolation Type (Home/Hospital/Centralized)  TEXT        0   
+3     3                               Isolation Start Date  TEXT        0   
+4     4                                 Isolation End Date  TEXT        0   
+5     5                                  Isolation Site ID  TEXT        0   
+6     6                 Disinfection Frequency (times/day)  REAL        0   
+7     7  Disinfectant Type (Chlorine-based/Peracetic Acid)  TEXT        0   
+8     8                             Disinfection Personnel  TEXT        0   
+9     9                              Disinfected Area (m²)  REAL        0   
+10   10              Disinfection Effectiveness Assessment  TEXT        0   
+11   11                                          PPE Usage  TEXT        0   
+12   12                Symptom Monitoring During Isolation  TEXT        0   
+13   13                                  Isolation Records  TEXT        0   
+14   14                                     Isolation Cost  REAL        0   
+15   15                      Isolation Satisfaction Survey  TEXT        0   
+16   16              Isolation Site Temperature & Humidity  TEXT        0   
+17   17   Psychological Assessment of Isolated Individuals  TEXT        0   
+18   18                Vaccination Status During Isolation  TEXT        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+11       None   0  
+12       None   0  
+13       None   0  
+14       None   0  
+15       None   0  
+16       None   0  
+17       None   0  
+18       None   0  
+
+Potentially relevant tables:
+                         name
+0     clinical_manifestations
+1  isolation_and_disinfection
+
+Sample data from 'clinical_manifestations' (first 5 rows):
+  Clinical Manifestation ID Case ID  Highest Body Temperature (°C)  \
+0                 MR1Z0EUAY  BL3314                           36.8   
+1                 MKUNOKCMT  BL1758                           37.9   
+2                 M04RUJZR9  BL4392                           38.4   
+3                 MCXFO42HD  BL2108                           36.4   
+4                 MGRB37CNF  BL4480                           39.5   
+
+  Date of Rash Onset Rash Distribution (Head & Face/Trunk/Limbs)  \
+0          2022/7/11                                       Trunk   
+1           2021/7/8                                       Limbs   
+2         2020/10/19                                       Trunk   
+3          2021/7/26                                       Limbs   
+4           2024/3/8                                       Trunk   
+
+  Rash Morphology (Macule/Papule/Vesicle)  \
+0                                  Papule   
+1                                 Vesicle   
+2                                 Vesicle   
+3                                 Vesicle   
+4                                  Macule   
+
+  Associated Symptoms (Cough/Headache/Vomiting)  \
+0                                         Cough   
+1                                         Cough   
+2                                      Vomiting   
+3                                      Vomiting   
+4                                         Cough   
+
+  Complication Type (Pneumonia/Encephalitis/Skin Infection)  \
+0                                          Pneumonia          
+1                                     Skin Infection          
+2                                     Skin Infection          
+3                                          Pneumonia          
+4                                          Pneumonia          
+
+  Hospitalization (Yes/No) Outcome (Cured/Improved/Deceased)  \
+0                      Yes                          Improved   
+1                      Yes                          Deceased   
+2                       No                          Improved   
+3                       No                          Deceased   
+4                       No                          Improved   
+
+  Laboratory Tests (CBC/Antibody Test) Imaging Studies (CT/X-ray)  \
+0                 Complete Blood Count                      X-ray   
+1                        Antibody test                         CT   
+2                 Complete Blood Count                      X-ray   
+3                        Antibody test                      X-ray   
+4                        Antibody test                         CT   
+
+  TCM Pattern Differentiation (Wind-Heat/Damp-Heat)  \
+0                                         Damp-Heat   
+1                                         Wind-Heat   
+2                                         Wind-Heat   
+3                                         Wind-Heat   
+4                                         Wind-Heat   
+
+  Treatment (Antiviral/Symptomatic) Medication & Dosage  \
+0           Symptomatic (treatment)            63/272mg   
+1           Symptomatic (treatment)            31/383mg   
+2                         Antiviral            94/400mg   
+3                         Antiviral            51/224mg   
+4           Symptomatic (treatment)            42/186mg   
+
+  Allergic Reaction Management Isolation Status (Yes/No)  \
+0                         None                        No   
+1                         None                       Yes   
+2                         None                        No   
+3       Anti-allergy treatment                       Yes   
+4       Anti-allergy treatment                       Yes   
+
+                                  Isolation Location  \
+0  [AUTOMATED DATA-INTEGRITY NOTE - process befor...   
+1                        Deyang City Cancer Hospital   
+2                      Leshan City People's Hospital   
+3                         Deyang City First Hospital   
+4                      Leshan City People's Hospital   
+
+  Isolation Type (Home/Hospital) Contact Management (Yes/No)  
+0                       Hospital                          No  
+1                       Hospital                          No  
+2                           Home                         Yes  
+3                       Hospital                          No  
+4                           Home                          No  
+
+Columns in 'clinical_manifestations':
+['Clinical Manifestation ID', 'Case ID', 'Highest Body Temperature (°C)', 'Date of Rash Onset', 'Rash Distribution (Head & Face/Trunk/Limbs)', 'Rash Morphology (Macule/Papule/Vesicle)', 'Associated Symptoms (Cough/Headache/Vomiting)', 'Complication Type (Pneumonia/Encephalitis/Skin Infection)', 'Hospitalization (Yes/No)', 'Outcome (Cured/Improved/Deceased)', 'Laboratory Tests (CBC/Antibody Test)', 'Imaging Studies (CT/X-ray)', 'TCM Pattern Differentiation (Wind-Heat/Damp-Heat)', 'Treatment (Antiviral/Symptomatic)', 'Medication & Dosage', 'Allergic Reaction Management', 'Isolation Status (Yes/No)', 'Isolation Location', 'Isolation Type (Home/Hospital)', 'Contact Management (Yes/No)']
+
+Sample data from 'isolation_and_disinfection' (first 5 rows):
+  Isolation ID Case ID Isolation Type (Home/Hospital/Centralized)  \
+0      GEL6680  BL8389                                Centralized   
+1      GEL1151  BL3314                                       Home   
+2      GEL1761  BL1758                                       Home   
+3      GEL4210  BL8961                                Centralized   
+4      GEL2647  BL6575                                Centralized   
+
+  Isolation Start Date Isolation End Date Isolation Site ID  \
+0       2023/8/21 0:00    2024/11/19 0:00             CS218   
+1        2024/8/4 0:00     2024/9/16 0:00             CS272   
+2        2023/2/6 0:00     2023/2/13 0:00             CS432   
+3       2024/1/19 0:00     2024/1/26 0:00             CS141   
+4       2023/3/19 0:00     2023/3/22 0:00             CS916   
+
+   Disinfection Frequency (times/day)  \
+0                                 1.0   
+1                                 1.0   
+2                                 2.0   
+3                                 2.0   
+4                                 2.0   
+
+  Disinfectant Type (Chlorine-based/Peracetic Acid) Disinfection Personnel  \
+0                                    Chlorine-based            Guo Hongxia   
+1                                    Peracetic acid             Li Dongmei   
+2                                    Peracetic acid           Wang Jinfeng   
+3                                    Peracetic acid              Chu Chang   
+4                                    Peracetic acid            Zhang Xiang   
+
+   Disinfected Area (m²) Disinfection Effectiveness Assessment PPE Usage  \
+0                  453.0                                  Poor   Missing   
+1                  337.0                               General  Complete   
+2                  479.0                                  Good  Complete   
+3                  119.0                               General  Complete   
+4                  420.0                                  Good  Complete   
+
+  Symptom Monitoring During Isolation Isolation Records  Isolation Cost  \
+0                         Symptomatic           2 times           593.0   
+1                        Asymptomatic           3 times          1442.0   
+2                        Asymptomatic            1 time           662.0   
+3                        Asymptomatic            1 time          3013.0   
+4                        Asymptomatic           2 times           890.0   
+
+  Isolation Satisfaction Survey Isolation Site Temperature & Humidity  \
+0                        1 star                                 28/70   
+1                       2 stars                                 21/40   
+2                       3 stars                                 25/58   
+3                       2 stars                                 22/69   
+4                       5 stars                                 27/52   
+
+  Psychological Assessment of Isolated Individuals  \
+0                                       Poor state   
+1                                       Poor state   
+2                                       Good state   
+3                                       Poor state   
+4                                       Good state   
+
+  Vaccination Status During Isolation  
+0                          Vaccinated  
+1                          Vaccinated  
+2                          Vaccinated  
+3                          Vaccinated  
+4                          Vaccinated  
+
+Columns in 'isolation_and_disinfection':
+['Isolation ID', 'Case ID', 'Isolation Type (Home/Hospital/Centralized)', 'Isolation Start Date', 'Isolation End Date', 'Isolation Site ID', 'Disinfection Frequency (times/day)', 'Disinfectant Type (Chlorine-based/Peracetic Acid)', 'Disinfection Personnel', 'Disinfected Area (m²)', 'Disinfection Effectiveness Assessment', 'PPE Usage', 'Symptom Monitoring During Isolation', 'Isolation Records', 'Isolation Cost', 'Isolation Satisfaction Survey', 'Isolation Site Temperature & Humidity', 'Psychological Assessment of Isolated Individuals', 'Vaccination Status During Isolation']
+
+Foreign key relationships:
+Empty DataFrame
+Columns: [id, seq, table, from, to, on_update, on_delete, match]
+Index: []
+
+==================================================
+ANALYSIS FOR CLINICAL MANIFESTATION RECORDS
+==================================================
+
+Total clinical manifestation records: 282
+
+Executing: Image saved in /home/agent/lambda_cache/2026-12-16-140001900033840/939765234441274028.png
+absolute_path /home/agent/lambda_cache/2026-12-16-140001900033840/939765234441274028.png
+display_link: <img src="file=/home/agent/lambda_cache/2026-12-16-140001900033840/939765234441274028.png" style="max-width: 80%;">
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

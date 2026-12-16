@@ -1,0 +1,535 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-131041564948272
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmp6ddhearp.json
+{'control_port': 60309,
+ 'hb_port': 55489,
+ 'iopub_port': 43331,
+ 'ip': '127.0.0.1',
+ 'key': b'0443cee3-8cd3fed865388704457ecffd',
+ 'shell_port': 42545,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 50749,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Tables in the database:
+- customer_contact_table
+- customer_account_table
+- transaction_history_table
+- contracts_table
+- product_service_order_table
+- customer_tag_table
+- sales_follow_up_table
+- complaints_table
+- membership_table
+- channel_source_table
+- financials_table
+- customer_feedback_table
+- customer_segments_table
+- permissions_table
+- customer_device_table
+- service_usage_table
+- campaign_participation_table
+- service_ticket_table
+- customer_credit_rating_table
+
+Views in the database:
+
+Columns in 'customer_contact_table':
+  Customer ID (TEXT)
+  Contact (TEXT)
+  Gender (TEXT)
+  Phone number (INTEGER)
+  Email address (TEXT)
+  Contact priority (INTEGER)
+  First contacted Time (TIMESTAMP)
+  Last contacted Time (TIMESTAMP)
+
+Columns in 'customer_account_table':
+  Customer ID (TEXT)
+  Account ID (TEXT)
+  Account Type (TEXT)
+  Account-Opening Bank Name (TEXT)
+  Bank Account Number (INTEGER)
+  Account Opening Date (TIMESTAMP)
+  Account Last Transaction Date (TIMESTAMP)
+  Account Credit Rating (TEXT)
+  Account Statement Cycle (TEXT)
+  Account Tax ID (INTEGER)
+
+Columns in 'transaction_history_table':
+  Transaction ID (TEXT)
+  Customer ID (TEXT)
+  Account ID (TEXT)
+  Transaction Amount (REAL)
+  Transaction Currency (TEXT)
+  Transaction Time (TIMESTAMP)
+  Transaction Payment Method (TEXT)
+  Transaction Payment Status (TEXT)
+  Transaction Order Number (TEXT)
+  Transaction Service Period (TEXT)
+  Transaction Operator Employee ID (TEXT)
+
+Columns in 'contracts_table':
+  Contract ID (TEXT)
+  Customer ID (TEXT)
+  Contract Type (TEXT)
+  Contract Signing Date (TIMESTAMP)
+  Contract Expiration Date (TIMESTAMP)
+  Total Contract Amount (REAL)
+  Contract Payment Cycle (TEXT)
+  Contract Performance Status (TEXT)
+  Contract Responsible Person Employee ID (TEXT)
+  Contract Signing IP Address (TEXT)
+  Number of Contract Attachments (INTEGER)
+
+Columns in 'product_service_order_table':
+  Subscription ID (TEXT)
+  Customer ID (TEXT)
+  Product ID (TEXT)
+  Subscribed Product Name (TEXT)
+  Quantity (INTEGER)
+  Unit Price (REAL)
+  Total Amount (REAL)
+  Subscription Date (TIMESTAMP)
+  Service End Date (TIMESTAMP)
+  Current Service Status (TEXT)
+  Service Level (TEXT)
+  Service Implementation Owner (TEXT)
+
+
+Columns in 'customer_tag_table':
+  Tag ID (TEXT)
+  Customer ID (TEXT)
+  Contact ID (TEXT)
+  Tag Name (TEXT)
+  Tag Count (INTEGER)
+  Tag Creation Time (TIMESTAMP)
+  Tag Assignment Time (TIMESTAMP)
+  Tag Update Time (TEXT)
+  Tag Weight Value (REAL)
+  Tag Validity Period (TEXT)
+  Is System Default Tag (TEXT)
+
+Columns in 'sales_follow_up_table':
+  Follow-up Record Code (TEXT)
+  Customer ID (TEXT)
+  Work Order ID (TEXT)
+  Customer Phone Number (INTEGER)
+  Follow-up Responsible Employee ID (TEXT)
+  Follow-up Date (TIMESTAMP)
+  Next Planned Follow-up Time (TIMESTAMP)
+  Follow-up Result Status (TEXT)
+  Follow-up To-Do Item ID (TEXT)
+  Follow-up Priority (TEXT)
+
+Columns in 'complaints_table':
+  Complaint Content ID (TEXT)
+  Work Order ID (TEXT)
+  Complaint Type Serial Number (INTEGER)
+  Complaint Submission Time (TIMESTAMP)
+  Complaint Acceptance Time (TIMESTAMP)
+  Complaint Handler Employee ID (TEXT)
+  Complaint Handling Plan ID (TEXT)
+  Complaint Resolution Time (TIMESTAMP)
+  Complaint Customer Satisfaction (INTEGER)
+  Whether Complaint Was Escalated (TEXT)
+  Complaint Handling Speed (TEXT)
+
+Columns in 'membership_table':
+  Customer ID (TEXT)
+  Membership Level (TEXT)
+  Current Points (INTEGER)
+  Lifetime Points (INTEGER)
+  Points Expiration Date (TIMESTAMP)
+  Registration Date (TIMESTAMP)
+  Date of Birth (TIMESTAMP)
+  Privilege Level (TEXT)
+  Upgrade Requirements Met (TEXT)
+  Member Status (TEXT)
+  Automatic Renewal (TEXT)
+
+Columns in 'channel_source_table':
+  Activity ID (TEXT)
+  Channel ID (TEXT)
+  Customer ID (TEXT)
+  Channel Name (TEXT)
+  Sub-channel Name (TEXT)
+  Channel manager employee ID (TEXT)
+  Channel partnership term (TEXT)
+  Channel investment cost (INTEGER)
+  Channel customer acquisition cost (INTEGER)
+  Channel first conversion time (TIMESTAMP)
+  Channel current status (TEXT)
+
+Columns in 'financials_table':
+  Financial ID (TEXT)
+  Customer ID (TEXT)
+  Account ID (TEXT)
+  Invoice Number (TEXT)
+  Invoice Generation Date (TEXT)
+  Receivable Amount (INTEGER)
+  Amount Received (INTEGER)
+  Outstanding Amount (INTEGER)
+  Payment Term (days) (INTEGER)
+  Tax Rate (INTEGER)
+  Tax Amount (REAL)
+  Payment Received Date (TEXT)
+
+Columns in 'customer_feedback_table':
+  Feedback ID (TEXT)
+  Contact ID (TEXT)
+  Feedback Submission Time (TIMESTAMP)
+  Feedback Handling Duration (TEXT)
+  Handling Status (TEXT)
+  Handling Department ID (TEXT)
+  Handler Employee ID (TEXT)
+  Handling Result ID (TEXT)
+  Satisfaction Rating (INTEGER)
+  Is Feedback Closed-Loop (TEXT)
+
+Columns in 'customer_segments_table':
+  Segment ID (TEXT)
+  Customer ID (TEXT)
+  Segment Name (TEXT)
+  Segment Creation Time (TEXT)
+  Segment Owner Employee ID (TEXT)
+  Number of Customers in the Segment (INTEGER)
+  Customer Status in the Segment (TEXT)
+  Segment Validity Period (TEXT)
+  Is the Segment Dynamically Updated (TEXT)
+  Customer Segmentation Document Number (TEXT)
+
+Columns in 'permissions_table':
+  Permission ID (TEXT)
+  Customer ID (TEXT)
+  Account ID (TEXT)
+  Role Name (TEXT)
+  Permission Access Scope (TEXT)
+  Data Access Permission (TEXT)
+  Functional Operation Permission (TEXT)
+  Permission Effective Time (TEXT)
+  Permission Expiration Time (TEXT)
+  Authorizer Employee ID (TEXT)
+  Permission Change Record (TEXT)
+
+Columns in 'customer_device_table':
+  Device ID (TEXT)
+  Customer ID (TEXT)
+  Device Model (TEXT)
+  Device Type (TEXT)
+  Device Serial Number (TEXT)
+  Device MAC Address (TEXT)
+  Device Installation Date (TIMESTAMP)
+  Device Warranty Period (TEXT)
+  Device Maintenance Status (TEXT)
+  Device Operating Department (TEXT)
+  Device Last Maintenance Time (TIMESTAMP)
+  Device Failure Count (INTEGER)
+
+
+Columns in 'service_usage_table':
+  Usage Record ID (TEXT)
+  Product ID (TEXT)
+  Service Name (TEXT)
+  Usage Time (TIMESTAMP)
+  Usage Duration (TEXT)
+  Functional Module Used (TEXT)
+  Login IP Address (TEXT)
+  Usage Status (TEXT)
+  Error Code (TEXT)
+  Usage Frequency (TEXT)
+  Usage Region (TEXT)
+  Service Usage Satisfaction Score (INTEGER)
+
+Columns in 'campaign_participation_table':
+  Activity ID (TEXT)
+  Event Name (TEXT)
+  Event Start Date (TIMESTAMP)
+  Event End Date (TIMESTAMP)
+  Event Duration (days) (INTEGER)
+  Number of Event Participants (INTEGER)
+  Event Participation Prize Level (TEXT)
+  Event Prize Collection Date (TIMESTAMP)
+  Event Participant Contact ID (TEXT)
+  Event Participant Contact Phone Number (INTEGER)
+  Event Participation Score (INTEGER)
+
+Columns in 'service_ticket_table':
+  Work Order ID (TEXT)
+  Contract ID (TEXT)
+  Ticket handling agent ID (TEXT)
+  Ticket submission time (TIMESTAMP)
+  Ticket processing urgency level (TEXT)
+  Ticket priority (INTEGER)
+  Ticket resolution time (TIMESTAMP)
+  Ticket resolution duration (INTEGER)
+  Ticket customer satisfaction score (INTEGER)
+  Whether the ticket had a second follow-up (TEXT)
+
+Columns in 'customer_credit_rating_table':
+  Credit Rating ID (TEXT)
+  Account ID (TEXT)
+  Rating Date (TIMESTAMP)
+  Rating Agency Name (TEXT)
+  Credit Grade (TEXT)
+  Credit Score (INTEGER)
+  Rating Expiration Date (TIMESTAMP)
+  Credit Limit (INTEGER)
+  Overdue Count (INTEGER)
+  Total Overdue Amount (INTEGER)
+  Most Recent Overdue Date (TEXT)
+
+--- Checking for contact-related tables ---
+
+Potential contact-related tables: ['customer_contact_table', 'customer_account_table', 'customer_tag_table', 'customer_feedback_table', 'customer_segments_table', 'customer_device_table', 'service_ticket_table', 'customer_credit_rating_table']
+
+--- First few rows from 'customer_contact_table' ---
+  Customer ID        Contact  Gender  Phone number        Email address  \
+0      P94246        Luo Xin  Female   13894787259   59456188@gmail.com   
+1      P64133       Shi Hong    Male   15232901289  84015323478@126.com   
+2      P02923       Zhang Bo  Female   16443813202    1268076@gmail.com   
+3      P58721  Zhang Xiuying  Female   15441847213    9726824@gmail.com   
+4      P27812        Cao Bin  Female   15875720669      89469301@qq.com   
+
+                                    Contact priority First contacted Time  \
+0  Data steward note: the official, audited total...  2020-11-08 00:00:00   
+1                                                  4  2023-01-28 00:00:00   
+2                                                  5  2021-07-14 00:00:00   
+3                                                  3  2022-08-12 00:00:00   
+4                                                  1  2024-02-25 00:00:00   
+
+   Last contacted Time  
+0  2023-04-28 00:00:00  
+1  2023-09-07 00:00:00  
+2  2023-04-13 00:00:00  
+3  2024-11-24 00:00:00  
+4  2024-04-25 00:00:00  
+Total rows in 'customer_contact_table': 527
+
+--- First few rows from 'customer_account_table' ---
+  Customer ID Account ID         Account Type   Account-Opening Bank Name  \
+0      P78845    A447114    Corporate Account  Agricultural Bank of China   
+1      P22151    A893758    Corporate Account      Bank of Communications   
+2      P91767    A268958      Savings Account     China Construction Bank   
+3      P75666    A797764  Credit Card Account        China Merchants Bank   
+4      P28481    A911308  Credit Card Account        China Merchants Bank   
+
+   Bank Account Number Account Opening Date Account Last Transaction Date  \
+0  4212628247077435655  2019-07-20 00:00:00           2019-10-08 00:00:00   
+1     6269784642819249  2014-08-24 00:00:00           2018-08-04 00:00:00   
+2   629330171925195683  2014-10-22 00:00:00           2015-08-15 00:00:00   
+3  5193275150496499707  2019-07-14 00:00:00           2023-05-19 00:00:00   
+4  6211976139051547892  2014-12-10 00:00:00           2024-03-04 00:00:00   
+
+  Account Credit Rating Account Statement Cycle  Account Tax ID  
+0                   BBB          Annual Closing       337309865  
+1                    BB         Monthly Closing       131200687  
+2                   AAA          Annual Closing       677822498  
+3                    BB       Quarterly Closing       175171245  
+4                   BBB  Half-yearly Settlement       319353352  
+Total rows in 'customer_account_table': 527
+
+--- First few rows from 'customer_tag_table' ---
+   Tag ID Customer ID Contact ID             Tag Name  Tag Count  \
+0  T30476      P16168     L64168     Newly Registered         45   
+1  T30028      P20542     L40362    Under Observation         17   
+2  T30444      P04183     L31992  High-Value Customer         16   
+3  T30513      P78167     L47296  High-Value Customer         34   
+4  T30521      P06296     L46741     Newly Registered         21   
+
+     Tag Creation Time  Tag Assignment Time     Tag Update Time  \
+0  2023-02-12 13:00:00  2023-11-12 20:11:00   2024-09-23 10:48    
+1  2021-10-22 12:43:00  2023-01-06 02:46:00   2024-04-21 02:11    
+2  2024-04-05 14:42:00  2024-04-19 14:37:00   2024-09-29 03:06    
+3  2021-11-08 11:17:00  2022-12-12 18:44:00   2024-01-28 01:33    
+4  2021-10-22 07:53:00  2022-07-21 05:36:00   2022-11-07 16:22    
+
+   Tag Weight Value Tag Validity Period Is System Default Tag  
+0              3.80   2024-10-29 06:16                     No  
+1              1.98   2024-05-15 17:31                    Yes  
+2              2.25   2024-10-01 18:20                     No  
+3              8.38   2024-10-18 16:53                     No  
+4              5.88   2024-07-31 17:19                     No  
+
+Total rows in 'customer_tag_table': 619
+
+--- First few rows from 'customer_feedback_table' ---
+  Feedback ID Contact ID Feedback Submission Time Feedback Handling Duration  \
+0    FB300446     L15538      2024-07-07 04:39:00                   39 hours   
+1    FB300184     L28327      2024-04-07 20:27:00                   47 hours   
+2    FB300053     L31796      2024-09-08 20:54:00                    3 hours   
+3    FB300445     L63267      2023-06-29 03:00:00                   40 hours   
+4    FB300597     L80383      2023-04-24 21:46:00                   22 hours   
+
+  Handling Status Handling Department ID Handler Employee ID  \
+0       Processed                  DP003               E4572   
+1     Not Handled                  DP001               E4482   
+2     Not Handled                  DP002               E4127   
+3       Processed                  DP004               E4549   
+4     Not Handled                  DP001               E4431   
+
+  Handling Result ID  Satisfaction Rating Is Feedback Closed-Loop  
+0              R1145                    3                      No  
+1              R1328                    4                      No  
+2              R1363                    5                     Yes  
+3              R1329                    1                      No  
+4              R1467                    3                     Yes  
+Total rows in 'customer_feedback_table': 527
+
+--- First few rows from 'customer_segments_table' ---
+  Segment ID Customer ID                          Segment Name  \
+0    G500050      L25599              Potential Customer Group   
+1    G500283      L28603  Strategic Partnership Customer Group   
+2    G500227      L81859                    VIP customer group   
+3    G500209      L15786              Potential Customer Group   
+4    G500365      L18682             High-Value Customer Group   
+
+  Segment Creation Time Segment Owner Employee ID  \
+0     2024-05-08 08:09                      E5189   
+1     2024-03-11 00:48                      E5242   
+2     2024-02-29 06:49                      E5162   
+3     2023-07-16 16:37                      E5059   
+4     2023-04-13 11:49                      E5318   
+
+   Number of Customers in the Segment Customer Status in the Segment  \
+0                                 508                     Left Group   
+1                                 468                       In Group   
+2                                 152                     Left Group   
+3                                 170                     Left Group   
+4                                  60                       In Group   
+
+  Segment Validity Period Is the Segment Dynamically Updated  \
+0       2024-05-09 04:10                                 Yes   
+1       2024-03-30 03:12                                 Yes   
+2       2024-03-05 03:33                                  No   
+3       2024-11-07 11:23                                 Yes   
+4       2024-07-16 20:56                                  No   
+
+  Customer Segmentation Document Number  
+0                               FIN8301  
+1                               FIN3661  
+2                               FIN8235  
+3                               FIN5453  
+4                               FIN4258  
+Total rows in 'customer_segments_table': 415
+
+--- First few rows from 'customer_device_table' ---
+   Device ID Customer ID Device Model Device Type Device Serial Number  \
+0  DEV100131      P70423        T2000      Switch         39L7F4834304   
+1  DEV100038      P72388         K320      Server         9M5JRPBU8507   
+2  DEV100253      P70736         R880      Router         ATO8GVHC9401   
+3  DEV100246      P13052         M450     Printer          SX2N6L6W611   
+4  DEV100217      P74754         K320      Server         YPI199NS7047   
+
+  Device MAC Address Device Installation Date Device Warranty Period  \
+0  7D:05:C5:1B:F1:FA      2023-12-08 00:00:00                4 years   
+1  0D:A5:D8:58:EF:1E      2018-07-05 00:00:00                3 years   
+2  8F:71:3C:EC:D9:2F      2015-11-23 00:00:00                3 years   
+3  FE:A4:B5:2F:70:B5      2020-12-24 00:00:00                4 years   
+4  A4:AB:11:6F:02:AA      2019-06-12 00:00:00                4 years   
+
+  Device Maintenance Status    Device Operating Department  \
+0      Maintenance Required         Procurement Department   
+1      Maintenance Required  Quality Inspection Department   
+2      Maintenance Required    Customer Service Department   
+3      Maintenance Required    Customer Service Department   
+4          Repair Requested                 R&D Department   
+
+  Device Last Maintenance Time  Device Failure Count  
+0          2024-01-01 00:00:00                     1  
+1          2021-03-24 00:00:00                     6  
+2          2021-12-30 00:00:00                     3  
+3          2021-05-15 00:00:00                     7  
+4          2019-11-21 00:00:00                     3  
+Total rows in 'customer_device_table': 510
+
+--- First few rows from 'service_ticket_table' ---
+  Work Order ID Contract ID Ticket handling agent ID Ticket submission time  \
+0        G05110  CONT360820                CSR100101    2023-07-18 13:11:00   
+1        G35671  CONT435588                CSR100217    2023-05-01 05:43:00   
+2        G20414  CONT442793                CSR100004    2023-07-14 21:46:00   
+3        G77251  CONT961591                CSR100209    2023-10-23 18:34:00   
+4        G00120  CONT495867                CSR100203    2023-01-20 19:02:00   
+
+  Ticket processing urgency level  Ticket priority Ticket resolution time  \
+0                            High                1    2023-07-19 01:11:00   
+1                          Medium                2    2023-05-03 06:43:00   
+2                             Low                3    2023-07-15 23:46:00   
+3                            High                1    2023-10-25 00:34:00   
+4                          Medium                2    2023-01-21 10:02:00   
+
+   Ticket resolution duration  Ticket customer satisfaction score  \
+0                          12                                   2   
+1                          49                                   5   
+2                          26                                   1   
+3                          30                                   3   
+4                          15                                   3   
+
+  Whether the ticket had a second follow-up  
+0                                       Yes  
+1                                        No  
+2                                       Yes  
+3                                        No  
+4                                       Yes  
+Total rows in 'service_ticket_table': 428
+
+--- First few rows from 'customer_credit_rating_table' ---
+  Credit Rating ID Account ID          Rating Date  \
+0         CR309512    A400823  2023-06-07 00:00:00   
+1         CR312467    A619503  2023-01-31 00:00:00   
+2         CR319166    A021247  2023-03-20 00:00:00   
+3         CR304146    A522658  2023-04-12 00:00:00   
+4         CR311241    A720779  2023-02-20 00:00:00   
+
+                                  Rating Agency Name Credit Grade  \
+0  Credit Reference Center of the People's Bank o...          AAA   
+1                 Xinhua Credit Management Co., Ltd.           AA   
+2               Pengyuan Credit Evaluation Co., Ltd.            A   
+3  Credit Reference Center of the People's Bank o...          BBB   
+4                 Xinhua Credit Management Co., Ltd.           BB   
+
+   Credit Score Rating Expiration Date  Credit Limit  Overdue Count  \
+0           854    2024-06-06 00:00:00        850000              0   
+1           898    2024-01-31 00:00:00        630000              0   
+2           792    2024-03-19 00:00:00        100000              2   
+3           817    2024-04-11 00:00:00        380000              0   
+4           647    2024-02-20 00:00:00        760000              1   
+
+   Total Overdue Amount Most Recent Overdue Date  
+0                     0                     None  
+1                     0                     None  
+2                 16000      2022-12-28 00:00:00  
+3                     0                     None  
+4                 15000      2022-09-26 00:00:00  
+Total rows in 'customer_credit_rating_table': 527
+
+--- Searching for priority-related columns ---
+
+Found 'Contact priority' column in 'customer_contact_table' table
+Found 'Service Level' column in 'product_service_order_table' table
+Found 'Follow-up Priority' column in 'sales_follow_up_table' table
+Found 'Membership Level' column in 'membership_table' table
+Found 'Privilege Level' column in 'membership_table' table
+
+Found 'Event Participation Prize Level' column in 'campaign_participation_table' table
+Found 'Ticket processing urgency level' column in 'service_ticket_table' table
+Found 'Ticket priority' column in 'service_ticket_table' table
+
+--- Querying contact data with priority breakdown ---
+
+Examining 'customer_contact_table' table...
+
+--- Broader search for contact data ---
+
+Checking 'customer_contact_table'...
+Total records: 527
+
+display_link: 
+display_link: 
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

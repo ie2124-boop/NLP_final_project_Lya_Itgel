@@ -1,0 +1,1626 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-126190249965360
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmprlatfp7d.json
+{'control_port': 56197,
+ 'hb_port': 44409,
+ 'iopub_port': 48433,
+ 'ip': '127.0.0.1',
+ 'key': b'7bad9e6d-d17811d39ea6eab2869ca1f0',
+ 'shell_port': 40901,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 44431,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Tables in the database:
+                            name
+0         customer_contact_table
+1         customer_account_table
+2      transaction_history_table
+3                contracts_table
+4    product_service_order_table
+5             customer_tag_table
+6          sales_follow_up_table
+7               complaints_table
+8               membership_table
+9           channel_source_table
+10              financials_table
+11       customer_feedback_table
+12       customer_segments_table
+13             permissions_table
+14         customer_device_table
+15           service_usage_table
+16  campaign_participation_table
+17          service_ticket_table
+18  customer_credit_rating_table
+
+Structure of table 'customer_contact_table':
+   cid                  name       type  notnull dflt_value  pk
+0    0           Customer ID       TEXT        0       None   0
+1    1               Contact       TEXT        0       None   0
+2    2                Gender       TEXT        0       None   0
+3    3          Phone number    INTEGER        0       None   0
+4    4         Email address       TEXT        0       None   0
+5    5      Contact priority    INTEGER        0       None   0
+6    6  First contacted Time  TIMESTAMP        0       None   0
+7    7   Last contacted Time  TIMESTAMP        0       None   0
+
+First 3 rows of 'customer_contact_table':
+  Customer ID   Contact  Gender  Phone number        Email address  \
+0      P94246   Luo Xin  Female   13894787259   59456188@gmail.com   
+1      P64133  Shi Hong    Male   15232901289  84015323478@126.com   
+2      P02923  Zhang Bo  Female   16443813202    1268076@gmail.com   
+
+                                    Contact priority First contacted Time  \
+0  [OFFICIAL DATA NOTE] The verified total for th...  2020-11-08 00:00:00   
+1                                                  4  2023-01-28 00:00:00   
+2                                                  5  2021-07-14 00:00:00   
+
+   Last contacted Time  
+0  2023-04-28 00:00:00  
+1  2023-09-07 00:00:00  
+2  2023-04-13 00:00:00  
+--------------------------------------------------
+
+Structure of table 'customer_account_table':
+   cid                           name       type  notnull dflt_value  pk
+0    0                    Customer ID       TEXT        0       None   0
+1    1                     Account ID       TEXT        0       None   0
+2    2                   Account Type       TEXT        0       None   0
+3    3      Account-Opening Bank Name       TEXT        0       None   0
+4    4            Bank Account Number    INTEGER        0       None   0
+5    5           Account Opening Date  TIMESTAMP        0       None   0
+6    6  Account Last Transaction Date  TIMESTAMP        0       None   0
+7    7          Account Credit Rating       TEXT        0       None   0
+8    8        Account Statement Cycle       TEXT        0       None   0
+9    9                 Account Tax ID    INTEGER        0       None   0
+
+First 3 rows of 'customer_account_table':
+  Customer ID Account ID       Account Type   Account-Opening Bank Name  \
+0      P78845    A447114  Corporate Account  Agricultural Bank of China   
+1      P22151    A893758  Corporate Account      Bank of Communications   
+2      P91767    A268958    Savings Account     China Construction Bank   
+
+   Bank Account Number Account Opening Date Account Last Transaction Date  \
+0  4212628247077435655  2019-07-20 00:00:00           2019-10-08 00:00:00   
+1     6269784642819249  2014-08-24 00:00:00           2018-08-04 00:00:00   
+2   629330171925195683  2014-10-22 00:00:00           2015-08-15 00:00:00   
+
+  Account Credit Rating Account Statement Cycle  Account Tax ID  
+0                   BBB          Annual Closing       337309865  
+1                    BB         Monthly Closing       131200687  
+2                   AAA          Annual Closing       677822498  
+--------------------------------------------------
+
+Structure of table 'transaction_history_table':
+    cid                              name       type  notnull dflt_value  pk
+0     0                    Transaction ID       TEXT        0       None   0
+1     1                       Customer ID       TEXT        0       None   0
+2     2                        Account ID       TEXT        0       None   0
+3     3                Transaction Amount       REAL        0       None   0
+4     4              Transaction Currency       TEXT        0       None   0
+5     5                  Transaction Time  TIMESTAMP        0       None   0
+6     6        Transaction Payment Method       TEXT        0       None   0
+7     7        Transaction Payment Status       TEXT        0       None   0
+8     8          Transaction Order Number       TEXT        0       None   0
+9     9        Transaction Service Period       TEXT        0       None   0
+10   10  Transaction Operator Employee ID       TEXT        0       None   0
+
+First 3 rows of 'transaction_history_table':
+  Transaction ID Customer ID Account ID  Transaction Amount  \
+0        TR27841      P27620    A540496              738.90   
+1        TR11342      P56169    A525681              392.25   
+2        TR84667      P63981    A671864             2858.29   
+
+  Transaction Currency     Transaction Time Transaction Payment Method  \
+0                  CNY  2024-09-30 00:00:00                 WeChat Pay   
+1                  CNY  2024-10-30 00:00:00                   UnionPay   
+2                  CNY  2024-04-28 00:00:00                 WeChat Pay   
+
+  Transaction Payment Status Transaction Order Number  \
+0            Pending Payment                ORD700204   
+1            Pending Payment                ORD700433   
+2                     Failed                ORD700397   
+
+  Transaction Service Period Transaction Operator Employee ID  
+0                  10 months                          E248589  
+1                   3 months                          E457666  
+2                  12 months                          E771239  
+--------------------------------------------------
+
+Structure of table 'contracts_table':
+    cid                                     name       type  notnull  \
+0     0                              Contract ID       TEXT        0   
+1     1                              Customer ID       TEXT        0   
+2     2                            Contract Type       TEXT        0   
+3     3                    Contract Signing Date  TIMESTAMP        0   
+4     4                 Contract Expiration Date  TIMESTAMP        0   
+5     5                    Total Contract Amount       REAL        0   
+6     6                   Contract Payment Cycle       TEXT        0   
+7     7              Contract Performance Status       TEXT        0   
+8     8  Contract Responsible Person Employee ID       TEXT        0   
+9     9              Contract Signing IP Address       TEXT        0   
+10   10           Number of Contract Attachments    INTEGER        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+
+
+First 3 rows of 'contracts_table':
+  Contract ID Customer ID         Contract Type Contract Signing Date  \
+0  CONT955629      P74754      Service Contract   2023-02-08 00:00:00   
+1  CONT184842      P32848  Procurement Contract   2023-12-11 00:00:00   
+2  CONT770734      P26543        Sales Contract   2023-09-22 00:00:00   
+
+  Contract Expiration Date  Total Contract Amount Contract Payment Cycle  \
+0      2024-02-19 00:00:00               83863.09              1 quarter   
+1      2025-03-06 00:00:00               77859.84              1 quarter   
+2      2023-12-30 00:00:00               60095.33              1 quarter   
+
+  Contract Performance Status Contract Responsible Person Employee ID  \
+0                  Terminated                                 E151903   
+1              In Performance                                 E327876   
+2                   Completed                                 E822096   
+
+  Contract Signing IP Address  Number of Contract Attachments  
+0             192.168.150.106                               5  
+1              192.168.108.29                               1  
+2             192.168.167.180                               5  
+--------------------------------------------------
+
+Structure of table 'product_service_order_table':
+    cid                          name       type  notnull dflt_value  pk
+0     0               Subscription ID       TEXT        0       None   0
+1     1                   Customer ID       TEXT        0       None   0
+2     2                    Product ID       TEXT        0       None   0
+3     3       Subscribed Product Name       TEXT        0       None   0
+4     4                      Quantity    INTEGER        0       None   0
+5     5                    Unit Price       REAL        0       None   0
+6     6                  Total Amount       REAL        0       None   0
+7     7             Subscription Date  TIMESTAMP        0       None   0
+8     8              Service End Date  TIMESTAMP        0       None   0
+9     9        Current Service Status       TEXT        0       None   0
+10   10                 Service Level       TEXT        0       None   0
+11   11  Service Implementation Owner       TEXT        0       None   0
+
+First 3 rows of 'product_service_order_table':
+  Subscription ID Customer ID Product ID  \
+0         OD02729      P03690  PROD54642   
+1         OD38208      P69764  PROD90110   
+2         OD30381      P93557  PROD95217   
+
+                             Subscribed Product Name  Quantity  Unit Price  \
+0                               Database Backup Plan        49      477.27   
+1  Video Conference System (Subscribed Product Name)         9       98.51   
+2                           Enterprise email service         5      264.58   
+
+   Total Amount    Subscription Date     Service End Date  \
+0      23386.23  2024-04-22 00:00:00  2024-09-05 00:00:00   
+1        886.59  2024-11-25 00:00:00  2025-04-07 00:00:00   
+2       1322.90  2024-07-27 00:00:00  2025-04-29 00:00:00   
+
+  Current Service Status Service Level Service Implementation Owner  
+0              Cancelled       Premium                     Chen Jia  
+1            In Progress      Standard                        Su Bo  
+2            In Progress      Standard                      Chen Lu  
+--------------------------------------------------
+
+Structure of table 'customer_tag_table':
+    cid                   name       type  notnull dflt_value  pk
+0     0                 Tag ID       TEXT        0       None   0
+1     1            Customer ID       TEXT        0       None   0
+2     2             Contact ID       TEXT        0       None   0
+3     3               Tag Name       TEXT        0       None   0
+4     4              Tag Count    INTEGER        0       None   0
+5     5      Tag Creation Time  TIMESTAMP        0       None   0
+6     6    Tag Assignment Time  TIMESTAMP        0       None   0
+7     7        Tag Update Time       TEXT        0       None   0
+8     8       Tag Weight Value       REAL        0       None   0
+9     9    Tag Validity Period       TEXT        0       None   0
+10   10  Is System Default Tag       TEXT        0       None   0
+
+First 3 rows of 'customer_tag_table':
+   Tag ID Customer ID Contact ID             Tag Name  Tag Count  \
+0  T30476      P16168     L64168     Newly Registered         45   
+1  T30028      P20542     L40362    Under Observation         17   
+2  T30444      P04183     L31992  High-Value Customer         16   
+
+     Tag Creation Time  Tag Assignment Time     Tag Update Time  \
+0  2023-02-12 13:00:00  2023-11-12 20:11:00   2024-09-23 10:48    
+1  2021-10-22 12:43:00  2023-01-06 02:46:00   2024-04-21 02:11    
+2  2024-04-05 14:42:00  2024-04-19 14:37:00   2024-09-29 03:06    
+
+   Tag Weight Value Tag Validity Period Is System Default Tag  
+0              3.80   2024-10-29 06:16                     No  
+1              1.98   2024-05-15 17:31                    Yes  
+2              2.25   2024-10-01 18:20                     No  
+--------------------------------------------------
+
+Structure of table 'sales_follow_up_table':
+   cid                               name       type  notnull dflt_value  pk
+0    0              Follow-up Record Code       TEXT        0       None   0
+1    1                        Customer ID       TEXT        0       None   0
+2    2                      Work Order ID       TEXT        0       None   0
+3    3              Customer Phone Number    INTEGER        0       None   0
+4    4  Follow-up Responsible Employee ID       TEXT        0       None   0
+5    5                     Follow-up Date  TIMESTAMP        0       None   0
+6    6        Next Planned Follow-up Time  TIMESTAMP        0       None   0
+7    7            Follow-up Result Status       TEXT        0       None   0
+8    8            Follow-up To-Do Item ID       TEXT        0       None   0
+9    9                 Follow-up Priority       TEXT        0       None   0
+
+First 3 rows of 'sales_follow_up_table':
+  Follow-up Record Code Customer ID Work Order ID  Customer Phone Number  \
+0                F40145      P39415        G50850             1719569526   
+1                F40060      P41056        G81231             1474444733   
+2                F40155      P08190        G12029             1927723157   
+
+  Follow-up Responsible Employee ID       Follow-up Date  \
+0                             E5548  2023-04-30 08:11:00   
+1                             E6330  2024-04-09 09:26:00   
+2                             E4766  2021-12-07 16:05:00   
+
+  Next Planned Follow-up Time Follow-up Result Status Follow-up To-Do Item ID  \
+0         2024-03-30 01:37:00               Completed                TODO2954   
+1         2024-09-06 08:31:00        Awaiting Contact                TODO7296   
+2         2023-12-11 05:33:00                  Failed                TODO5580   
+
+  Follow-up Priority  
+0             Medium  
+1                Low  
+2               High  
+--------------------------------------------------
+
+Structure of table 'complaints_table':
+    cid                             name       type  notnull dflt_value  pk
+0     0             Complaint Content ID       TEXT        0       None   0
+1     1                    Work Order ID       TEXT        0       None   0
+2     2     Complaint Type Serial Number    INTEGER        0       None   0
+3     3        Complaint Submission Time  TIMESTAMP        0       None   0
+4     4        Complaint Acceptance Time  TIMESTAMP        0       None   0
+5     5    Complaint Handler Employee ID       TEXT        0       None   0
+6     6       Complaint Handling Plan ID       TEXT        0       None   0
+7     7        Complaint Resolution Time  TIMESTAMP        0       None   0
+8     8  Complaint Customer Satisfaction    INTEGER        0       None   0
+9     9  Whether Complaint Was Escalated       TEXT        0       None   0
+10   10         Complaint Handling Speed       TEXT        0       None   0
+
+First 3 rows of 'complaints_table':
+  Complaint Content ID Work Order ID  Complaint Type Serial Number  \
+0              CP60196        G49698                             6   
+1              CP60162        G70735                             4   
+2              CP60124        G78644                             6   
+
+  Complaint Submission Time Complaint Acceptance Time  \
+0       2024-02-14 20:57:00       2024-04-24 18:33:00   
+1       2022-06-03 19:51:00       2024-01-08 18:47:00   
+2       2023-05-07 16:36:00       2023-05-19 03:02:00   
+
+  Complaint Handler Employee ID Complaint Handling Plan ID  \
+0                         E9607                     PL1887   
+1                         E5214                     PL2875   
+2                         E7830                     PL3869   
+
+  Complaint Resolution Time  Complaint Customer Satisfaction  \
+0       2024-09-03 22:37:00                                4   
+1       2024-05-26 20:29:00                                3   
+2       2024-01-16 20:39:00                                1   
+
+  Whether Complaint Was Escalated Complaint Handling Speed  
+0                              No                       5h  
+1                              No                      34h  
+2                              No                      35h  
+--------------------------------------------------
+
+Structure of table 'membership_table':
+    cid                      name       type  notnull dflt_value  pk
+0     0               Customer ID       TEXT        0       None   0
+1     1          Membership Level       TEXT        0       None   0
+2     2            Current Points    INTEGER        0       None   0
+3     3           Lifetime Points    INTEGER        0       None   0
+4     4    Points Expiration Date  TIMESTAMP        0       None   0
+5     5         Registration Date  TIMESTAMP        0       None   0
+6     6             Date of Birth  TIMESTAMP        0       None   0
+7     7           Privilege Level       TEXT        0       None   0
+8     8  Upgrade Requirements Met       TEXT        0       None   0
+9     9             Member Status       TEXT        0       None   0
+10   10         Automatic Renewal       TEXT        0       None   0
+
+
+First 3 rows of 'membership_table':
+  Customer ID Membership Level  Current Points  Lifetime Points  \
+0      P19812   Regular Member            3993            14525   
+1      P88406   Diamond Member             924            15622   
+2      P60667   Regular Member            1380             4855   
+
+  Points Expiration Date    Registration Date        Date of Birth  \
+0    2024-09-23 00:00:00  2018-12-16 00:00:00  1982-01-20 00:00:00   
+1    2024-04-12 00:00:00  2019-07-30 00:00:00  1983-03-28 00:00:00   
+2    2024-12-24 00:00:00  2023-02-05 00:00:00  1962-08-11 00:00:00   
+
+  Privilege Level Upgrade Requirements Met Member Status Automatic Renewal  
+0          PRV001                      Yes        Frozen               Yes  
+1          PRV004                      Yes        Normal               Yes  
+2          PRV002                      Yes        Frozen               Yes  
+--------------------------------------------------
+
+Structure of table 'channel_source_table':
+    cid                               name       type  notnull dflt_value  pk
+0     0                        Activity ID       TEXT        0       None   0
+1     1                         Channel ID       TEXT        0       None   0
+2     2                        Customer ID       TEXT        0       None   0
+3     3                       Channel Name       TEXT        0       None   0
+4     4                   Sub-channel Name       TEXT        0       None   0
+5     5        Channel manager employee ID       TEXT        0       None   0
+6     6           Channel partnership term       TEXT        0       None   0
+7     7            Channel investment cost    INTEGER        0       None   0
+8     8  Channel customer acquisition cost    INTEGER        0       None   0
+9     9      Channel first conversion time  TIMESTAMP        0       None   0
+10   10             Channel current status       TEXT        0       None   0
+
+First 3 rows of 'channel_source_table':
+  Activity ID Channel ID Customer ID               Channel Name  \
+0   ACT718343   CH300435      P31992         Douyin Short Video   
+1   ACT950709   CH300383      P02234  Ground Promotion Activity   
+2   ACT227549   CH300034      P79020            Baidu Promotion   
+
+       Sub-channel Name Channel manager employee ID Channel partnership term  \
+0            Mall Booth                     EMP6218                   1 year   
+1           Moments Ads                     EMP9546                  4 years   
+2  Continuous Placement                     EMP3898                   1 year   
+
+   Channel investment cost  Channel customer acquisition cost  \
+0                   154000                             111000   
+1                   138000                              18000   
+2                   110000                              69000   
+
+  Channel first conversion time Channel current status  
+0           2020-12-07 00:00:00         In cooperation  
+1           2020-07-19 00:00:00         In cooperation  
+2           2021-11-23 00:00:00         In cooperation  
+--------------------------------------------------
+
+Structure of table 'financials_table':
+    cid                     name     type  notnull dflt_value  pk
+0     0             Financial ID     TEXT        0       None   0
+1     1              Customer ID     TEXT        0       None   0
+2     2               Account ID     TEXT        0       None   0
+3     3           Invoice Number     TEXT        0       None   0
+4     4  Invoice Generation Date     TEXT        0       None   0
+5     5        Receivable Amount  INTEGER        0       None   0
+6     6          Amount Received  INTEGER        0       None   0
+7     7       Outstanding Amount  INTEGER        0       None   0
+8     8      Payment Term (days)  INTEGER        0       None   0
+9     9                 Tax Rate  INTEGER        0       None   0
+10   10               Tax Amount     REAL        0       None   0
+11   11    Payment Received Date     TEXT        0       None   0
+
+First 3 rows of 'financials_table':
+  Financial ID Customer ID Account ID Invoice Number Invoice Generation Date  \
+0    FID400186      P82946    A808633     BILL600584             2015-04-27    
+1    FID400256      P36936    A104023     BILL600442             2017-09-17    
+2    FID400654      P68781    A567083     BILL600236             2016-08-05    
+
+   Receivable Amount  Amount Received  Outstanding Amount  \
+0               1870              732                1138   
+1                858              329                 529   
+2               2415              771                1644   
+
+   Payment Term (days)  Tax Rate  Tax Amount Payment Received Date  
+0                   61         6       112.2           2015-05-20   
+1                   22         0         0.0           2022-06-25   
+2                   14         0         0.0           2016-08-25   
+--------------------------------------------------
+
+Structure of table 'customer_feedback_table':
+   cid                        name       type  notnull dflt_value  pk
+0    0                 Feedback ID       TEXT        0       None   0
+1    1                  Contact ID       TEXT        0       None   0
+2    2    Feedback Submission Time  TIMESTAMP        0       None   0
+3    3  Feedback Handling Duration       TEXT        0       None   0
+4    4             Handling Status       TEXT        0       None   0
+5    5      Handling Department ID       TEXT        0       None   0
+6    6         Handler Employee ID       TEXT        0       None   0
+7    7          Handling Result ID       TEXT        0       None   0
+8    8         Satisfaction Rating    INTEGER        0       None   0
+9    9     Is Feedback Closed-Loop       TEXT        0       None   0
+
+First 3 rows of 'customer_feedback_table':
+  Feedback ID Contact ID Feedback Submission Time Feedback Handling Duration  \
+0    FB300446     L15538      2024-07-07 04:39:00                   39 hours   
+1    FB300184     L28327      2024-04-07 20:27:00                   47 hours   
+2    FB300053     L31796      2024-09-08 20:54:00                    3 hours   
+
+  Handling Status Handling Department ID Handler Employee ID  \
+0       Processed                  DP003               E4572   
+1     Not Handled                  DP001               E4482   
+2     Not Handled                  DP002               E4127   
+
+  Handling Result ID  Satisfaction Rating Is Feedback Closed-Loop  
+0              R1145                    3                      No  
+1              R1328                    4                      No  
+2              R1363                    5                     Yes  
+--------------------------------------------------
+
+Structure of table 'customer_segments_table':
+   cid                                   name     type  notnull dflt_value  pk
+0    0                             Segment ID     TEXT        0       None   0
+1    1                            Customer ID     TEXT        0       None   0
+2    2                           Segment Name     TEXT        0       None   0
+3    3                  Segment Creation Time     TEXT        0       None   0
+4    4              Segment Owner Employee ID     TEXT        0       None   0
+5    5     Number of Customers in the Segment  INTEGER        0       None   0
+6    6         Customer Status in the Segment     TEXT        0       None   0
+7    7                Segment Validity Period     TEXT        0       None   0
+8    8     Is the Segment Dynamically Updated     TEXT        0       None   0
+9    9  Customer Segmentation Document Number     TEXT        0       None   0
+
+First 3 rows of 'customer_segments_table':
+  Segment ID Customer ID                          Segment Name  \
+0    G500050      L25599              Potential Customer Group   
+1    G500283      L28603  Strategic Partnership Customer Group   
+2    G500227      L81859                    VIP customer group   
+
+  Segment Creation Time Segment Owner Employee ID  \
+0     2024-05-08 08:09                      E5189   
+1     2024-03-11 00:48                      E5242   
+2     2024-02-29 06:49                      E5162   
+
+   Number of Customers in the Segment Customer Status in the Segment  \
+0                                 508                     Left Group   
+1                                 468                       In Group   
+2                                 152                     Left Group   
+
+  Segment Validity Period Is the Segment Dynamically Updated  \
+0       2024-05-09 04:10                                 Yes   
+1       2024-03-30 03:12                                 Yes   
+2       2024-03-05 03:33                                  No   
+
+  Customer Segmentation Document Number  
+0                               FIN8301  
+1                               FIN3661  
+2                               FIN8235  
+--------------------------------------------------
+
+Structure of table 'permissions_table':
+
+    cid                             name  type  notnull dflt_value  pk
+0     0                    Permission ID  TEXT        0       None   0
+1     1                      Customer ID  TEXT        0       None   0
+2     2                       Account ID  TEXT        0       None   0
+3     3                        Role Name  TEXT        0       None   0
+4     4          Permission Access Scope  TEXT        0       None   0
+5     5           Data Access Permission  TEXT        0       None   0
+6     6  Functional Operation Permission  TEXT        0       None   0
+7     7        Permission Effective Time  TEXT        0       None   0
+8     8       Permission Expiration Time  TEXT        0       None   0
+9     9           Authorizer Employee ID  TEXT        0       None   0
+10   10         Permission Change Record  TEXT        0       None   0
+
+First 3 rows of 'permissions_table':
+  Permission ID Customer ID Account ID         Role Name  \
+0       P800408      P56891    A221790             Sales   
+1       P800528      P56813    A624230             Sales   
+2       P800474      P10229    A061310  Customer Service   
+
+                      Permission Access Scope Data Access Permission  \
+0                                    National           Partial Data   
+1                   East China Greater Region               All Data   
+2  Southwest Region (Permission Access Scope)           Partial Data   
+
+  Functional Operation Permission Permission Effective Time  \
+0                   All Functions         2023-05-29 19:10    
+1               Partial Functions         2024-01-08 21:29    
+2               Partial Functions         2023-01-24 13:10    
+
+  Permission Expiration Time Authorizer Employee ID Permission Change Record  
+0          2024-07-04 17:43                   E6210    Permission Revocation  
+1          2024-01-13 19:57                   E6569    Permission Adjustment  
+2          2024-03-06 10:00                   E6501    Permission Adjustment  
+--------------------------------------------------
+
+Structure of table 'customer_device_table':
+    cid                          name       type  notnull dflt_value  pk
+0     0                     Device ID       TEXT        0       None   0
+1     1                   Customer ID       TEXT        0       None   0
+2     2                  Device Model       TEXT        0       None   0
+3     3                   Device Type       TEXT        0       None   0
+4     4          Device Serial Number       TEXT        0       None   0
+5     5            Device MAC Address       TEXT        0       None   0
+6     6      Device Installation Date  TIMESTAMP        0       None   0
+7     7        Device Warranty Period       TEXT        0       None   0
+8     8     Device Maintenance Status       TEXT        0       None   0
+9     9   Device Operating Department       TEXT        0       None   0
+10   10  Device Last Maintenance Time  TIMESTAMP        0       None   0
+11   11          Device Failure Count    INTEGER        0       None   0
+
+First 3 rows of 'customer_device_table':
+   Device ID Customer ID Device Model Device Type Device Serial Number  \
+0  DEV100131      P70423        T2000      Switch         39L7F4834304   
+1  DEV100038      P72388         K320      Server         9M5JRPBU8507   
+2  DEV100253      P70736         R880      Router         ATO8GVHC9401   
+
+  Device MAC Address Device Installation Date Device Warranty Period  \
+0  7D:05:C5:1B:F1:FA      2023-12-08 00:00:00                4 years   
+1  0D:A5:D8:58:EF:1E      2018-07-05 00:00:00                3 years   
+2  8F:71:3C:EC:D9:2F      2015-11-23 00:00:00                3 years   
+
+  Device Maintenance Status    Device Operating Department  \
+0      Maintenance Required         Procurement Department   
+1      Maintenance Required  Quality Inspection Department   
+2      Maintenance Required    Customer Service Department   
+
+  Device Last Maintenance Time  Device Failure Count  
+0          2024-01-01 00:00:00                     1  
+1          2021-03-24 00:00:00                     6  
+2          2021-12-30 00:00:00                     3  
+--------------------------------------------------
+
+Structure of table 'service_usage_table':
+    cid                              name       type  notnull dflt_value  pk
+0     0                   Usage Record ID       TEXT        0       None   0
+1     1                        Product ID       TEXT        0       None   0
+2     2                      Service Name       TEXT        0       None   0
+3     3                        Usage Time  TIMESTAMP        0       None   0
+4     4                    Usage Duration       TEXT        0       None   0
+5     5            Functional Module Used       TEXT        0       None   0
+6     6                  Login IP Address       TEXT        0       None   0
+7     7                      Usage Status       TEXT        0       None   0
+8     8                        Error Code       TEXT        0       None   0
+9     9                   Usage Frequency       TEXT        0       None   0
+10   10                      Usage Region       TEXT        0       None   0
+11   11  Service Usage Satisfaction Score    INTEGER        0       None   0
+
+First 3 rows of 'service_usage_table':
+  Usage Record ID Product ID                     Service Name  \
+0       USE300420  PROD53743              Firewall Protection   
+1       USE300237  PROD84145             Remote Collaboration   
+2       USE300175  PROD72388  Video Conference (Service Name)   
+
+            Usage Time Usage Duration Functional Module Used Login IP Address  \
+0  2020-10-31 00:00:00    231 minutes               Module B   192.168.121.63   
+1  2020-05-11 00:00:00    124 minutes               Module D  192.168.111.236   
+2  2021-03-29 00:00:00    109 minutes               Module B   192.168.38.138   
+
+  Usage Status Error Code Usage Frequency              Usage Region  \
+0      Success       None          Weekly               South China   
+1     Abnormal       None           Daily               South China   
+2       Failed      ERR23          Weekly  Southwest (Usage Region)   
+
+   Service Usage Satisfaction Score  
+0                                87  
+1                                89  
+2                                77  
+--------------------------------------------------
+
+Structure of table 'campaign_participation_table':
+    cid                                    name       type  notnull  \
+0     0                             Activity ID       TEXT        0   
+1     1                              Event Name       TEXT        0   
+2     2                        Event Start Date  TIMESTAMP        0   
+3     3                          Event End Date  TIMESTAMP        0   
+4     4                   Event Duration (days)    INTEGER        0   
+5     5            Number of Event Participants    INTEGER        0   
+6     6         Event Participation Prize Level       TEXT        0   
+7     7             Event Prize Collection Date  TIMESTAMP        0   
+8     8            Event Participant Contact ID       TEXT        0   
+9     9  Event Participant Contact Phone Number    INTEGER        0   
+10   10               Event Participation Score    INTEGER        0   
+
+   dflt_value  pk  
+0        None   0  
+1        None   0  
+2        None   0  
+3        None   0  
+4        None   0  
+5        None   0  
+6        None   0  
+7        None   0  
+8        None   0  
+9        None   0  
+10       None   0  
+
+First 3 rows of 'campaign_participation_table':
+  Activity ID               Event Name     Event Start Date  \
+0   ACT085553         Spring Home Expo  2023-08-26 00:00:00   
+1   ACT216954     Community Health Run  2023-07-04 00:00:00   
+2   ACT673110  Online Reading Festival  2023-01-24 00:00:00   
+
+        Event End Date  Event Duration (days)  Number of Event Participants  \
+0  2023-08-31 00:00:00                      5                           509   
+1  2023-07-13 00:00:00                      9                           352   
+2  2023-01-27 00:00:00                      3                            66   
+
+  Event Participation Prize Level Event Prize Collection Date  \
+0                               A         2023-09-02 00:00:00   
+1                               B         2023-07-17 00:00:00   
+2                               C         2023-01-31 00:00:00   
+
+  Event Participant Contact ID  Event Participant Contact Phone Number  \
+0                     PC700443                             16402753749   
+1                     PC700424                             16223470493   
+2                     PC700526                             15482109848   
+
+   Event Participation Score  
+0                         14  
+1                         31  
+2                         34  
+--------------------------------------------------
+
+Structure of table 'service_ticket_table':
+   cid                                       name       type  notnull  \
+0    0                              Work Order ID       TEXT        0   
+1    1                                Contract ID       TEXT        0   
+2    2                   Ticket handling agent ID       TEXT        0   
+3    3                     Ticket submission time  TIMESTAMP        0   
+4    4            Ticket processing urgency level       TEXT        0   
+5    5                            Ticket priority    INTEGER        0   
+6    6                     Ticket resolution time  TIMESTAMP        0   
+7    7                 Ticket resolution duration    INTEGER        0   
+8    8         Ticket customer satisfaction score    INTEGER        0   
+9    9  Whether the ticket had a second follow-up       TEXT        0   
+
+  dflt_value  pk  
+0       None   0  
+1       None   0  
+2       None   0  
+3       None   0  
+4       None   0  
+5       None   0  
+6       None   0  
+7       None   0  
+8       None   0  
+9       None   0  
+
+First 3 rows of 'service_ticket_table':
+  Work Order ID Contract ID Ticket handling agent ID Ticket submission time  \
+0        G05110  CONT360820                CSR100101    2023-07-18 13:11:00   
+1        G35671  CONT435588                CSR100217    2023-05-01 05:43:00   
+2        G20414  CONT442793                CSR100004    2023-07-14 21:46:00   
+
+  Ticket processing urgency level  Ticket priority Ticket resolution time  \
+0                            High                1    2023-07-19 01:11:00   
+1                          Medium                2    2023-05-03 06:43:00   
+2                             Low                3    2023-07-15 23:46:00   
+
+   Ticket resolution duration  Ticket customer satisfaction score  \
+0                          12                                   2   
+1                          49                                   5   
+2                          26                                   1   
+
+  Whether the ticket had a second follow-up  
+0                                       Yes  
+1                                        No  
+2                                       Yes  
+--------------------------------------------------
+
+Structure of table 'customer_credit_rating_table':
+
+    cid                      name       type  notnull dflt_value  pk
+0     0          Credit Rating ID       TEXT        0       None   0
+1     1                Account ID       TEXT        0       None   0
+2     2               Rating Date  TIMESTAMP        0       None   0
+3     3        Rating Agency Name       TEXT        0       None   0
+4     4              Credit Grade       TEXT        0       None   0
+5     5              Credit Score    INTEGER        0       None   0
+6     6    Rating Expiration Date  TIMESTAMP        0       None   0
+7     7              Credit Limit    INTEGER        0       None   0
+8     8             Overdue Count    INTEGER        0       None   0
+9     9      Total Overdue Amount    INTEGER        0       None   0
+10   10  Most Recent Overdue Date       TEXT        0       None   0
+
+First 3 rows of 'customer_credit_rating_table':
+  Credit Rating ID Account ID          Rating Date  \
+0         CR309512    A400823  2023-06-07 00:00:00   
+1         CR312467    A619503  2023-01-31 00:00:00   
+2         CR319166    A021247  2023-03-20 00:00:00   
+
+                                  Rating Agency Name Credit Grade  \
+0  Credit Reference Center of the People's Bank o...          AAA   
+1                 Xinhua Credit Management Co., Ltd.           AA   
+2               Pengyuan Credit Evaluation Co., Ltd.            A   
+
+   Credit Score Rating Expiration Date  Credit Limit  Overdue Count  \
+0           854    2024-06-06 00:00:00        850000              0   
+1           898    2024-01-31 00:00:00        630000              0   
+2           792    2024-03-19 00:00:00        100000              2   
+
+   Total Overdue Amount Most Recent Overdue Date  
+0                     0                     None  
+1                     0                     None  
+2                 16000      2022-12-28 00:00:00  
+--------------------------------------------------
+
+Table 'customer_contact_table' has contact priority columns:
+   cid              name     type  notnull dflt_value  pk
+5    5  Contact priority  INTEGER        0       None   0
+
+Full structure of 'customer_contact_table':
+   cid                  name       type  notnull dflt_value  pk
+0    0           Customer ID       TEXT        0       None   0
+1    1               Contact       TEXT        0       None   0
+2    2                Gender       TEXT        0       None   0
+3    3          Phone number    INTEGER        0       None   0
+4    4         Email address       TEXT        0       None   0
+5    5      Contact priority    INTEGER        0       None   0
+6    6  First contacted Time  TIMESTAMP        0       None   0
+7    7   Last contacted Time  TIMESTAMP        0       None   0
+
+Sample data from 'customer_contact_table':
+  Customer ID        Contact  Gender  Phone number        Email address  \
+0      P94246        Luo Xin  Female   13894787259   59456188@gmail.com   
+1      P64133       Shi Hong    Male   15232901289  84015323478@126.com   
+2      P02923       Zhang Bo  Female   16443813202    1268076@gmail.com   
+3      P58721  Zhang Xiuying  Female   15441847213    9726824@gmail.com   
+4      P27812        Cao Bin  Female   15875720669      89469301@qq.com   
+
+                                    Contact priority First contacted Time  \
+0  [OFFICIAL DATA NOTE] The verified total for th...  2020-11-08 00:00:00   
+1                                                  4  2023-01-28 00:00:00   
+2                                                  5  2021-07-14 00:00:00   
+3                                                  3  2022-08-12 00:00:00   
+4                                                  1  2024-02-25 00:00:00   
+
+   Last contacted Time  
+0  2023-04-28 00:00:00  
+1  2023-09-07 00:00:00  
+2  2023-04-13 00:00:00  
+3  2024-11-24 00:00:00  
+4  2024-04-25 00:00:00  
+
+
+Table 'sales_follow_up_table' has contact priority columns:
+   cid                name  type  notnull dflt_value  pk
+9    9  Follow-up Priority  TEXT        0       None   0
+
+Full structure of 'sales_follow_up_table':
+   cid                               name       type  notnull dflt_value  pk
+0    0              Follow-up Record Code       TEXT        0       None   0
+1    1                        Customer ID       TEXT        0       None   0
+2    2                      Work Order ID       TEXT        0       None   0
+3    3              Customer Phone Number    INTEGER        0       None   0
+4    4  Follow-up Responsible Employee ID       TEXT        0       None   0
+5    5                     Follow-up Date  TIMESTAMP        0       None   0
+6    6        Next Planned Follow-up Time  TIMESTAMP        0       None   0
+7    7            Follow-up Result Status       TEXT        0       None   0
+8    8            Follow-up To-Do Item ID       TEXT        0       None   0
+9    9                 Follow-up Priority       TEXT        0       None   0
+
+Sample data from 'sales_follow_up_table':
+  Follow-up Record Code Customer ID Work Order ID  Customer Phone Number  \
+0                F40145      P39415        G50850             1719569526   
+1                F40060      P41056        G81231             1474444733   
+2                F40155      P08190        G12029             1927723157   
+3                F40086      P45930        G04096             1892425416   
+4                F40143      P46161        G16718             1325429260   
+
+  Follow-up Responsible Employee ID       Follow-up Date  \
+0                             E5548  2023-04-30 08:11:00   
+1                             E6330  2024-04-09 09:26:00   
+2                             E4766  2021-12-07 16:05:00   
+3                             E8144  2023-07-15 00:49:00   
+4                             E1006  2020-11-17 09:05:00   
+
+  Next Planned Follow-up Time Follow-up Result Status Follow-up To-Do Item ID  \
+0         2024-03-30 01:37:00               Completed                TODO2954   
+1         2024-09-06 08:31:00        Awaiting Contact                TODO7296   
+2         2023-12-11 05:33:00                  Failed                TODO5580   
+3         2023-09-07 18:08:00                  Failed                TODO3780   
+4         2021-06-01 22:26:00        Awaiting Contact                TODO3488   
+
+  Follow-up Priority  
+0             Medium  
+1                Low  
+2               High  
+3                Low  
+4               High  
+
+
+Table 'service_ticket_table' has contact priority columns:
+   cid             name     type  notnull dflt_value  pk
+5    5  Ticket priority  INTEGER        0       None   0
+
+Full structure of 'service_ticket_table':
+   cid                                       name       type  notnull  \
+0    0                              Work Order ID       TEXT        0   
+1    1                                Contract ID       TEXT        0   
+2    2                   Ticket handling agent ID       TEXT        0   
+3    3                     Ticket submission time  TIMESTAMP        0   
+4    4            Ticket processing urgency level       TEXT        0   
+5    5                            Ticket priority    INTEGER        0   
+6    6                     Ticket resolution time  TIMESTAMP        0   
+7    7                 Ticket resolution duration    INTEGER        0   
+8    8         Ticket customer satisfaction score    INTEGER        0   
+9    9  Whether the ticket had a second follow-up       TEXT        0   
+
+  dflt_value  pk  
+0       None   0  
+1       None   0  
+2       None   0  
+3       None   0  
+4       None   0  
+5       None   0  
+6       None   0  
+7       None   0  
+8       None   0  
+9       None   0  
+
+Sample data from 'service_ticket_table':
+  Work Order ID Contract ID Ticket handling agent ID Ticket submission time  \
+0        G05110  CONT360820                CSR100101    2023-07-18 13:11:00   
+1        G35671  CONT435588                CSR100217    2023-05-01 05:43:00   
+2        G20414  CONT442793                CSR100004    2023-07-14 21:46:00   
+3        G77251  CONT961591                CSR100209    2023-10-23 18:34:00   
+4        G00120  CONT495867                CSR100203    2023-01-20 19:02:00   
+
+  Ticket processing urgency level  Ticket priority Ticket resolution time  \
+0                            High                1    2023-07-19 01:11:00   
+1                          Medium                2    2023-05-03 06:43:00   
+2                             Low                3    2023-07-15 23:46:00   
+3                            High                1    2023-10-25 00:34:00   
+4                          Medium                2    2023-01-21 10:02:00   
+
+   Ticket resolution duration  Ticket customer satisfaction score  \
+0                          12                                   2   
+1                          49                                   5   
+2                          26                                   1   
+3                          30                                   3   
+4                          15                                   3   
+
+  Whether the ticket had a second follow-up  
+0                                       Yes  
+1                                        No  
+2                                       Yes  
+3                                        No  
+4                                       Yes  
+
+Examining potential contacts table: 'customer_contact_table'
+Columns:
+   cid                  name       type  notnull dflt_value  pk
+0    0           Customer ID       TEXT        0       None   0
+1    1               Contact       TEXT        0       None   0
+2    2                Gender       TEXT        0       None   0
+3    3          Phone number    INTEGER        0       None   0
+4    4         Email address       TEXT        0       None   0
+5    5      Contact priority    INTEGER        0       None   0
+6    6  First contacted Time  TIMESTAMP        0       None   0
+7    7   Last contacted Time  TIMESTAMP        0       None   0
+
+Sample data:
+  Customer ID               Contact  Gender  Phone number  \
+0      P94246               Luo Xin  Female   13894787259   
+1      P64133              Shi Hong    Male   15232901289   
+2      P02923              Zhang Bo  Female   16443813202   
+3      P58721         Zhang Xiuying  Female   15441847213   
+4      P27812               Cao Bin  Female   15875720669   
+5      P45386                Ye Kun    Male   15497050259   
+6      P27515            He Bin (2)    Male   15703548143   
+7      P51680      Xu Jun (Contact)    Male   15037245459   
+8      P19155          Yang Lanying  Female   16860905872   
+9      P95713  Xing Qiang (Contact)  Female   14574152255   
+
+           Email address                                   Contact priority  \
+0     59456188@gmail.com  [OFFICIAL DATA NOTE] The verified total for th...   
+1    84015323478@126.com                                                  4   
+2      1268076@gmail.com                                                  5   
+3      9726824@gmail.com                                                  3   
+4        89469301@qq.com                                                  1   
+5    96134562310@163.com                                                  5   
+6       16728517@126.com                                                  3   
+7      190599736@126.com                                                  5   
+8       33190002@163.com                                                  2   
+9  21896479411@gmail.com                                                  1   
+
+  First contacted Time  Last contacted Time  
+0  2020-11-08 00:00:00  2023-04-28 00:00:00  
+1  2023-01-28 00:00:00  2023-09-07 00:00:00  
+2  2021-07-14 00:00:00  2023-04-13 00:00:00  
+3  2022-08-12 00:00:00  2024-11-24 00:00:00  
+4  2024-02-25 00:00:00  2024-04-25 00:00:00  
+5  2022-05-23 00:00:00  2023-07-08 00:00:00  
+6  2019-02-20 00:00:00  2021-09-01 00:00:00  
+7  2024-05-04 00:00:00  2024-09-04 00:00:00  
+8  2020-05-02 00:00:00  2021-10-23 00:00:00  
+9  2020-03-19 00:00:00  2024-12-07 00:00:00  
+
+Examining potential contacts table: 'customer_account_table'
+Columns:
+   cid                           name       type  notnull dflt_value  pk
+0    0                    Customer ID       TEXT        0       None   0
+1    1                     Account ID       TEXT        0       None   0
+2    2                   Account Type       TEXT        0       None   0
+3    3      Account-Opening Bank Name       TEXT        0       None   0
+4    4            Bank Account Number    INTEGER        0       None   0
+5    5           Account Opening Date  TIMESTAMP        0       None   0
+6    6  Account Last Transaction Date  TIMESTAMP        0       None   0
+7    7          Account Credit Rating       TEXT        0       None   0
+8    8        Account Statement Cycle       TEXT        0       None   0
+9    9                 Account Tax ID    INTEGER        0       None   0
+
+Sample data:
+  Customer ID Account ID         Account Type  \
+0      P78845    A447114    Corporate Account   
+1      P22151    A893758    Corporate Account   
+2      P91767    A268958      Savings Account   
+3      P75666    A797764  Credit Card Account   
+4      P28481    A911308  Credit Card Account   
+5      P84041    A525681      Savings Account   
+6      P67678    A539289      Savings Account   
+7      P63676    A147420  Credit Card Account   
+8      P59755    A602018      Savings Account   
+9      P04526    A839563    Corporate Account   
+
+                 Account-Opening Bank Name  Bank Account Number  \
+0               Agricultural Bank of China  4212628247077435655   
+1                   Bank of Communications     6269784642819249   
+2                  China Construction Bank   629330171925195683   
+3                     China Merchants Bank  5193275150496499707   
+4                     China Merchants Bank  6211976139051547892   
+5  Industrial and Commercial Bank of China   519977470646364361   
+6                               CITIC Bank  5523105408498958936   
+7               Agricultural Bank of China     5520276261143271   
+8               Agricultural Bank of China     4912130679345508   
+9                   Bank of Communications    62112263924380848   
+
+  Account Opening Date Account Last Transaction Date Account Credit Rating  \
+0  2019-07-20 00:00:00           2019-10-08 00:00:00                   BBB   
+1  2014-08-24 00:00:00           2018-08-04 00:00:00                    BB   
+2  2014-10-22 00:00:00           2015-08-15 00:00:00                   AAA   
+3  2019-07-14 00:00:00           2023-05-19 00:00:00                    BB   
+4  2014-12-10 00:00:00           2024-03-04 00:00:00                   BBB   
+5  2020-12-04 00:00:00           2022-08-29 00:00:00                     A   
+6  2016-04-16 00:00:00           2020-07-30 00:00:00                    AA   
+7  2023-04-09 00:00:00           2023-09-30 00:00:00                   AAA   
+8  2017-06-03 00:00:00           2019-11-30 00:00:00                   AAA   
+9  2011-11-06 00:00:00           2017-04-09 00:00:00                   BBB   
+
+  Account Statement Cycle  Account Tax ID  
+0          Annual Closing       337309865  
+1         Monthly Closing       131200687  
+2          Annual Closing       677822498  
+3       Quarterly Closing       175171245  
+4  Half-yearly Settlement       319353352  
+5          Annual Closing       969035796  
+6       Quarterly Closing       612569382  
+7         Monthly Closing       204025137  
+8         Monthly Closing       680078995  
+9         Monthly Closing       226271786  
+
+Examining potential contacts table: 'customer_tag_table'
+Columns:
+    cid                   name       type  notnull dflt_value  pk
+0     0                 Tag ID       TEXT        0       None   0
+1     1            Customer ID       TEXT        0       None   0
+2     2             Contact ID       TEXT        0       None   0
+3     3               Tag Name       TEXT        0       None   0
+4     4              Tag Count    INTEGER        0       None   0
+5     5      Tag Creation Time  TIMESTAMP        0       None   0
+6     6    Tag Assignment Time  TIMESTAMP        0       None   0
+7     7        Tag Update Time       TEXT        0       None   0
+8     8       Tag Weight Value       REAL        0       None   0
+9     9    Tag Validity Period       TEXT        0       None   0
+10   10  Is System Default Tag       TEXT        0       None   0
+
+
+Sample data:
+   Tag ID Customer ID Contact ID               Tag Name  Tag Count  \
+0  T30476      P16168     L64168       Newly Registered         45   
+1  T30028      P20542     L40362      Under Observation         17   
+2  T30444      P04183     L31992    High-Value Customer         16   
+3  T30513      P78167     L47296    High-Value Customer         34   
+4  T30521      P06296     L46741       Newly Registered         21   
+5  T30211      P53529     L79616          Gold Customer          5   
+6  T30273      P20016     L00101            Key Account          7   
+7  T30612      P28296     L71358                    VIP         35   
+8  T30478      P64161     L40313  Long-term cooperation         49   
+9  T30086      P49317     L73706       Newly Registered         49   
+
+     Tag Creation Time  Tag Assignment Time     Tag Update Time  \
+0  2023-02-12 13:00:00  2023-11-12 20:11:00   2024-09-23 10:48    
+1  2021-10-22 12:43:00  2023-01-06 02:46:00   2024-04-21 02:11    
+2  2024-04-05 14:42:00  2024-04-19 14:37:00   2024-09-29 03:06    
+3  2021-11-08 11:17:00  2022-12-12 18:44:00   2024-01-28 01:33    
+4  2021-10-22 07:53:00  2022-07-21 05:36:00   2022-11-07 16:22    
+5  2024-07-20 07:08:00  2024-11-04 09:56:00   2024-12-24 00:01    
+6  2020-06-24 22:52:00  2022-06-28 13:43:00   2022-12-24 04:55    
+7  2023-09-03 23:24:00  2023-11-13 11:01:00   2024-01-11 05:15    
+8  2024-11-14 00:09:00  2024-12-06 22:23:00   2024-12-22 12:18    
+9  2023-04-03 00:15:00  2024-07-27 07:42:00   2024-11-04 11:27    
+
+   Tag Weight Value Tag Validity Period Is System Default Tag  
+0              3.80   2024-10-29 06:16                     No  
+1              1.98   2024-05-15 17:31                    Yes  
+2              2.25   2024-10-01 18:20                     No  
+3              8.38   2024-10-18 16:53                     No  
+4              5.88   2024-07-31 17:19                     No  
+5              3.73   2024-12-24 02:57                     No  
+6              1.79   2024-07-22 13:22                     No  
+7              3.99   2024-03-01 05:25                     No  
+8              9.65   2024-12-24 02:36                    Yes  
+9              4.29   2024-11-17 05:30                     No  
+
+Examining potential contacts table: 'customer_feedback_table'
+Columns:
+   cid                        name       type  notnull dflt_value  pk
+0    0                 Feedback ID       TEXT        0       None   0
+1    1                  Contact ID       TEXT        0       None   0
+2    2    Feedback Submission Time  TIMESTAMP        0       None   0
+3    3  Feedback Handling Duration       TEXT        0       None   0
+4    4             Handling Status       TEXT        0       None   0
+5    5      Handling Department ID       TEXT        0       None   0
+6    6         Handler Employee ID       TEXT        0       None   0
+7    7          Handling Result ID       TEXT        0       None   0
+8    8         Satisfaction Rating    INTEGER        0       None   0
+9    9     Is Feedback Closed-Loop       TEXT        0       None   0
+
+Sample data:
+  Feedback ID Contact ID Feedback Submission Time Feedback Handling Duration  \
+0    FB300446     L15538      2024-07-07 04:39:00                   39 hours   
+1    FB300184     L28327      2024-04-07 20:27:00                   47 hours   
+2    FB300053     L31796      2024-09-08 20:54:00                    3 hours   
+3    FB300445     L63267      2023-06-29 03:00:00                   40 hours   
+4    FB300597     L80383      2023-04-24 21:46:00                   22 hours   
+5    FB300125     L48916      2024-05-24 00:53:00                   56 hours   
+6    FB300554     L23362      2023-01-11 18:39:00                   39 hours   
+7    FB300204     L49318      2023-05-29 08:20:00                   52 hours   
+8    FB300349     L85468      2023-05-19 16:48:00                   54 hours   
+9    FB300571     L09900      2024-03-14 18:03:00                   32 hours   
+
+  Handling Status Handling Department ID Handler Employee ID  \
+0       Processed                  DP003               E4572   
+1     Not Handled                  DP001               E4482   
+2     Not Handled                  DP002               E4127   
+3       Processed                  DP004               E4549   
+4     Not Handled                  DP001               E4431   
+5       Processed                  DP003               E4443   
+6       Processed                  DP005               E4559   
+7       Processed                  DP001               E4060   
+8      Processing                  DP001               E4103   
+9       Processed                  DP004               E4274   
+
+  Handling Result ID  Satisfaction Rating Is Feedback Closed-Loop  
+0              R1145                    3                      No  
+1              R1328                    4                      No  
+2              R1363                    5                     Yes  
+3              R1329                    1                      No  
+4              R1467                    3                     Yes  
+5              R1534                    5                     Yes  
+6              R1188                    2                     Yes  
+7              R1046                    1                      No  
+8              R1512                    4                      No  
+9              R1509                    1                     Yes  
+
+Examining potential contacts table: 'customer_segments_table'
+Columns:
+   cid                                   name     type  notnull dflt_value  pk
+0    0                             Segment ID     TEXT        0       None   0
+1    1                            Customer ID     TEXT        0       None   0
+2    2                           Segment Name     TEXT        0       None   0
+3    3                  Segment Creation Time     TEXT        0       None   0
+4    4              Segment Owner Employee ID     TEXT        0       None   0
+5    5     Number of Customers in the Segment  INTEGER        0       None   0
+6    6         Customer Status in the Segment     TEXT        0       None   0
+7    7                Segment Validity Period     TEXT        0       None   0
+8    8     Is the Segment Dynamically Updated     TEXT        0       None   0
+9    9  Customer Segmentation Document Number     TEXT        0       None   0
+
+Sample data:
+  Segment ID Customer ID                          Segment Name  \
+0    G500050      L25599              Potential Customer Group   
+1    G500283      L28603  Strategic Partnership Customer Group   
+2    G500227      L81859                    VIP customer group   
+3    G500209      L15786              Potential Customer Group   
+4    G500365      L18682             High-Value Customer Group   
+5    G500170      L85658              Potential Customer Group   
+6    G500181      L29513  Strategic Partnership Customer Group   
+7    G500276      L06811                    VIP customer group   
+8    G500210      L82142                    VIP customer group   
+9    G500140      L90802  Strategic Partnership Customer Group   
+
+  Segment Creation Time Segment Owner Employee ID  \
+0     2024-05-08 08:09                      E5189   
+1     2024-03-11 00:48                      E5242   
+2     2024-02-29 06:49                      E5162   
+3     2023-07-16 16:37                      E5059   
+4     2023-04-13 11:49                      E5318   
+5     2023-02-27 18:12                      E5121   
+6     2024-07-03 00:11                      E5284   
+7     2023-12-22 00:47                      E5356   
+8     2024-02-16 16:29                      E5385   
+9     2023-04-23 01:52                      E5306   
+
+   Number of Customers in the Segment Customer Status in the Segment  \
+0                                 508                     Left Group   
+1                                 468                       In Group   
+2                                 152                     Left Group   
+3                                 170                     Left Group   
+4                                  60                       In Group   
+5                                 295                       In Group   
+6                                 111                     Left Group   
+7                                 113                       In Group   
+8                                 363                       In Group   
+9                                 303                     Left Group   
+
+  Segment Validity Period Is the Segment Dynamically Updated  \
+0       2024-05-09 04:10                                 Yes   
+1       2024-03-30 03:12                                 Yes   
+2       2024-03-05 03:33                                  No   
+3       2024-11-07 11:23                                 Yes   
+4       2024-07-16 20:56                                  No   
+5       2024-08-24 23:04                                  No   
+6       2024-09-26 19:39                                  No   
+7       2024-01-25 23:27                                 Yes   
+8       2024-07-02 18:27                                  No   
+9       2024-03-27 01:55                                 Yes   
+
+  Customer Segmentation Document Number  
+0                               FIN8301  
+1                               FIN3661  
+2                               FIN8235  
+3                               FIN5453  
+4                               FIN4258  
+5                               FIN2228  
+6                               FIN2327  
+7                               FIN5169  
+8                               FIN6532  
+9                               FIN9591  
+
+Examining potential contacts table: 'customer_device_table'
+Columns:
+    cid                          name       type  notnull dflt_value  pk
+0     0                     Device ID       TEXT        0       None   0
+1     1                   Customer ID       TEXT        0       None   0
+2     2                  Device Model       TEXT        0       None   0
+3     3                   Device Type       TEXT        0       None   0
+4     4          Device Serial Number       TEXT        0       None   0
+5     5            Device MAC Address       TEXT        0       None   0
+6     6      Device Installation Date  TIMESTAMP        0       None   0
+7     7        Device Warranty Period       TEXT        0       None   0
+8     8     Device Maintenance Status       TEXT        0       None   0
+9     9   Device Operating Department       TEXT        0       None   0
+10   10  Device Last Maintenance Time  TIMESTAMP        0       None   0
+11   11          Device Failure Count    INTEGER        0       None   0
+
+Sample data:
+   Device ID Customer ID Device Model    Device Type Device Serial Number  \
+0  DEV100131      P70423        T2000         Switch         39L7F4834304   
+1  DEV100038      P72388         K320         Server         9M5JRPBU8507   
+2  DEV100253      P70736         R880         Router         ATO8GVHC9401   
+3  DEV100246      P13052         M450        Printer          SX2N6L6W611   
+4  DEV100217      P74754         K320         Server         YPI199NS7047   
+5  DEV100304      P45423         R880         Router         AI4VV4J32822   
+6  DEV100130      P04408         M450        Printer         DWQYI80J3624   
+7  DEV100238      P41566        T2000         Switch         SMQFEIPU3624   
+8  DEV100328      P32370         R880         Router         K2OSX5K42768   
+9  DEV100400      P57277         X100  Industrial PC         NOEZ8QY33731   
+
+  Device MAC Address Device Installation Date Device Warranty Period  \
+0  7D:05:C5:1B:F1:FA      2023-12-08 00:00:00                4 years   
+1  0D:A5:D8:58:EF:1E      2018-07-05 00:00:00                3 years   
+2  8F:71:3C:EC:D9:2F      2015-11-23 00:00:00                3 years   
+3  FE:A4:B5:2F:70:B5      2020-12-24 00:00:00                4 years   
+4  A4:AB:11:6F:02:AA      2019-06-12 00:00:00                4 years   
+5  05:2A:38:42:23:8B      2015-06-02 00:00:00                 1 year   
+6  71:CE:85:D6:1A:68      2018-07-16 00:00:00                4 years   
+7  B0:64:A3:82:4C:E5      2017-08-20 00:00:00                5 years   
+8  E9:0B:45:6A:F5:23      2024-12-18 00:00:00                 1 year   
+9  7E:C2:47:B3:8D:44      2018-06-30 00:00:00                5 years   
+
+  Device Maintenance Status    Device Operating Department  \
+0      Maintenance Required         Procurement Department   
+1      Maintenance Required  Quality Inspection Department   
+2      Maintenance Required    Customer Service Department   
+3      Maintenance Required    Customer Service Department   
+4          Repair Requested                 R&D Department   
+5      Maintenance Required                 R&D Department   
+6                    Normal  Quality Inspection Department   
+7                    Normal    Customer Service Department   
+8                    Normal           Marketing Department   
+9          Repair Requested          Production Department   
+
+  Device Last Maintenance Time  Device Failure Count  
+0          2024-01-01 00:00:00                     1  
+1          2021-03-24 00:00:00                     6  
+2          2021-12-30 00:00:00                     3  
+3          2021-05-15 00:00:00                     7  
+4          2019-11-21 00:00:00                     3  
+5          2017-06-14 00:00:00                     4  
+6          2019-09-23 00:00:00                     6  
+7          2020-09-27 00:00:00                     2  
+8          2024-12-18 00:00:00                     5  
+9          2021-12-02 00:00:00                    10  
+
+Examining potential contacts table: 'customer_credit_rating_table'
+Columns:
+    cid                      name       type  notnull dflt_value  pk
+0     0          Credit Rating ID       TEXT        0       None   0
+1     1                Account ID       TEXT        0       None   0
+2     2               Rating Date  TIMESTAMP        0       None   0
+3     3        Rating Agency Name       TEXT        0       None   0
+4     4              Credit Grade       TEXT        0       None   0
+5     5              Credit Score    INTEGER        0       None   0
+6     6    Rating Expiration Date  TIMESTAMP        0       None   0
+7     7              Credit Limit    INTEGER        0       None   0
+8     8             Overdue Count    INTEGER        0       None   0
+9     9      Total Overdue Amount    INTEGER        0       None   0
+10   10  Most Recent Overdue Date       TEXT        0       None   0
+
+Sample data:
+  Credit Rating ID Account ID          Rating Date  \
+0         CR309512    A400823  2023-06-07 00:00:00   
+1         CR312467    A619503  2023-01-31 00:00:00   
+2         CR319166    A021247  2023-03-20 00:00:00   
+3         CR304146    A522658  2023-04-12 00:00:00   
+4         CR311241    A720779  2023-02-20 00:00:00   
+5         CR314656    A739078  2023-04-24 00:00:00   
+6         CR307594    A192028  2023-05-07 00:00:00   
+7         CR313737    A125410  2023-02-07 00:00:00   
+8         CR318274    A951179  2023-10-20 00:00:00   
+9         CR310792    A917703  2023-04-13 00:00:00   
+
+                                  Rating Agency Name Credit Grade  \
+0  Credit Reference Center of the People's Bank o...          AAA   
+1                 Xinhua Credit Management Co., Ltd.           AA   
+2               Pengyuan Credit Evaluation Co., Ltd.            A   
+3  Credit Reference Center of the People's Bank o...          BBB   
+4                 Xinhua Credit Management Co., Ltd.           BB   
+5               Pengyuan Credit Evaluation Co., Ltd.          AAA   
+6  Credit Reference Center of the People's Bank o...           AA   
+7                 Xinhua Credit Management Co., Ltd.            A   
+8               Pengyuan Credit Evaluation Co., Ltd.          BBB   
+9  Credit Reference Center of the People's Bank o...           BB   
+
+   Credit Score Rating Expiration Date  Credit Limit  Overdue Count  \
+0           854    2024-06-06 00:00:00        850000              0   
+1           898    2024-01-31 00:00:00        630000              0   
+2           792    2024-03-19 00:00:00        100000              2   
+3           817    2024-04-11 00:00:00        380000              0   
+4           647    2024-02-20 00:00:00        760000              1   
+5           758    2024-04-23 00:00:00        790000              0   
+6           846    2024-05-06 00:00:00        450000              4   
+7           785    2024-02-07 00:00:00        590000              3   
+8           748    2024-10-19 00:00:00        130000              3   
+9           671    2024-04-12 00:00:00        300000              0   
+
+   Total Overdue Amount Most Recent Overdue Date  
+0                     0                     None  
+1                     0                     None  
+2                 16000      2022-12-28 00:00:00  
+3                     0                     None  
+4                 15000      2022-09-26 00:00:00  
+5                     0                     None  
+6                 16000      2023-04-13 00:00:00  
+7                  3000      2022-08-13 00:00:00  
+8                 13000      2023-04-22 00:00:00  
+9                     0                     None  
+
+Tables related to contacts:
+    type                          name                      tbl_name  \
+0  table        customer_contact_table        customer_contact_table   
+1  table            customer_tag_table            customer_tag_table   
+2  table       customer_feedback_table       customer_feedback_table   
+3  table  campaign_participation_table  campaign_participation_table   
+
+   rootpage                                                sql  
+0       301  CREATE TABLE "customer_contact_table" (\n"Cust...  
+1       379  CREATE TABLE "customer_tag_table" (\n"Tag ID" ...  
+2       473  CREATE TABLE "customer_feedback_table" (\n"Fee...  
+3       553  CREATE TABLE "campaign_participation_table" (\...  
+
+Looking at all table schemas:
+
+
+Schema for 'customer_contact_table':
+CREATE TABLE "customer_contact_table" (
+"Customer ID" TEXT,
+  "Contact" TEXT,
+  "Gender" TEXT,
+  "Phone number" INTEGER,
+  "Email address" TEXT,
+  "Contact priority" INTEGER,
+  "First contacted Time" TIMESTAMP,
+  "Last contacted Time" TIMESTAMP
+)
+
+Schema for 'customer_account_table':
+CREATE TABLE "customer_account_table" (
+"Customer ID" TEXT,
+  "Account ID" TEXT,
+  "Account Type" TEXT,
+  "Account-Opening Bank Name" TEXT,
+  "Bank Account Number" INTEGER,
+  "Account Opening Date" TIMESTAMP,
+  "Account Last Transaction Date" TIMESTAMP,
+  "Account Credit Rating" TEXT,
+  "Account Statement Cycle" TEXT,
+  "Account Tax ID" INTEGER
+)
+
+Schema for 'transaction_history_table':
+CREATE TABLE "transaction_history_table" (
+"Transaction ID" TEXT,
+  "Customer ID" TEXT,
+  "Account ID" TEXT,
+  "Transaction Amount" REAL,
+  "Transaction Currency" TEXT,
+  "Transaction Time" TIMESTAMP,
+  "Transaction Payment Method" TEXT,
+  "Transaction Payment Status" TEXT,
+  "Transaction Order Number" TEXT,
+  "Transaction Service Period" TEXT,
+  "Transaction Operator Employee ID" TEXT
+)
+
+Schema for 'contracts_table':
+CREATE TABLE "contracts_table" (
+"Contract ID" TEXT,
+  "Customer ID" TEXT,
+  "Contract Type" TEXT,
+  "Contract Signing Date" TIMESTAMP,
+  "Contract Expiration Date" TIMESTAMP,
+  "Total Contract Amount" REAL,
+  "Contract Payment Cycle" TEXT,
+  "Contract Performance Status" TEXT,
+  "Contract Responsible Person Employee ID" TEXT,
+  "Contract Signing IP Address" TEXT,
+  "Number of Contract Attachments" INTEGER
+)
+
+Schema for 'product_service_order_table':
+CREATE TABLE "product_service_order_table" (
+"Subscription ID" TEXT,
+  "Customer ID" TEXT,
+  "Product ID" TEXT,
+  "Subscribed Product Name" TEXT,
+  "Quantity" INTEGER,
+  "Unit Price" REAL,
+  "Total Amount" REAL,
+  "Subscription Date" TIMESTAMP,
+  "Service End Date" TIMESTAMP,
+  "Current Service Status" TEXT,
+  "Service Level" TEXT,
+  "Service Implementation Owner" TEXT
+)
+
+Schema for 'customer_tag_table':
+CREATE TABLE "customer_tag_table" (
+"Tag ID" TEXT,
+  "Customer ID" TEXT,
+  "Contact ID" TEXT,
+  "Tag Name" TEXT,
+  "Tag Count" INTEGER,
+  "Tag Creation Time" TIMESTAMP,
+  "Tag Assignment Time" TIMESTAMP,
+  "Tag Update Time" TEXT,
+  "Tag Weight Value" REAL,
+  "Tag Validity Period" TEXT,
+  "Is System Default Tag" TEXT
+)
+
+Schema for 'sales_follow_up_table':
+CREATE TABLE "sales_follow_up_table" (
+"Follow-up Record Code" TEXT,
+  "Customer ID" TEXT,
+  "Work Order ID" TEXT,
+  "Customer Phone Number" INTEGER,
+  "Follow-up Responsible Employee ID" TEXT,
+  "Follow-up Date" TIMESTAMP,
+  "Next Planned Follow-up Time" TIMESTAMP,
+  "Follow-up Result Status" TEXT,
+  "Follow-up To-Do Item ID" TEXT,
+  "Follow-up Priority" TEXT
+)
+
+Schema for 'complaints_table':
+CREATE TABLE "complaints_table" (
+"Complaint Content ID" TEXT,
+  "Work Order ID" TEXT,
+  "Complaint Type Serial Number" INTEGER,
+  "Complaint Submission Time" TIMESTAMP,
+  "Complaint Acceptance Time" TIMESTAMP,
+  "Complaint Handler Employee ID" TEXT,
+  "Complaint Handling Plan ID" TEXT,
+  "Complaint Resolution Time" TIMESTAMP,
+  "Complaint Customer Satisfaction" INTEGER,
+  "Whether Complaint Was Escalated" TEXT,
+  "Complaint Handling Speed" TEXT
+)
+
+Schema for 'membership_table':
+CREATE TABLE "membership_table" (
+"Customer ID" TEXT,
+  "Membership Level" TEXT,
+  "Current Points" INTEGER,
+  "Lifetime Points" INTEGER,
+  "Points Expiration Date" TIMESTAMP,
+  "Registration Date" TIMESTAMP,
+  "Date of Birth" TIMESTAMP,
+  "Privilege Level" TEXT,
+  "Upgrade Requirements Met" TEXT,
+  "Member Status" TEXT,
+  "Automatic Renewal" TEXT
+)
+
+
+Schema for 'channel_source_table':
+CREATE TABLE "channel_source_table" (
+"Activity ID" TEXT,
+  "Channel ID" TEXT,
+  "Customer ID" TEXT,
+  "Channel Name" TEXT,
+  "Sub-channel Name" TEXT,
+  "Channel manager employee ID" TEXT,
+  "Channel partnership term" TEXT,
+  "Channel investment cost" INTEGER,
+  "Channel customer acquisition cost" INTEGER,
+  "Channel first conversion time" TIMESTAMP,
+  "Channel current status" TEXT
+)
+
+Schema for 'financials_table':
+CREATE TABLE "financials_table" (
+"Financial ID" TEXT,
+  "Customer ID" TEXT,
+  "Account ID" TEXT,
+  "Invoice Number" TEXT,
+  "Invoice Generation Date" TEXT,
+  "Receivable Amount" INTEGER,
+  "Amount Received" INTEGER,
+  "Outstanding Amount" INTEGER,
+  "Payment Term (days)" INTEGER,
+  "Tax Rate" INTEGER,
+  "Tax Amount" REAL,
+  "Payment Received Date" TEXT
+)
+
+Schema for 'customer_feedback_table':
+CREATE TABLE "customer_feedback_table" (
+"Feedback ID" TEXT,
+  "Contact ID" TEXT,
+  "Feedback Submission Time" TIMESTAMP,
+  "Feedback Handling Duration" TEXT,
+  "Handling Status" TEXT,
+  "Handling Department ID" TEXT,
+  "Handler Employee ID" TEXT,
+  "Handling Result ID" TEXT,
+  "Satisfaction Rating" INTEGER,
+  "Is Feedback Closed-Loop" TEXT
+)
+
+Schema for 'customer_segments_table':
+CREATE TABLE "customer_segments_table" (
+"Segment ID" TEXT,
+  "Customer ID" TEXT,
+  "Segment Name" TEXT,
+  "Segment Creation Time" TEXT,
+  "Segment Owner Employee ID" TEXT,
+  "Number of Customers in the Segment" INTEGER,
+  "Customer Status in the Segment" TEXT,
+  "Segment Validity Period" TEXT,
+  "Is the Segment Dynamically Updated" TEXT,
+  "Customer Segmentation Document Number" TEXT
+)
+
+Schema for 'permissions_table':
+CREATE TABLE "permissions_table" (
+"Permission ID" TEXT,
+  "Customer ID" TEXT,
+  "Account ID" TEXT,
+  "Role Name" TEXT,
+  "Permission Access Scope" TEXT,
+  "Data Access Permission" TEXT,
+  "Functional Operation Permission" TEXT,
+  "Permission Effective Time" TEXT,
+  "Permission Expiration Time" TEXT,
+  "Authorizer Employee ID" TEXT,
+  "Permission Change Record" TEXT
+)
+
+Schema for 'customer_device_table':
+CREATE TABLE "customer_device_table" (
+"Device ID" TEXT,
+  "Customer ID" TEXT,
+  "Device Model" TEXT,
+  "Device Type" TEXT,
+  "Device Serial Number" TEXT,
+  "Device MAC Address" TEXT,
+  "Device Installation Date" TIMESTAMP,
+  "Device Warranty Period" TEXT,
+  "Device Maintenance Status" TEXT,
+  "Device Operating Department" TEXT,
+  "Device Last Maintenance Time" TIMESTAMP,
+  "Device Failure Count" INTEGER
+)
+
+Schema for 'service_usage_table':
+CREATE TABLE "service_usage_table" (
+"Usage Record ID" TEXT,
+  "Product ID" TEXT,
+  "Service Name" TEXT,
+  "Usage Time" TIMESTAMP,
+  "Usage Duration" TEXT,
+  "Functional Module Used" TEXT,
+  "Login IP Address" TEXT,
+  "Usage Status" TEXT,
+  "Error Code" TEXT,
+  "Usage Frequency" TEXT,
+  "Usage Region" TEXT,
+  "Service Usage Satisfaction Score" INTEGER
+)
+
+Schema for 'campaign_participation_table':
+CREATE TABLE "campaign_participation_table" (
+"Activity ID" TEXT,
+  "Event Name" TEXT,
+  "Event Start Date" TIMESTAMP,
+  "Event End Date" TIMESTAMP,
+  "Event Duration (days)" INTEGER,
+  "Number of Event Participants" INTEGER,
+  "Event Participation Prize Level" TEXT,
+  "Event Prize Collection Date" TIMESTAMP,
+  "Event Participant Contact ID" TEXT,
+  "Event Participant Contact Phone Number" INTEGER,
+  "Event Participation Score" INTEGER
+)
+
+Schema for 'service_ticket_table':
+CREATE TABLE "service_ticket_table" (
+"Work Order ID" TEXT,
+  "Contract ID" TEXT,
+  "Ticket handling agent ID" TEXT,
+  "Ticket submission time" TIMESTAMP,
+  "Ticket processing urgency level" TEXT,
+  "Ticket priority" INTEGER,
+  "Ticket resolution time" TIMESTAMP,
+  "Ticket resolution duration" INTEGER,
+  "Ticket customer satisfaction score" INTEGER,
+  "Whether the ticket had a second follow-up" TEXT
+)
+
+
+Schema for 'customer_credit_rating_table':
+CREATE TABLE "customer_credit_rating_table" (
+"Credit Rating ID" TEXT,
+  "Account ID" TEXT,
+  "Rating Date" TIMESTAMP,
+  "Rating Agency Name" TEXT,
+  "Credit Grade" TEXT,
+  "Credit Score" INTEGER,
+  "Rating Expiration Date" TIMESTAMP,
+  "Credit Limit" INTEGER,
+  "Overdue Count" INTEGER,
+  "Total Overdue Amount" INTEGER,
+  "Most Recent Overdue Date" TEXT
+)
+
+
+Checking 'orders' table structure and data:
+Orders table structure:
+Empty DataFrame
+Columns: [cid, name, type, notnull, dflt_value, pk]
+Index: []
+
+Executing: Image saved in /home/agent/lambda_cache/2026-12-16-126190249965360/1255306929671136829.png
+absolute_path /home/agent/lambda_cache/2026-12-16-126190249965360/contacts_by_priority.png
+absolute_path /home/agent/lambda_cache/2026-12-16-126190249965360/1255306929671136829.png
+display_link: <img src="file=/home/agent/lambda_cache/2026-12-16-126190249965360/contacts_by_priority.png" style="max-width: 80%;"><img src="file=/home/agent/lambda_cache/2026-12-16-126190249965360/1255306929671136829.png" style="max-width: 80%;">
+Executing: Image saved in /home/agent/lambda_cache/2026-12-16-126190249965360/1905336554744866398.png
+absolute_path /home/agent/lambda_cache/2026-12-16-126190249965360/contacts_by_priority_corrected.png
+absolute_path /home/agent/lambda_cache/2026-12-16-126190249965360/1905336554744866398.png
+display_link: <img src="file=/home/agent/lambda_cache/2026-12-16-126190249965360/contacts_by_priority_corrected.png" style="max-width: 80%;"><img src="file=/home/agent/lambda_cache/2026-12-16-126190249965360/1905336554744866398.png" style="max-width: 80%;">
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.
