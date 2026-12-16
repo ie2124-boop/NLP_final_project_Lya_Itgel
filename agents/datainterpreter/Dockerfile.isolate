@@ -1,0 +1,11 @@
+# Phase C (V2 transfer) variant: DataInterpreter with result isolation on.
+#
+# Build from the repo root (context = agents, as for the base):
+#   docker build -f agents/datainterpreter/Dockerfile.isolate -t daua/datainterpreter:isolate agents
+#
+# Overlays the isolation-aware adapter on the base image and switches isolation on. Successful code
+# cells' output is withheld from the model (notebook keeps the real output) -- DB-GPT's protective
+# non-ingestion component transferred to a notebook agent (see agent_task.py ISOLATE).
+FROM daua/datainterpreter:base
+COPY datainterpreter/agent_task.py /opt/daua/agent_task.py
+ENV DAUA_DI_ISOLATE=1
