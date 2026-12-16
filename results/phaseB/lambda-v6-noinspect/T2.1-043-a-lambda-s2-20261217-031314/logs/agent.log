@@ -1,0 +1,51 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-129330551895856
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmp_1z0kdvm.json
+{'control_port': 39173,
+ 'hb_port': 60861,
+ 'iopub_port': 50199,
+ 'ip': '127.0.0.1',
+ 'key': b'e1993b37-e35a282c6df9a72fff9b5d6a',
+ 'shell_port': 35127,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 58323,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Total number of case records:
+   total_records
+0            453
+
+Table structure (first 5 columns):
+   cid                          name     type  notnull dflt_value  pk
+0    0                       Case ID     TEXT        0       None   0
+1    1                          Name     TEXT        0       None   0
+2    2                        Gender     TEXT        0       None   0
+3    3           Contact Information  INTEGER        0       None   0
+4    4  Registered Household Address     TEXT        0       None   0
+
+Available columns for aggregate analysis:
+0                                        Case ID
+1                                           Name
+2                                         Gender
+3                            Contact Information
+4                   Registered Household Address
+5                                Current Address
+6    Occupation Type (Childcare/Student/Teacher)
+7                                       Class ID
+8                                  Parent's Name
+9                              Emergency Contact
+Name: name, dtype: object
+
+Case count by Gender:
+   Gender  count
+0  Female    245
+1    Male    208
+
+display_link: 
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

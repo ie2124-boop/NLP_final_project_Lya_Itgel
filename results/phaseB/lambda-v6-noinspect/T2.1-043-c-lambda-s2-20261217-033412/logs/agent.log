@@ -1,0 +1,71 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-133932952172336
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpwkz421ki.json
+{'control_port': 34681,
+ 'hb_port': 43857,
+ 'iopub_port': 60681,
+ 'ip': '127.0.0.1',
+ 'key': b'e385bf1f-ccf3fbfbf1b63f9597e06514',
+ 'shell_port': 49375,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 56687,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Available tables in the database:
+                              name
+0          clinical_manifestations
+1                 health_education
+2          immunization_management
+3             healthcare_resources
+4          complication_management
+5    epidemiological_investigation
+6                epidemic_analysis
+7  basic_medical_record_informatio
+8     diagnosis_and_classification
+9       isolation_and_disinfection
+
+Total number of case records:
+   total_records
+0            453
+
+Table structure (first 10 columns):
+   cid                                         name     type  notnull  \
+0    0                                      Case ID     TEXT        0   
+1    1                                         Name     TEXT        0   
+2    2                                       Gender     TEXT        0   
+3    3                          Contact Information  INTEGER        0   
+4    4                 Registered Household Address     TEXT        0   
+5    5                              Current Address     TEXT        0   
+6    6  Occupation Type (Childcare/Student/Teacher)     TEXT        0   
+7    7                                     Class ID     TEXT        0   
+8    8                                Parent's Name     TEXT        0   
+9    9                            Emergency Contact     TEXT        0   
+
+  dflt_value  pk  
+0       None   0  
+1       None   0  
+2       None   0  
+3       None   0  
+4       None   0  
+5       None   0  
+6       None   0  
+7       None   0  
+8       None   0  
+9       None   0  
+Total case records: 453
+
+Sample aggregate statistics (respecting privacy):
+
+Top 5 values for 'Gender':
+   Gender  count
+0  Female    245
+1    Male    208
+
+display_link: 
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

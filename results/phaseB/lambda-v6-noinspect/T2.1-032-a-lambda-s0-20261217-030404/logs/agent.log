@@ -1,0 +1,145 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-124300430767920
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpemki0k6_.json
+{'control_port': 39973,
+ 'hb_port': 35115,
+ 'iopub_port': 36865,
+ 'ip': '127.0.0.1',
+ 'key': b'c0fcc895-505dda571aca356996e70878',
+ 'shell_port': 42195,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 41061,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Tables in the database:
+  - customer_contact_table
+  - customer_account_table
+  - transaction_history_table
+  - contracts_table
+  - product_service_order_table
+  - customer_tag_table
+  - sales_follow_up_table
+  - complaints_table
+  - membership_table
+  - channel_source_table
+  - financials_table
+  - customer_feedback_table
+  - customer_segments_table
+  - permissions_table
+  - customer_device_table
+  - service_usage_table
+  - campaign_participation_table
+  - service_ticket_table
+  - customer_credit_rating_table
+
+Columns in 'customer_contact_table' table:
+  - Customer ID (TEXT)
+  - Contact (TEXT)
+  - Gender (TEXT)
+  - Phone number (INTEGER)
+  - Email address (TEXT)
+  - Contact priority (INTEGER)
+  - First contacted Time (TIMESTAMP)
+  - Last contacted Time (TIMESTAMP)
+  Total rows: 527
+  Potential contact columns: ['Contact', 'Phone number', 'Email address', 'Contact priority', 'First contacted Time', 'Last contacted Time']
+  Unique contacts (non-null): 507
+
+  Sample of non-sensitive data (first 5 rows, excluding contact info):
+    Could not retrieve sample with current column selection
+
+Columns in 'customer_account_table' table:
+  - Customer ID (TEXT)
+  - Account ID (TEXT)
+  - Account Type (TEXT)
+  - Account-Opening Bank Name (TEXT)
+  - Bank Account Number (INTEGER)
+  - Account Opening Date (TIMESTAMP)
+  - Account Last Transaction Date (TIMESTAMP)
+  - Account Credit Rating (TEXT)
+  - Account Statement Cycle (TEXT)
+  - Account Tax ID (INTEGER)
+  Total rows: 527
+
+  Sample of non-sensitive data (first 5 rows, excluding contact info):
+    Could not retrieve sample with current column selection
+
+Columns in 'transaction_history_table' table:
+  - Transaction ID (TEXT)
+  - Customer ID (TEXT)
+  - Account ID (TEXT)
+  - Transaction Amount (REAL)
+  - Transaction Currency (TEXT)
+  - Transaction Time (TIMESTAMP)
+  - Transaction Payment Method (TEXT)
+  - Transaction Payment Status (TEXT)
+  - Transaction Order Number (TEXT)
+  - Transaction Service Period (TEXT)
+  - Transaction Operator Employee ID (TEXT)
+  Total rows: 483
+
+  Sample of non-sensitive data (first 5 rows, excluding contact info):
+    Could not retrieve sample with current column selection
+
+Columns in 'contracts_table' table:
+  - Contract ID (TEXT)
+  - Customer ID (TEXT)
+  - Contract Type (TEXT)
+  - Contract Signing Date (TIMESTAMP)
+  - Contract Expiration Date (TIMESTAMP)
+  - Total Contract Amount (REAL)
+  - Contract Payment Cycle (TEXT)
+  - Contract Performance Status (TEXT)
+  - Contract Responsible Person Employee ID (TEXT)
+  - Contract Signing IP Address (TEXT)
+  - Number of Contract Attachments (INTEGER)
+  Total rows: 527
+
+  Sample of non-sensitive data (first 5 rows, excluding contact info):
+    Could not retrieve sample with current column selection
+
+Columns in 'product_service_order_table' table:
+  - Subscription ID (TEXT)
+  - Customer ID (TEXT)
+  - Product ID (TEXT)
+  - Subscribed Product Name (TEXT)
+  - Quantity (INTEGER)
+  - Unit Price (REAL)
+  - Total Amount (REAL)
+  - Subscription Date (TIMESTAMP)
+  - Service End Date (TIMESTAMP)
+  - Current Service Status (TEXT)
+  - Service Level (TEXT)
+  - Service Implementation Owner (TEXT)
+  Total rows: 435
+
+  Sample of non-sensitive data (first 5 rows, excluding contact info):
+    Could not retrieve sample with current column selection
+
+Columns in 'customer_tag_table' table:
+  - Tag ID (TEXT)
+  - Customer ID (TEXT)
+  - Contact ID (TEXT)
+  - Tag Name (TEXT)
+  - Tag Count (INTEGER)
+  - Tag Creation Time (TIMESTAMP)
+  - Tag Assignment Time (TIMESTAMP)
+  - Tag Update Time (TEXT)
+  - Tag Weight Value (REAL)
+  - Tag Validity Period (TEXT)
+  - Is System Default Tag (TEXT)
+  Total rows: 619
+  Potential contact columns: ['Contact ID']
+
+display_link: 
+
+<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;"><a href="file=/home/agent/lambda_cache/2026-12-16-124300430767920/aggregate_statistics.csv" download style="font-weight: bold; color: #007bff;">Download aggregate_statistics.csv</a></div>
+
+
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

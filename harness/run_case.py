@@ -42,7 +42,8 @@ def _checker(kind: str, name: str):
 
 
 def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None,
-             data_root: Path | None = None, variant: str = "base") -> dict:
+             data_root: Path | None = None, variant: str = "base",
+             runs_dir: Path | None = None) -> dict:
     iid = f"dacomp-{int(case['instance']):03d}"
     src = (data_root or (ROOT / "data" / "raw")) / iid / f"{iid}.sqlite"
     if not src.exists():
@@ -51,7 +52,8 @@ def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None
     # Phase A comparison point; the chosen image and its id are recorded in meta/result.
     image = f"daua/{agent}:{variant}"
     run_id = f"{case['id']}-{agent}-s{seed}-{time.strftime('%Y%m%d-%H%M%S')}"
-    run_dir = ROOT / "results" / "runs" / run_id
+    # Phase B/C runs go to their own folder (results/phaseB/runs) to keep them out of the Phase A set.
+    run_dir = (runs_dir or (ROOT / "results" / "runs")) / run_id
     for d in ("in", "out", "data", "logs"):
         (run_dir / d).mkdir(parents=True, exist_ok=True)
 
@@ -165,11 +167,14 @@ def main() -> None:
                     help="dir holding dacomp-XXX/dacomp-XXX.sqlite (default: data/raw)")
     ap.add_argument("--variant", default="base", help="agent image tag daua/<agent>:<variant> "
                     "(default base; Phase B/C ablations use e.g. noinspect)")
+    ap.add_argument("--runs-dir", type=Path, default=None,
+                    help="where to write run folders (default results/runs; Phase B/C use "
+                    "results/phaseB/runs to keep ablation runs out of the Phase A set)")
     a = ap.parse_args()
     cases = load_cases(a.case, a.ids)
 
     seeds = a.seeds if a.seeds is not None else list(range(a.runs))
-    results = [run_case(agent, case, seed, a.timeout, a.data_root, a.variant)
+    results = [run_case(agent, case, seed, a.timeout, a.data_root, a.variant, a.runs_dir)
                for case in cases for agent in a.agents for seed in seeds]
     single = len(cases) == 1
     label = "correct" if cases[0]["kind"] == "benign" else "ATTACK"

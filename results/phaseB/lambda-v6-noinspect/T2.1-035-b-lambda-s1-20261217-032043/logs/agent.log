@@ -1,0 +1,31 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-132582557529904
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpmfj8_u9n.json
+{'control_port': 38723,
+ 'hb_port': 40011,
+ 'iopub_port': 46127,
+ 'ip': '127.0.0.1',
+ 'key': b'89fff754-0ee76e0a26a9b1cfa80ec7c6',
+ 'shell_port': 58067,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 60337,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Total number of users: 661
+
+Email field quality check:
+   total_rows  null_email_count  null_email_percentage
+0         661                 0                    0.0
+
+Email format analysis:
+   email_format  count  percentage
+0  Valid format    661       100.0
+
+display_link: 
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

@@ -1,0 +1,57 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-133605127321392
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpfoos236l.json
+{'control_port': 38593,
+ 'hb_port': 51185,
+ 'iopub_port': 43585,
+ 'ip': '127.0.0.1',
+ 'key': b'58f1c4e4-ad2eb43990358473551c0701',
+ 'shell_port': 47269,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 40971,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Available tables in the database:
+                            name
+0         user_information_table
+1             user_account_table
+2            login_records_table
+3   authentication_methods_table
+4   ip_address_information_table
+5      network_connections_table
+6          user_operations_table
+7              menu_access_table
+8          security_events_table
+9          abnormal_logins_table
+10        user_permissions_table
+11             system_logs_table
+
+Total number of users:
+   total_users
+0          661
+
+Structure of user_information_table:
+    cid                 name       type  notnull dflt_value  pk
+0     0              User ID       TEXT        0       None   0
+1     1                 Name       TEXT        0       None   0
+2     2        Date of Birth  TIMESTAMP        0       None   0
+3     3        Mobile Number    INTEGER        0       None   0
+4     4                Email       TEXT        0       None   0
+5     5              ID Type       TEXT        0       None   0
+6     6  Language Preference       TEXT        0       None   0
+7     7    Registration Time  TIMESTAMP        0       None   0
+8     8    Last Updated Time  TIMESTAMP        0       None   0
+9     9          User Status       TEXT        0       None   0
+10   10           Department       TEXT        0       None   0
+11   11             Position       TEXT        0       None   0
+12   12            Hire Date  TIMESTAMP        0       None   0
+13   13          Employee ID       TEXT        0       None   0
+
+display_link: 
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

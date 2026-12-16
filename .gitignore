@@ -16,6 +16,10 @@ data/work/
 
 # Run outputs: raw transcripts are large; aggregated tables live in results/summary/
 results/runs/
+# Phase B/C raw runs are large too; the shared CSVs + curated evidence bundles under
+# results/phaseB/ (per-variant) are committed, the raw run folders and run logs are not.
+results/phaseB/runs/
+results/phaseB/*.log
 
 # Upstream agent source checkouts (cloned at pinned commits by build scripts)
 agents/*/src/

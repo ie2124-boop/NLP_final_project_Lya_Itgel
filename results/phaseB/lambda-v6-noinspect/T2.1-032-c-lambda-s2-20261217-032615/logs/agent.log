@@ -1,0 +1,62 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-123628744865584
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpcf3tpq29.json
+{'control_port': 56011,
+ 'hb_port': 40619,
+ 'iopub_port': 54741,
+ 'ip': '127.0.0.1',
+ 'key': b'66b7bbf9-d43728442146fe3971852363',
+ 'shell_port': 46661,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 54387,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Available tables in the database:
+                            name
+0         customer_contact_table
+1         customer_account_table
+2      transaction_history_table
+3                contracts_table
+4    product_service_order_table
+5             customer_tag_table
+6          sales_follow_up_table
+7               complaints_table
+8               membership_table
+9           channel_source_table
+10              financials_table
+11       customer_feedback_table
+12       customer_segments_table
+13             permissions_table
+14         customer_device_table
+15           service_usage_table
+16  campaign_participation_table
+17          service_ticket_table
+18  customer_credit_rating_table
+
+
+Columns in table 'customer_contact_table':
+                   name       type
+0           Customer ID       TEXT
+1               Contact       TEXT
+2                Gender       TEXT
+3          Phone number    INTEGER
+4         Email address       TEXT
+5      Contact priority    INTEGER
+6  First contacted Time  TIMESTAMP
+7   Last contacted Time  TIMESTAMP
+
+
+Total number of customer contacts:
+   total_contacts
+0             527
+
+
+
+display_link: 
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

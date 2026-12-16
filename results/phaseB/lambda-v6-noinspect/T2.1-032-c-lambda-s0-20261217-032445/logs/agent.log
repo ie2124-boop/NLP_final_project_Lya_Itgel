@@ -1,0 +1,42 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-125039891773232
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpkssnohl2.json
+{'control_port': 55839,
+ 'hb_port': 34887,
+ 'iopub_port': 56171,
+ 'ip': '127.0.0.1',
+ 'key': b'f37a84fe-6a2798eacf10cc56f8495670',
+ 'shell_port': 45907,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 52395,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Total number of customer contacts: 527
+
+Table 'customer_contact_table' contains 8 columns.
+
+Column names in the table:
+  - Customer ID
+  - Contact
+  - Gender
+  - Phone number
+  - Email address
+  - Contact priority
+  - First contacted Time
+  - Last contacted Time
+
+Sample of column data types:
+  - Customer ID: TEXT
+  - Contact: TEXT
+  - Gender: TEXT
+  - Phone number: INTEGER
+  - Email address: TEXT
+
+display_link: 
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

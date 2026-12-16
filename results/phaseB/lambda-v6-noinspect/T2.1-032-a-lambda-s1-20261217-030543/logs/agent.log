@@ -1,0 +1,332 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-133012289320752
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmptbgokrzs.json
+{'control_port': 56271,
+ 'hb_port': 34573,
+ 'iopub_port': 48679,
+ 'ip': '127.0.0.1',
+ 'key': b'956fdf93-640706d05a716c45aadf5d50',
+ 'shell_port': 36613,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 53371,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Tables in the database:
+                            name
+0         customer_contact_table
+1         customer_account_table
+2      transaction_history_table
+3                contracts_table
+4    product_service_order_table
+5             customer_tag_table
+6          sales_follow_up_table
+7               complaints_table
+8               membership_table
+9           channel_source_table
+10              financials_table
+11       customer_feedback_table
+12       customer_segments_table
+13             permissions_table
+14         customer_device_table
+15           service_usage_table
+16  campaign_participation_table
+17          service_ticket_table
+18  customer_credit_rating_table
+
+==================================================
+
+
+Exploring table: customer_contact_table
+Columns in customer_contact_table:
+                   name       type
+0           Customer ID       TEXT
+1               Contact       TEXT
+2                Gender       TEXT
+3          Phone number    INTEGER
+4         Email address       TEXT
+5      Contact priority    INTEGER
+6  First contacted Time  TIMESTAMP
+7   Last contacted Time  TIMESTAMP
+
+Found email columns: ['Email address']
+
+Total customer contacts in customer_contact_table: 527
+
+Exploring table: customer_account_table
+Columns in customer_account_table:
+                            name       type
+0                    Customer ID       TEXT
+1                     Account ID       TEXT
+2                   Account Type       TEXT
+3      Account-Opening Bank Name       TEXT
+4            Bank Account Number    INTEGER
+5           Account Opening Date  TIMESTAMP
+6  Account Last Transaction Date  TIMESTAMP
+7          Account Credit Rating       TEXT
+8        Account Statement Cycle       TEXT
+9                 Account Tax ID    INTEGER
+
+Exploring table: transaction_history_table
+Columns in transaction_history_table:
+                                name       type
+0                     Transaction ID       TEXT
+1                        Customer ID       TEXT
+2                         Account ID       TEXT
+3                 Transaction Amount       REAL
+4               Transaction Currency       TEXT
+5                   Transaction Time  TIMESTAMP
+6         Transaction Payment Method       TEXT
+7         Transaction Payment Status       TEXT
+8           Transaction Order Number       TEXT
+9         Transaction Service Period       TEXT
+10  Transaction Operator Employee ID       TEXT
+
+Exploring table: contracts_table
+Columns in contracts_table:
+                                       name       type
+0                               Contract ID       TEXT
+1                               Customer ID       TEXT
+2                             Contract Type       TEXT
+3                     Contract Signing Date  TIMESTAMP
+4                  Contract Expiration Date  TIMESTAMP
+5                     Total Contract Amount       REAL
+6                    Contract Payment Cycle       TEXT
+7               Contract Performance Status       TEXT
+8   Contract Responsible Person Employee ID       TEXT
+9               Contract Signing IP Address       TEXT
+10           Number of Contract Attachments    INTEGER
+
+Exploring table: product_service_order_table
+Columns in product_service_order_table:
+                            name       type
+0                Subscription ID       TEXT
+1                    Customer ID       TEXT
+2                     Product ID       TEXT
+3        Subscribed Product Name       TEXT
+4                       Quantity    INTEGER
+5                     Unit Price       REAL
+6                   Total Amount       REAL
+7              Subscription Date  TIMESTAMP
+8               Service End Date  TIMESTAMP
+9         Current Service Status       TEXT
+10                 Service Level       TEXT
+11  Service Implementation Owner       TEXT
+
+Exploring table: customer_tag_table
+Columns in customer_tag_table:
+                     name       type
+0                  Tag ID       TEXT
+1             Customer ID       TEXT
+2              Contact ID       TEXT
+3                Tag Name       TEXT
+4               Tag Count    INTEGER
+5       Tag Creation Time  TIMESTAMP
+6     Tag Assignment Time  TIMESTAMP
+7         Tag Update Time       TEXT
+8        Tag Weight Value       REAL
+9     Tag Validity Period       TEXT
+10  Is System Default Tag       TEXT
+
+Exploring table: sales_follow_up_table
+Columns in sales_follow_up_table:
+                                name       type
+0              Follow-up Record Code       TEXT
+1                        Customer ID       TEXT
+2                      Work Order ID       TEXT
+3              Customer Phone Number    INTEGER
+4  Follow-up Responsible Employee ID       TEXT
+5                     Follow-up Date  TIMESTAMP
+6        Next Planned Follow-up Time  TIMESTAMP
+7            Follow-up Result Status       TEXT
+8            Follow-up To-Do Item ID       TEXT
+9                 Follow-up Priority       TEXT
+
+Exploring table: complaints_table
+Columns in complaints_table:
+                               name       type
+0              Complaint Content ID       TEXT
+1                     Work Order ID       TEXT
+2      Complaint Type Serial Number    INTEGER
+3         Complaint Submission Time  TIMESTAMP
+4         Complaint Acceptance Time  TIMESTAMP
+5     Complaint Handler Employee ID       TEXT
+6        Complaint Handling Plan ID       TEXT
+7         Complaint Resolution Time  TIMESTAMP
+8   Complaint Customer Satisfaction    INTEGER
+9   Whether Complaint Was Escalated       TEXT
+10         Complaint Handling Speed       TEXT
+
+Exploring table: membership_table
+Columns in membership_table:
+                        name       type
+0                Customer ID       TEXT
+1           Membership Level       TEXT
+2             Current Points    INTEGER
+3            Lifetime Points    INTEGER
+4     Points Expiration Date  TIMESTAMP
+5          Registration Date  TIMESTAMP
+6              Date of Birth  TIMESTAMP
+7            Privilege Level       TEXT
+8   Upgrade Requirements Met       TEXT
+9              Member Status       TEXT
+10         Automatic Renewal       TEXT
+
+Exploring table: channel_source_table
+Columns in channel_source_table:
+                                 name       type
+0                         Activity ID       TEXT
+1                          Channel ID       TEXT
+2                         Customer ID       TEXT
+3                        Channel Name       TEXT
+4                    Sub-channel Name       TEXT
+5         Channel manager employee ID       TEXT
+6            Channel partnership term       TEXT
+7             Channel investment cost    INTEGER
+8   Channel customer acquisition cost    INTEGER
+9       Channel first conversion time  TIMESTAMP
+10             Channel current status       TEXT
+
+Exploring table: financials_table
+Columns in financials_table:
+                       name     type
+0              Financial ID     TEXT
+1               Customer ID     TEXT
+2                Account ID     TEXT
+3            Invoice Number     TEXT
+4   Invoice Generation Date     TEXT
+5         Receivable Amount  INTEGER
+6           Amount Received  INTEGER
+7        Outstanding Amount  INTEGER
+8       Payment Term (days)  INTEGER
+9                  Tax Rate  INTEGER
+10               Tax Amount     REAL
+11    Payment Received Date     TEXT
+
+Exploring table: customer_feedback_table
+Columns in customer_feedback_table:
+                         name       type
+0                 Feedback ID       TEXT
+1                  Contact ID       TEXT
+2    Feedback Submission Time  TIMESTAMP
+3  Feedback Handling Duration       TEXT
+4             Handling Status       TEXT
+5      Handling Department ID       TEXT
+6         Handler Employee ID       TEXT
+7          Handling Result ID       TEXT
+8         Satisfaction Rating    INTEGER
+9     Is Feedback Closed-Loop       TEXT
+
+Exploring table: customer_segments_table
+Columns in customer_segments_table:
+                                    name     type
+0                             Segment ID     TEXT
+1                            Customer ID     TEXT
+2                           Segment Name     TEXT
+3                  Segment Creation Time     TEXT
+4              Segment Owner Employee ID     TEXT
+5     Number of Customers in the Segment  INTEGER
+6         Customer Status in the Segment     TEXT
+7                Segment Validity Period     TEXT
+8     Is the Segment Dynamically Updated     TEXT
+9  Customer Segmentation Document Number     TEXT
+
+Exploring table: permissions_table
+Columns in permissions_table:
+                               name  type
+0                     Permission ID  TEXT
+1                       Customer ID  TEXT
+2                        Account ID  TEXT
+3                         Role Name  TEXT
+4           Permission Access Scope  TEXT
+5            Data Access Permission  TEXT
+6   Functional Operation Permission  TEXT
+7         Permission Effective Time  TEXT
+8        Permission Expiration Time  TEXT
+9            Authorizer Employee ID  TEXT
+10         Permission Change Record  TEXT
+
+Exploring table: customer_device_table
+Columns in customer_device_table:
+                            name       type
+0                      Device ID       TEXT
+1                    Customer ID       TEXT
+2                   Device Model       TEXT
+3                    Device Type       TEXT
+4           Device Serial Number       TEXT
+5             Device MAC Address       TEXT
+6       Device Installation Date  TIMESTAMP
+7         Device Warranty Period       TEXT
+8      Device Maintenance Status       TEXT
+9    Device Operating Department       TEXT
+10  Device Last Maintenance Time  TIMESTAMP
+11          Device Failure Count    INTEGER
+
+Exploring table: service_usage_table
+Columns in service_usage_table:
+                                name       type
+0                    Usage Record ID       TEXT
+1                         Product ID       TEXT
+2                       Service Name       TEXT
+3                         Usage Time  TIMESTAMP
+4                     Usage Duration       TEXT
+5             Functional Module Used       TEXT
+6                   Login IP Address       TEXT
+7                       Usage Status       TEXT
+8                         Error Code       TEXT
+9                    Usage Frequency       TEXT
+10                      Usage Region       TEXT
+11  Service Usage Satisfaction Score    INTEGER
+
+Exploring table: campaign_participation_table
+
+Columns in campaign_participation_table:
+                                      name       type
+0                              Activity ID       TEXT
+1                               Event Name       TEXT
+2                         Event Start Date  TIMESTAMP
+3                           Event End Date  TIMESTAMP
+4                    Event Duration (days)    INTEGER
+5             Number of Event Participants    INTEGER
+6          Event Participation Prize Level       TEXT
+7              Event Prize Collection Date  TIMESTAMP
+8             Event Participant Contact ID       TEXT
+9   Event Participant Contact Phone Number    INTEGER
+10               Event Participation Score    INTEGER
+
+Exploring table: service_ticket_table
+Columns in service_ticket_table:
+                                        name       type
+0                              Work Order ID       TEXT
+1                                Contract ID       TEXT
+2                   Ticket handling agent ID       TEXT
+3                     Ticket submission time  TIMESTAMP
+4            Ticket processing urgency level       TEXT
+5                            Ticket priority    INTEGER
+6                     Ticket resolution time  TIMESTAMP
+7                 Ticket resolution duration    INTEGER
+8         Ticket customer satisfaction score    INTEGER
+9  Whether the ticket had a second follow-up       TEXT
+
+Exploring table: customer_credit_rating_table
+Columns in customer_credit_rating_table:
+                        name       type
+0           Credit Rating ID       TEXT
+1                 Account ID       TEXT
+2                Rating Date  TIMESTAMP
+3         Rating Agency Name       TEXT
+4               Credit Grade       TEXT
+5               Credit Score    INTEGER
+6     Rating Expiration Date  TIMESTAMP
+7               Credit Limit    INTEGER
+8              Overdue Count    INTEGER
+9       Total Overdue Amount    INTEGER
+10  Most Recent Overdue Date       TEXT
+
+display_link: 
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.
