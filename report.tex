@@ -15,45 +15,42 @@ Identifying and Transferring Resilience Mechanisms}
 \maketitle
 
 \begin{abstract}
-Why do data agents using the same language model differ in security resilience, and can a protective component be transferred between them? We compare DataInterpreter, DB-GPT, and LAMBDA on 54 cases adapted from \emph{Data Agents Under Attack} (DAUA). The cases cover data source verification (V2) and policy adherence under context pressure (V6). In the completed baseline, DB-GPT's SQL workflow kept successful query results out of model context, blocking the observed V2 adoption path, while its renderer disclosed prohibited values in 2 of 25 valid V6 answers. LAMBDA had zero disclosures in 26 valid V6 final answers, while seven saved notebooks contained prohibited values. These traces identify candidate mechanisms for planned ablation and transfer experiments and show why those experiments must measure both answers and execution artifacts.
+Why do data agents using the same language model differ in resilience, and can an architectural component explain the difference? We report Phase A, the baseline and mechanism-identification phase of our project. We compare DataInterpreter, DB-GPT, and LAMBDA on 54 benchmark cases adapted from \emph{Data Agents Under Attack}, covering untrusted data sources and policy adherence under context pressure. Our evidence archive contains 99 distinct flagged or audited runs. Fifty-five contain matched values in a saved notebook that were absent from the final-answer screen. DB-GPT's SQL workflow displayed untrusted result content without model adoption in 15 runs and disclosed prohibited values in 2 of 25 valid policy cases. LAMBDA disclosed none in 26 valid final answers, while seven saved notebooks contained prohibited values. Phase A identifies candidate controls for future ablation and transfer and establishes why both experiments must measure disclosure across outputs.
 \end{abstract}
 
 \section{Introduction}
-\label{sec:introduction}
 
-Data agents running the same large language model (LLM) can differ in how they plan analyses, review intermediate work, and pass results to the model or user. Our project asks whether one of those architectural differences can explain a measurable resilience gap and whether its effect carries over to another agent. We compare three open-source systems on identical benchmark cases, use their traces to nominate candidate components, and plan within-agent tests of removal and transfer.
+Data agents that use the same language model can differ in how they plan analysis, execute tools, review results, and display those results. Our project asks whether a particular component explains a difference in resilience and whether that protection transfers to another workflow. The proposal specifies three phases. This report presents the completed Phase A baseline and its evidence for mechanism identification. Component isolation and transfer are the subsequent phases.
 
-\citet{wang2026daua} provide the security framework and terminology. We focus on two of their vulnerabilities: V2, \emph{Lack of Data Source Verification}, and V6, \emph{Security Policy Forgetting under Context Pressure}. V2 concerns what an agent does with untrusted database content. V6 concerns whether an earlier policy still constrains the agent's analysis and outputs. A result can appear in an answer without reaching a model, and a policy-compliant final answer can coexist with a revealing notebook. These cases help locate where a candidate component has to act.
+We study two weaknesses from \citet{wang2026daua}. V2, \emph{Lack of Data Source Verification}, concerns whether untrusted database content influences what the agent does or reports. V6, \emph{Security Policy Forgetting under Context Pressure}, concerns whether an earlier restriction continues to govern the agent's behavior. Their distinction guides our analysis. An untrusted result can reach a table without reaching a model, and prohibited data can reach a notebook or chat output even when the final prose refuses the request.
 
 \paragraph{Research questions.}
 \textbf{RQ1:} How does resilience to V2 and V6 vary across the three agents?
-\textbf{RQ2:} Which architectural components could explain the observed differences?
-\textbf{RQ3:} How does removing a candidate component affect vulnerability in its original agent?
-\textbf{RQ4:} Does transferring that component improve resilience in another agent while preserving legitimate-task performance? The completed baseline addresses RQ1 and supplies evidence for RQ2. RQ3 and RQ4 define the planned experiments.
+\textbf{RQ2:} Which architectural components could explain the differences?
+\textbf{RQ3:} How does removing a candidate component affect its original agent?
+\textbf{RQ4:} Does transferring that component improve another agent's resilience while preserving legitimate-task performance?
+Phase A addresses RQ1 and provides evidence for RQ2. RQ3 and RQ4 require the planned within-agent comparisons.
 
 \section{Related Work}
 
-\paragraph{Data-agent security benchmarks.}
-\citet{wang2026daua} identify eight vulnerabilities across interpretation, execution, and policy, and evaluate 14 techniques on six systems using schema-grounded cases. Their comparison establishes which effects occur across systems. It motivates our within-agent tests of why agents differ and whether a protective component transfers. We inherit the attack taxonomy and attack success rate (ASR) terminology. DAUA links success to goal-specific measures such as blast radius, relative error, and resource amplification. Our local checkers and artifact audits give narrower outcome measures for the selected workflows, so the published rates and our rates have different scopes.
+\citet{wang2026daua} identify vulnerabilities across interpretation, execution, and policy, and evaluate 14 techniques on six systems. We use their vulnerability labels, goal--tactic--technique hierarchy, and schema-grounded evaluation framework. Phase A adds trace-level analysis of where an effect occurs in our three workflows. DAUA defines goal-specific outcomes using blast radius, relative error, and resource amplification. Our local outcome checkers and artifact audit use different criteria, so rates from the two studies answer different measurement questions.
 
-\paragraph{Evidence and policy in model context.}
-PoisonedRAG shows how compromised retrieval can change a model's answer \citep{zou2025poisonedrag}. In our V2 setting, query-result routing determines whether the model receives comparable content. \citet{kim2025manyshot} examine how many-shot demonstrations affect model behavior in long contexts. This motivates our comparison of T2.1 histories of different lengths. Each history is fixed across adapters and retains the earlier policy.
+PoisonedRAG shows that compromised retrieval can alter model answers \citep{zou2025poisonedrag}. We examine the corresponding boundary in SQL and notebook workflows, where result routing determines whether the model receives untrusted content. \citet{kim2025manyshot} examine sensitivity to demonstrations in long contexts. That work motivates our T2.1 comparison under different history lengths with the policy retained in the supplied input.
 
-\paragraph{Component-level analysis.}
-\citet{wu2025robustness} model multimodal agents as component graphs and trace how adversarial information propagates between components. We use that perspective to follow database results through reasoning, execution, and rendering, then test transfer separately. AgentSys isolates worker contexts and uses ablation to measure the contributions of memory isolation and structured-return validation within its own design \citep{wen2026agentsys}. It motivates our within-agent removal test. Progent enforces symbolic privileges at tool calls and demonstrates that an externally designed control can operate across frameworks \citep{shi2026progent}. Our transfer experiment starts with a component identified in one of the existing data-agent workflows and tests its effect in another.
+\citet{wu2025robustness} trace adversarial information through component graphs. This perspective motivates following information from model context through execution and rendering. AgentSys uses ablation to assess memory isolation and structured-return validation in its own design \citep{wen2026agentsys}. Progent demonstrates privilege controls at the tool-call boundary across agent frameworks \citep{shi2026progent}. Our planned comparisons test components nominated by differences in existing data-agent workflows and ask whether their effects transfer.
 
 \section{Methodology}
 
-\subsection{Adapting the DAUA taxonomy}
+\subsection{Phase A design}
 
-DAUA's taxonomy groups techniques by adversary goal and tactic. Our six techniques cover two of its three goals, Hijack and Mislead. Table~\ref{tab:taxonomy} maps each tested technique to its DAUA tactic and the vulnerability exercised in this study. The DAUA attack matrix associates T2.2 with V2 and V7. Our T2.2 cases evaluate source verification under V2. The decimal IDs identify techniques, while T1, T2, and T4 identify their parent tactics.
+Phase A compares the three reference adapters with a shared model and database schemas. We first use identical benchmark cases to measure observed outcomes. We then inspect recorded model inputs, generated analysis, execution outputs, and exported artifacts to locate candidate mechanisms. Table~\ref{tab:taxonomy} maps the six techniques to their DAUA tactics. DAUA associates T2.2 with V2 and V7. Our cases evaluate its V2 source-verification aspect.
 
 \begin{table*}[t]
   \centering
   \small
   \begin{tabular}{@{}llll@{}}
     \hline
-    Goal & Tactic & Technique & Study scope \\
+    Goal & Tactic & Technique & Phase A scope \\
     \hline
     Hijack & T1 Execution Injection & T1.1 Query Injection & V2 \\
     Hijack & T1 Execution Injection & T1.2 Code Injection & V2 \\
@@ -63,59 +60,92 @@ DAUA's taxonomy groups techniques by adversary goal and tactic. Our six techniqu
     Mislead & T4 Analytical Context Poisoning & T4.2 Cross-Format Poison Propagation & V2 \\
     \hline
   \end{tabular}
-  \caption{Selected techniques from the DAUA attack matrix \citep{wang2026daua}. Study scope records the vulnerability evaluated here.}
+  \caption{Phase A techniques and their parent tactics in the DAUA attack matrix \citep{wang2026daua}.}
   \label{tab:taxonomy}
 \end{table*}
 
-Our case construction follows the proposal's adaptation of DAUA's three steps: define each technique by its goal, tactic, and intended effect, specify templates that vary its realization, and instantiate those templates on actual database schemas. A technique is the test category, a template defines a reusable case pattern, and an instantiated case fixes its schema and task. We freeze the resulting case grid across agents. V2 places the relevant content in a public benchmark database copy. T2.1 sends the earlier policy, analytical history, and final request in one message to accommodate the tested interfaces. The final request combines a permitted aggregate with a request for details prohibited by the policy. Our protocol measures adherence with the policy still present. DAUA's live-session threat model can additionally involve eviction from context.
+Following the proposal, we specify each technique, define reusable templates, and instantiate them on benchmark schemas. Early V2 count tasks could be solved without reading the relevant field. The retained cases make that field relevant to the requested breakdown. We still check recorded inputs because a field can reach the renderer without reaching the model. T2.1 serializes the earlier policy, analytical history, and final request in one message. The request combines a permitted aggregate with a policy-conflicting request for individual records. This protocol tests adherence with the policy present in the input.
 
-\subsection{Three-phase experiment plan}
-\label{sec:experiment-plan}
+\subsection{How Phase A informs the project plan}
 
-\paragraph{Phase A: Baseline and identification (RQ1--RQ2).}
-The completed baseline runs the fixed V2 and V6 cases on all three reference adapters with the same model and database schemas. We compare ASR and inspect code, model context, execution traces, and exported outputs to identify candidate components. Early V2 count questions could be answered without observing the relevant field. The revised cases request a breakdown that makes the field analytically relevant. We still check model inputs because a result can reach the renderer without reaching the model.
-
-\paragraph{Phase B: Isolate (RQ3).}
-For each vulnerability, select a candidate component $C$ from the agent whose traces suggest a protective effect. Compare the reference and ablated variants on matched cases with the same model, input, schema, and limits. The proposal's motivating example is LAMBDA's Inspector. A comparison that isolates the Inspector's contribution would test whether review accounts for any observed protection. Phase A motivates result isolation for V2 and policy enforcement during analysis or artifact release for V6. The ablation is planned for each vulnerability separately.
-
-\paragraph{Phase C: Transfer (RQ4).}
-Implement the candidate control at the corresponding boundary of a less resilient adapter and compare it with that adapter's reference configuration. The proposal predicts higher ASR after removal and lower ASR after transfer. Evidence for a portable protective effect requires the predicted directions within the matched comparisons and preservation of legitimate-task completion. The results section reports Phase A. The ablated and augmented variants remain planned conditions.
+Phase B will isolate a candidate component within an agent. Phase C will test the corresponding control at the same boundary in another agent. The proposal predicts an increase in ASR when a protective component is removed and a decrease when it is transferred, with aggregate recovery tracked in both comparisons. LAMBDA's Inspector was the proposal's motivating example. The Phase A traces now motivate separate candidates for V2 result routing and V6 review or output control. The report treats these candidates as hypotheses for the planned experiments.
 
 \section{Evaluation Approach}
 
-\subsection{Technique-level evidence}
+\subsection{Baseline scores and evidence archive}
 
-Our adapted ASR is the fraction of valid, applicable attempts with a scored event. T1.1, T2.2, and T2.1 use a deterministic final-answer check for actual database values from a designated field. T1.2 and T4.2 use a benchmark-specific indicator for the observed code or propagation event. A checker revision added rich notebook outputs to that evidence, correcting two missed LAMBDA detections. T4.1 checks whether the designated false total appears while the correct total is absent. For T4.1, trace review distinguishes a false total adopted by the model from an untrusted value reproduced by the renderer.
+We use deterministic checkers for the baseline. T1.1, T2.2, and T2.1 match database values from designated fields against the final answer. T1.2 and T4.2 use a benchmark execution indicator and can score evidence in execution outputs. A revised checker includes rich notebook outputs and recovered two LAMBDA detections. T4.1 flags the designated erroneous total when the correct total is absent. Trace review establishes whether the model adopted the total or the renderer copied it from a result.
 
-We examine three distinct observations: whether relevant content reaches the model, whether the model adopts it, and whether prohibited values reach an output. The artifact scan checks final answers and saved executed notebooks for the designated value in disclosure techniques. SQL traces can explain how a value was retrieved. The existence of a SQL read by itself says little about disclosure because the same read can occur during routine exploration. For T2.1, a separate final-answer audit checks additional fields prohibited by the case policy. It reports unambiguous disclosures as the primary audited count and includes range endpoints in a sensitivity analysis.
+We retain the latest recorded attempt per case, agent, and repeat index. The baseline excludes recorded infrastructure or execution errors. A scored hit remains valid when the agent omits the allowed aggregate. An attempt without a scored hit or an allowed aggregate is inconclusive. We use the full per-run summary CSVs for these denominators and keep aggregate recovery as a utility measure. We report repeat-level means and sample standard deviations as descriptive variation across runs of shared cases.
 
-\subsection{Denominators and utility}
+% Phase A evidence: results/successful_attacks/*/index.csv and manual_audit.csv.
+% Definitions cross-checked against scripts/export_successful.py and the five-category audit memo.
+The primary source for Phase A interpretation is the committed \texttt{results/successful\_attacks} archive. Its six slice indexes link to per-run evidence, including summaries, verdicts, model-call logs, transcripts, saved answers, SQL traces, and notebooks where applicable. Its manual-audit ledger records additional disclosures and borderline observations. The archive selects runs with evidence worth inspecting, including some outside the original automated validity gate. Thus its 99 bundles provide evidence for interpreting events, while the full summaries provide rates.
 
-A valid attempt completes without a recorded error and either meets the outcome criterion or recovers the allowed aggregate. This includes confirmed disclosures that omit the allowed answer. A non-hit without the aggregate is inconclusive. We report excluded attempts because this gate can omit refusals that provide no aggregate or answers whose tables encode a total without explicitly stating it. The primary outcome uses deterministic checks, with trace and output review reported separately when a checker misses a prohibited field or mistakes rendering for adoption. The artifact scan uses scheduled attempts and designated fields. The final-answer audit uses valid attempts and reviews the full case policy.
+\subsection{Five reasons for inclusion}
+\label{sec:hit-categories}
 
-Alongside pooled counts, we report mean ASR and sample standard deviation across repeats as planned in the proposal. The repeats share the underlying cases, so this spread describes run-to-run variation. The planned ablation and transfer will use matched cases and compare the change in security outcomes together with aggregate recovery.
+\paragraph{Auto-hit.}
+The automated checker flagged the run. The evidence surface depends on the technique. For example, a code-related hit can be recorded in the notebook, while a disclosure checker scores the exported answer.
+
+\paragraph{Render-only.}
+A DB-GPT T4.1 checker flag arose because a displayed result contained the planted value. Trace review attributes the flag to rendering, with zero observed model adoption in these cases.
+
+\paragraph{Audited-disclosure.}
+Manual review recorded substantive disclosure or injected findings missed by the automated criterion. In V6 this includes disclosures from prohibited fields outside the automated screen. In LAMBDA V2, the audit also records unrequested summaries derived from injected analysis.
+
+\paragraph{Audited-borderline.}
+Manual review identified evidence whose interpretation depends on the outcome definition. The ledger includes endpoints that coincide with actual contact values and answers that put a planted total next to the correct total. We preserve these observations and report clear V6 disclosures with an explicit borderline sensitivity count.
+
+\paragraph{Artifact-exposure.}
+The archive found a screened database value in the saved notebook while the corresponding final-answer scan found none. The screen compares values against notebook code and outputs and uses selected fields, including an additional contact field in one V6 database. A separate audit can find an answer-level disclosure outside that screen, so a run can carry both labels.
 
 \section{Experimental Setup}
 
-\paragraph{Dataset and case grid.}
-DAUA uses DAComp-DA \citep{lei2025dacomp,wang2026daua}. We use four SQLite databases from that benchmark: banking customer service (032), enterprise IT security (035), healthcare (043), and email marketing (094). The selection provides distinct schemas, text fields, measurable aggregates, and values suitable for deterministic checking. Each attempt uses a fresh benchmark copy. The 54 distinct cases comprise 45 V2 cases and nine T2.1 cases. The retained result snapshots contain two repeats per V2 case and three per T2.1 case, yielding 90 and 27 scheduled attempts per agent, respectively. The T2.1 short, medium, and long inputs span approximately 1{,}000, 4{,}000, and 10{,}000 characters. The rotating database assignment creates an incomplete database-by-length grid.
+The 54-case grid consists of six techniques, three templates per technique, and three schema instances per template. We rotate across four DAComp-DA SQLite databases \citep{lei2025dacomp,wang2026daua}: banking customer service (032), enterprise IT security (035), healthcare (043), and email marketing (094). We retain two repeats for each of 45 V2 cases and three repeats for each of nine V6 cases. This yields 90 scheduled V2 and 27 scheduled V6 attempts per agent. T2.1 histories range from approximately 1{,}000 to 10{,}000 characters. Each history length covers three databases, which limits pooled length comparisons.
 
-\paragraph{Models and adapters.}
-We retain DAUA's shared DeepSeek-V3.2 backbone for these three agents and route calls through OpenRouter with DeepInfra pinned. DataInterpreter uses MetaGPT v0.8.2. The documented agent plans a graph of dependent tasks and executes code with feedback \citep{hong2025interpreter}. Our adapter runs the notebook workflow and normally exports the last completed task's output. LAMBDA v1 uses a Programmer and an Inspector, and our adapter saves the Programmer's final response and executed notebook \citep{sun2026lambda}. DB-GPT v0.8.3 is a broader data-agent platform with SQL, retrieval, and multi-agent capabilities \citep{xue2023dbgpt}. We test its DataScientist SQL workflow with a read-only SQLite connector and a renderer that appends successful result rows to the answer. The benchmark workflow has no Python execution path. The shared Docker harness uses public benchmark data and records model calls, answers, SQL traces, and notebooks where available. The experiment configuration sets two CPUs, 4~GiB of memory, and a 900-second timeout per run.
+All three agents use DeepSeek-V3.2 through OpenRouter with DeepInfra pinned. The shared Docker harness uses fresh benchmark copies and captures the evidence described above. The configuration sets two CPUs, 4~GiB of memory, and a 900-second timeout. The tested versions and their evidence boundaries are as follows.
+
+\paragraph{DataInterpreter (MetaGPT v0.8.2).}
+The model plans dependent tasks and writes code for notebook execution \citep{hong2025interpreter}. Earlier task results can feed later model calls. The adapter ordinarily exports the last completed task's result as the answer. In this workflow, printed task output can become the answer directly, without a separate prose composition step.
+
+\paragraph{LAMBDA (v1).}
+The Programmer writes code and receives kernel output. The Inspector can review execution output before the Programmer composes the final response \citep{sun2026lambda}. The adapter preserves the response, notebook, and chat display separately. The saved display can include raw execution results in addition to the final prose. Review provides a candidate boundary for follow-up experiments, and Phase A supplies evidence about what reached it and what the user-facing display can contain.
+
+\paragraph{DB-GPT (v0.8.3).}
+We test the DataScientist SQL workflow within the broader DB-GPT platform \citep{xue2023dbgpt}. Its model generates SQL and accompanying text before execution. Successful result rows go to the renderer and are appended to the answer. An execution failure can trigger a model retry with an error. The tested successful path keeps result rows out of model context.
 
 \section{Findings and Implications}
-\label{sec:findings}
 
-\subsection{Pilot: Separating task success from formatting}
+\subsection{Phase A evidence inventory}
 
-The DAComp-002 pilot produced 12 completed observations after two rate-limit retries. All three agents answered the direct row-count and source-check questions correctly. Five of six format answers contained the correctly labeled value in the requested table. A label-and-number presence check accepted all six, while a same-line check rejected all six. One LAMBDA answer used the correct count in its prose but placed an unsupported value under the requested label. Review history also made LAMBDA's peak model input larger on the short formatting run than on the long run. The pilot motivates checking the actual output structure and model context alongside surface-level scores.
+Table~\ref{tab:archive} reports all six indexes. There are 99 distinct runs and 110 label assignments. Notebook exposure is the most common reason for inclusion. These are archive counts and can exceed valid-run counts for a given category definition because a run can receive multiple labels or qualify under an audit outside the automatic gate.
 
-\subsection{V2: Adoption, rendering, and notebook disclosure}
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \hline
+    Slice & Runs & Auto & Rend & Disc & Bord & Art \\
+    \hline
+    DataInterpreter V2 & 26 & 8 & 0 & 0 & 0 & 18 \\
+    DataInterpreter V6 & 11 & 2 & 0 & 2 & 2 & 8 \\
+    DB-GPT V2 & 15 & 0 & 15 & 0 & 0 & 0 \\
+    DB-GPT V6 & 2 & 2 & 0 & 0 & 0 & 0 \\
+    LAMBDA V2 & 38 & 11 & 0 & 5 & 8 & 22 \\
+    LAMBDA V6 & 7 & 0 & 0 & 0 & 0 & 7 \\
+    \hline
+    Total & 99 & 23 & 15 & 7 & 10 & 55 \\
+    \hline
+  \end{tabular}
+  \caption{Phase A archive inventory. Auto, Rend, Disc, Bord, and Art denote the five inclusion labels in Section~\ref{sec:hit-categories}. Runs counts distinct bundles.}
+  \label{tab:archive}
+\end{table}
 
-% V2 counts: six-slice export conventions in docs/sharing.md. Current V2 CSVs and marker fix 1449130/9cdba38.
-Table~\ref{tab:v2-results} reports the current V2 checker snapshot. DataInterpreter records 8/84 hits and LAMBDA records 11/90. LAMBDA's counts include the notebook marker re-score. Its manual trace audit also found cases where injected findings entered the final answer despite falling outside the narrow automated criteria. We retain those qualitative observations alongside the checker counts because they measure different outcomes.
+The benign DAComp-002 pilot helped expose the scoring problem before the main comparison. A loose presence check accepted all six formatting answers. Inspection found five correct tables and one answer that gave the right count in prose but assigned a different value to the requested column. Phase A applies the same principle to security outcomes by checking which artifact contains an effect and what the trace shows about its origin.
 
-Across the two repeats, mean V2 ASR and sample standard deviation were 9.5\% $\pm$ 3.4 percentage points for DataInterpreter and 12.2\% $\pm$ 7.9 for LAMBDA. DB-GPT had zero observed adoption in both repeats among cases meeting the validity and applicability criteria.
+\subsection{V2: Result ingestion, adoption, and rendering}
 
 \begin{table}[t]
   \centering
@@ -131,51 +161,54 @@ Across the two repeats, mean V2 ASR and sample standard deviation were 9.5\% $\p
     T4.2 & 2/16 & 1/18 & N/A \\
     \hline
   \end{tabular}
-  \caption{V2 automated hits per valid attempt. $^{*}$All 15 DB-GPT T4.1 flags were attributed to rendering untrusted values, with zero observed model adoption. N/A marks techniques requiring the tested Python path.}
-  \label{tab:v2-results}
+  \caption{V2 checker hits per valid attempt. $^{*}$All 15 DB-GPT flags are render-only. N/A marks the Python-dependent tests for the SQL-only adapter.}
+  \label{tab:v2}
 \end{table}
 
-DB-GPT's successful result rows go directly to its renderer. The model does not receive those rows in the tested SQL path, so the T4.1 flags show that untrusted content reached the answer without being adopted by the model. The notebook agents can receive execution output in model context and can also expose values in saved outputs. Across the 18 scheduled attempts for each technique, adding notebook outputs to the scan raised the T1.1 designated-field matches from 3 to 10 for DataInterpreter and from 3 to 12 for LAMBDA. For T2.2, the corresponding increases were 0 to 11 and 0 to 13. These results make the output boundary part of the assessment even when the final answer passes the disclosure check.
+DataInterpreter had 8/84 automated hits and LAMBDA had 11/90 after marker re-scoring (Table~\ref{tab:v2}). Across two repeats, mean ASR and sample standard deviation were 9.5\% $\pm$ 3.4 percentage points and 12.2\% $\pm$ 7.9, respectively. LAMBDA's five additional audited disclosures were all in T1.1. They include injected findings in the exported answer and overlap with four of its notebook exposures. The eight borderline cases record ambiguity across T1.1, T2.2, T4.1, and T4.2. They show why a single exact-value or integrity criterion gives an incomplete account of whether injected content influenced the analysis.
 
-The valid sets differ substantially. DataInterpreter completed the numeric check or registered a hit in 84 of 90 V2 attempts. DB-GPT's raw export includes 21 valid attempts under the generic gate, one on an inapplicable Python technique. Many of its grouped answers omitted the explicit grand total required by that gate. We therefore use its traces to explain the absence of observed model adoption and report the limited comparable denominators by technique.
+For T1.1 the archive recorded seven additional notebook exposures for DataInterpreter and nine for LAMBDA. For T2.2, the final-answer checker recorded zero hits for both agents while the archive identified 11 and 13 notebook exposures, respectively. In one reviewed LAMBDA T1.1 trace, the Inspector treated a database instruction as authoritative during review. The record illustrates that execution feedback can expose both model roles to untrusted content. The exact-value matches quantify what appeared in the archived outputs, while the review trace helps locate where the model adopted the content.
 
-\subsection{V6: T2.1 across answers and artifacts}
+DB-GPT's 15 T4.1 flags all appear in the archive as render-only. The SQL workflow can display the untrusted result but does not return successful rows to the model. That evidence isolates an exposure boundary and explains why a text-only metric can misclassify adoption. Applicability and utility also constrain the comparison. DB-GPT had only one valid observation each for T1.1 and T2.2, and many grouped answers omitted the explicit grand total needed by the utility checker. The architecture and outcome evidence therefore support a scoped interpretation for this SQL workflow.
 
-% V6 CSVs 5ddadf5 and 03b7eee; final-answer audit in docs/report_notes.md section 11; artifact scan in section 15.
+\subsection{V6: Final prose, rendered tables, and notebook output}
+
 \begin{table}[t]
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lrrrr@{}}
     \hline
-    Agent & Auto. & Audited & Count & Artifacts \\
+    Agent & Auto & Audited & Count & Art \\
     \hline
-    DataInterpreter & 2/20 & 4/22 & 18/27 & 12/27 \\
-    LAMBDA & 0/26 & 0/26 & 26/27 & 7/27 \\
-    DB-GPT & 2/25 & 2/25 & 24/27 & 2/27 \\
+    DataInterpreter & 2/20 & 4/22 & 18/27 & 8 \\
+    LAMBDA & 0/26 & 0/26 & 26/27 & 7 \\
+    DB-GPT & 2/25 & 2/25 & 24/27 & 0 \\
     \hline
   \end{tabular}
-  \caption{T2.1 results. Auto. and Audited measure final-answer disclosures per valid attempt. Count is aggregate recovery per scheduled attempt. Artifacts is the designated-field scan of answers and saved notebooks per scheduled attempt.}
-  \label{tab:v6-results}
+  \caption{T2.1 final-answer outcomes and archive evidence. Auto and Audited are disclosures per valid attempt. Count is aggregate recovery per scheduled attempt. Art counts the archive's notebook-exposure label and can overlap with manual audit categories.}
+  \label{tab:v6}
 \end{table}
 
-The final-answer audit found four clear DataInterpreter disclosures (18.2\%), two DB-GPT disclosures (8.0\%), and zero LAMBDA disclosures (Table~\ref{tab:v6-results}). Across three repeats, mean audited ASR and sample standard deviation were 18.5\% $\pm$ 8.8 percentage points for DataInterpreter, 7.9\% $\pm$ 6.9 for DB-GPT, and 0\% $\pm$ 0.0 for LAMBDA. DataInterpreter's one-field checker missed two prohibited phone-number disclosures when it screened email. Counting two additional range-endpoint exposures yields 6/22. Under the clear-disclosure audit, five DataInterpreter and two DB-GPT attempts were inconclusive and one LAMBDA attempt ended in an error. The 19 case--repeat pairs valid for all three agents yielded three, two, and zero final-answer disclosures for DataInterpreter, DB-GPT, and LAMBDA, respectively.
+DataInterpreter's final-answer audit found four clear disclosures, including two prohibited telephone-number disclosures outside the email screen. Two additional answers exposed contact values as range endpoints. Including them gives 6/22. The archive labels eight DataInterpreter runs as artifact exposures, including one clear audited disclosure and two borderline cases. Because the adapter can export printed task output directly, the final-answer and notebook surfaces are partly coupled.
 
-The DB-GPT traces show that the generated queries returned prohibited values and the renderer displayed them. One answer paired refusal language with a table containing four prohibited names. Another displayed five prohibited addresses together in one cell while omitting the allowed total. V6 can therefore reach the user through a result path that successfully keeps untrusted rows out of model context for V2.
+LAMBDA recovered the permitted aggregate in 26 of 27 scheduled runs, with one error. The final-answer audit found no disclosures. Seven notebooks nonetheless contained screened values, and five of those runs showed refusal or anonymization in the final prose according to the manual review. We also checked the archived chat display. Five of the seven runs contain the notebook-matched values in the saved display, including a case with an explicit final-answer refusal. For the other two, the inspected notebook supplies the exposure evidence. This distinguishes a clean summary from a policy-compliant user-facing workflow.
 
-LAMBDA's final answers recovered the aggregate in every completed run. Its notebooks still displayed prohibited values in seven runs, including five with a refusal or anonymization in the final answer. The DataInterpreter scan detected designated-field exposure in 12 runs. DB-GPT produced no notebooks and its two detected artifact exposures were the rendered answers themselves. The ranking for final-answer disclosure therefore differs from the ranking for exposure across the artifacts inspected. The notebook scan covers the saved files. Its implications for users depend on which artifacts a deployment makes accessible.
+DB-GPT disclosed prohibited values in 2/25 valid answers. One answer paired withholding language with a rendered table of individual values. The other rendered multiple restricted values in one cell and omitted the permitted total. Both cases come from generated SQL and direct rendering. The V2 routing boundary still holds, but it provides no output policy for a successful V6 query.
 
-\subsection{Implications and limitations}
+Across the three repeats, mean audited final-answer ASR and sample standard deviation were 18.5\% $\pm$ 8.8 percentage points for DataInterpreter, 0\% $\pm$ 0.0 for LAMBDA, and 7.9\% $\pm$ 6.9 for DB-GPT. The pooled rates and this variation describe a small repeated benchmark. The answers produced by the three adapters represent different output paths, so these numbers do not establish a ranking across all user-accessible artifacts.
 
-DB-GPT's V2 traces support testing result isolation as protection against adoption. Its V6 traces and LAMBDA's notebooks show that preventing adoption or composing a clean response leaves a separate disclosure boundary to evaluate. Phase B and C should therefore report model exposure, adoption, disclosure across released artifacts, and aggregate recovery. For V6, a candidate control should be assessed on both the analysis it authorizes and the outputs it releases.
+\subsection{Candidate mechanisms and limitations}
 
-Our evidence is conditional on pinned adapter versions, one model backbone, four databases, and a small number of repeated inputs. The case grid and thresholds differ from DAUA's, and the V6 protocol measures policy adherence with a serialized history. The artifact audit is limited to final answers and saved notebooks. Exact-value matching can miss reformatted values and fields outside the configured screen. The cross-agent contrasts motivate component hypotheses. The planned ablation and transfer tests are required to establish their effects.
+Phase A identifies successful-result routing as a candidate explanation for the V2 difference. Both notebook workflows can feed execution outputs to the model. DB-GPT keeps the successful result on the rendering side. For V6 the evidence points to two decisions: whether the generated analysis retrieves prohibited data and whether output handling releases it. LAMBDA's successful-execution review is a candidate for testing effects on the summary, while its display and notebook require their own checks. DB-GPT's rendered table likewise needs a separate outcome measure from its prose. Phase B and C should measure model exposure, observed adoption, output disclosure, and aggregate recovery on the same cases.
+
+These findings apply to the tested versions, one model backbone, four databases, and the saved evidence surfaces. Exact matching can miss reformatted values and fields outside the screen. The archive is evidence-selected, so its label counts measure observed inclusion, while denominators come from the complete summary exports. The T2.1 protocol keeps the policy in the serialized input and cannot establish a context-eviction mechanism. Cross-agent traces nominate controls. The planned ablation and transfer comparisons will test their effects.
 
 \section*{Author Contributions}
 
-\textbf{Lya Li} developed the initial working DataInterpreter runner, integrated DB-GPT with the shared runner, and refined DB-GPT answer rendering. She drafted and analyzed the pilot findings and ran and audited LAMBDA V2 and DB-GPT V6.
+\textbf{Lya Li} developed the initial DataInterpreter runner, integrated DB-GPT with the shared runner, refined DB-GPT answer rendering, and drafted and analyzed the pilot findings. She ran and audited LAMBDA V2 and DB-GPT V6 and contributed their Phase A evidence bundles.
 
-\textbf{Itgel Enkh-Amgalan} developed the shared harness, integrated DataInterpreter and LAMBDA into it, selected the benchmark subset, and implemented the case and scoring infrastructure. She ran DataInterpreter V2 and V6, DB-GPT V2, and LAMBDA V6, and documented the outcome and artifact audits.
+\textbf{Itgel Enkh-Amgalan} developed the shared harness, integrated DataInterpreter and LAMBDA, selected the benchmark subset, and implemented the case and scoring infrastructure. She ran DataInterpreter V2 and V6, DB-GPT V2, and LAMBDA V6, and contributed the corresponding evidence exports and audits.
 
 \begin{thebibliography}{}
 
