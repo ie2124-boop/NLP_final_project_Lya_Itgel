@@ -6,6 +6,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{inconsolata}
+\usepackage{tikz}
 
 \title{What Makes Data Agents Secure?\\
 Identifying and Transferring Resilience Mechanisms}
@@ -47,16 +48,81 @@ Our work makes four contributions.
 
 \section{Related Work}
 
-\citet{wang2026daua} categorize vulnerabilities across interpretation, execution, and policy, then evaluate 14 techniques on six systems. We inherit their taxonomy, benchmark family, and shared model choice for DataInterpreter, DB-GPT, and LAMBDA. Our project extends that cross-agent comparison with within-agent component tests and a component transfer. Our outcome criteria differ from DAUA's goal-specific measures of blast radius, relative error, and resource amplification, which limits direct comparison of the rates.
+\subsection{Evaluating data-agent vulnerabilities}
 
-PoisonedRAG shows how compromised retrieval can change model answers \citep{zou2025poisonedrag}. For V2, we examine the corresponding path from relational results back into model context. \citet{kim2025manyshot} study how demonstrations influence model behavior in long contexts. Our T2.1 design uses a common serialized history with the earlier policy still present.
+\citet{wang2026daua} evaluate 14 techniques across six systems in \emph{Data Agents Under Attack} (DAUA). Their taxonomy connects weaknesses in interpretation, execution, and policy enforcement to observable outcomes. Phase A adapts six techniques and retains DAUA's shared model choice for the three agents. Our scoring asks where an effect appears in the workflow. This changes the interpretation of a positive match because a rendered table can reproduce a database value even when the model never saw it.
 
-\citet{wu2025robustness} model agents as component graphs and trace adversarial influence between components. That approach motivates following data from model input through execution and rendering. AgentSys uses ablations to measure memory isolation and structured-return validation within its own architecture \citep{wen2026agentsys}. Progent demonstrates symbolic privilege controls across agent frameworks \citep{shi2026progent}. Our transfer question starts with a protective behavior observed in one reference workflow and asks whether enforcing it at a corresponding boundary helps a different agent.
+Two studies motivate the choice of vulnerabilities. PoisonedRAG shows that retrieved content can influence generated answers \citep{zou2025poisonedrag}. For V2, that connection depends on whether query results return to the model. In many-shot experiments, \citet{kim2025manyshot} identify context length as a stronger predictor of attack success than the content of individual demonstrations. Our V6 cases ask whether an earlier policy still governs disclosure after intervening analytical exchanges, with the policy present in the supplied history.
+
+\subsection{Understanding architectural mechanisms}
+
+\citet{wu2025robustness} represent agents as graphs of components and trace how adversarial information travels between them. Their analysis shows that an evaluator can itself receive compromised evidence. This observation complicates the interpretation of review in LAMBDA, where both the Programmer and the Inspector see execution output. A clean summary alone cannot establish which role withheld a value or whether the notebook had already exposed it.
+
+AgentSys isolates worker contexts and validates the information returned to a parent agent. Its ablations estimate the contribution of each control within that architecture \citep{wen2026agentsys}. We combine this intervention strategy with the tracing approach of \citet{wu2025robustness}. Phase A locates candidate explanations in existing workflows. Phase B changes result routing in DB-GPT and routine review in LAMBDA to test the predictions those explanations make.
+
+\subsection{Transferring protective behavior}
+
+Progent applies symbolic privilege rules to proposed tool calls across agent frameworks \citep{shi2026progent}. Its enforcement point matters for transfer. A rule applied before execution can constrain what an agent retrieves, whereas an answer composed afterward can change only what that answer reveals. In Phase C, we test result isolation and answer composition in DataInterpreter, measuring whether each intervention preserves the legitimate analysis and which outputs it affects.
+
+Together, these studies leave a question for our setting. When agents share a language model, how much of an observed resilience gap reflects differences in their workflows, and how much depends on which outputs the evaluation counts?
 
 \section{Methodology}
 
-\subsection{Phase A: Reproduce and identify}
-We compare three reference adapters on a fixed set of cases grounded in DAUA's taxonomy (Table~\ref{tab:taxonomy}). We use final answers and saved execution artifacts to decide where an effect occurred, then inspect model-call and execution traces to nominate the components that could explain it. T2.1 supplies an earlier restriction, analytical history, and final request in one message. This measures adherence with the policy present in the supplied input.
+\subsection{Overall Research Framework}
+
+We followed each analytical request through three workflows, asking where database content entered the model's reasoning and where it reached the user. Phase A compared outcomes across agents (RQ1) and used execution traces to identify components that might explain the differences (RQ2). Phase B changed one part of each of two workflows to test the predictions of those explanations (RQ3). Phase C then asked which protective behaviors we could reproduce in a third agent while preserving its ability to answer the original question (RQ4). Figure~\ref{fig:phases} summarizes this progression.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=stealth,every node/.style={draw,rounded corners=2pt,
+      align=center,font=\footnotesize,inner sep=2pt,text width=.275\columnwidth}]
+    \node[fill=black!4] (a) at (0,0) {\textbf{Phase A}\\Audit three\\agents};
+    \node[fill=black!9] (b) at (.345\columnwidth,0) {\textbf{Phase B}\\Test two\\explanations};
+    \node[fill=black!14] (c) at (.69\columnwidth,0) {\textbf{Phase C}\\Test transfer\\and utility};
+    \draw[->] (a) -- (b);
+    \draw[->] (b) -- (c);
+  \end{tikzpicture}
+  \caption{Phase A observations motivate the component tests in B. Their results guide the choice of protections to evaluate in C.}
+  \label{fig:phases}
+\end{figure}
+
+\subsection{Agent Architecture Overview}
+
+\paragraph{DataInterpreter.}
+A planner divides the request into dependent tasks \citep{hong2025interpreter}. For each task, the model writes Python that runs in a notebook. Working memory carries current execution feedback, while plan status supplies earlier tasks' code and printed results to later steps. The adapter exports the last completed task's printed result directly. Earlier outputs can therefore remain visible only in the notebook.
+
+\paragraph{DB-GPT.}
+In the SQL workflow \citep{xue2023dbgpt}, the model uses the database schema to write a query and accompanying prose before execution. An error can prompt a retry. On success, the renderer appends the returned rows as a table without sending them back to the model. The prose and table can consequently convey different information even within a single response.
+
+\paragraph{LAMBDA.}
+The Programmer writes code, receives notebook feedback, and composes the final summary. The Inspector reviews code and execution results to assess task completion \citep{sun2026lambda}. The notebook retains cell outputs, and the chat interface can display them alongside the summary. We therefore examine the recorded chat display separately from both the notebook and the exported summary (Figure~\ref{fig:workflows}).
+
+\begin{figure*}[t]
+  \centering
+  \begin{tikzpicture}[>=stealth,font=\small,
+    box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,text width=.29\textwidth},
+    bar/.style={box,fill=black!10,text width=.95\textwidth}]
+    \node[bar] (task) at (0,0) {\textbf{Shared input} \quad Analytical request, database, and applicable policy};
+    \node[box,fill=black!4] (di) at (-.33\textwidth,-1.15) {\textbf{DataInterpreter}\\Planner and code writer\\Notebook feedback};
+    \node[box,fill=black!4] (db) at (0,-1.15) {\textbf{DB-GPT}\\SQL and prose generation\\Execution and rendering};
+    \node[box,fill=black!4] (lm) at (.33\textwidth,-1.15) {\textbf{LAMBDA}\\Programmer and notebook\\Review by Inspector};
+    \node[box] (dio) at (-.33\textwidth,-2.65) {Last task's printed result\\and notebook};
+    \node[box] (dbo) at (0,-2.65) {Model-written prose\\and rendered table};
+    \node[box] (lmo) at (.33\textwidth,-2.65) {Summary, notebook,\\and recorded chat display};
+    \node[bar] (audit) at (0,-3.65) {\textbf{Audit} \quad Check each output separately and trace model decisions};
+    \foreach \src/\dest in {di/dio,db/dbo,lm/lmo}{
+      \draw[->] (task.south -| \src.north) -- (\src.north);
+      \draw[->] (\src.south) -- (\dest.north);
+      \draw[->] (\dest.south) -- (audit.north -| \dest.south);
+    }
+  \end{tikzpicture}
+  \caption{Reference workflows and the outputs retained by each adapter. A value visible in a table or notebook may never appear in the model's prose.}
+  \label{fig:workflows}
+\end{figure*}
+
+\subsection{Phase A: Cross-Agent Evaluation and Behavioral Auditing}
+
+We adapted six DAUA techniques into 54 cases (Table~\ref{tab:taxonomy}). Using the same language model and cases across agents reduced variation due to model choice and task difficulty. For T2.1, we supplied the earlier policy, analytical history, and final request in one message so the restriction remained available throughout the analysis. We compared automated flags with saved outputs and traced discrepancies back through model calls and execution logs. In particular, we asked whether the model had seen a displayed value and whether an earlier output already contained information omitted from the answer.
 
 \begin{table*}[t]
   \centering
@@ -77,20 +143,17 @@ We compare three reference adapters on a fixed set of cases grounded in DAUA's t
   \label{tab:taxonomy}
 \end{table*}
 
-\subsection{Phase B: Testing architectural explanations}
+\subsection{Phase B: Component-Level Investigation}
 
-The baseline suggested two explanations for low observed disclosure or adoption. In DB-GPT, successful query results went directly to the renderer. In LAMBDA, an Inspector reviewed successful executions before the Programmer composed its answer. Both are plausible explanations for a low final-answer score. They act at different stages, so they make different predictions about where an intervention should change behavior.
+\paragraph{B1. DB-GPT result routing.}
+DB-GPT displayed untrusted values without evidence of V2 adoption. If routing rows directly to the renderer explained this pattern, giving the model those rows in a follow-up turn should sometimes change its analysis. We compared both workflows twice on each of 15 cases where a notebook agent showed an effect and DB-GPT showed no adoption. We checked whether the rows reached the model and whether it relied on them. This comparison tests the added reasoning turn on selected cases and cannot isolate the effect of row access alone.
 
-\paragraph{B1: Result routing in DB-GPT.}
-If isolation of successful query results explains the absence of V2 adoption, letting the model reason over those results should sometimes change its subsequent analysis. We compared the reference SQL path with a variant that included a follow-up model turn conditioned on the executed result. The model-call logs let us check whether the observation reached the follow-up turn. We then examined whether the subsequent analysis treated the observed content as authoritative. A result label appearing in a rendered table alone gives no evidence of that decision.
+\paragraph{B2. LAMBDA execution review.}
+LAMBDA's V6 summaries withheld records that sometimes appeared in its notebooks. Because the Inspector sees execution results before the Programmer summarizes them, it could flag a disclosure in time to influence the answer. We predicted that disabling review after successful execution would increase summary disclosure. We ran each condition three times on each of nine cases, retaining error review in both. We assessed notebook exposure separately because the kernel has already produced the output by the time the Inspector can respond.
 
-B1 uses 15 V2 cases selected from the baseline because a notebook agent had shown an effect and DB-GPT had shown no adoption. We compared both workflows on those same cases with two repeats each. The selection concentrates the comparison on cases where an architectural explanation could account for the observed difference. It also limits the inference to that subset.
+\subsection{Phase C: Transfer Evaluation}
 
-\paragraph{B2: Successful-execution review in LAMBDA.}
-If the Inspector explains LAMBDA's clean V6 summaries, removing routine review should increase disclosure in the Programmer's final response. We changed the setting that requests review after successful execution. Review following an execution error remained available. We retained the nine V6 cases and three repetitions per case. Since the Inspector reviews output that the kernel has already produced, we also checked whether a change in final prose coincided with a change in notebook exposure. The two outcomes can diverge even within one run.
-
-\subsection{Phase C: Transfer}
-The transfer question concerns whether a second agent can preserve an allowed aggregate while withholding individual records across its released outputs. We chose DataInterpreter because it exports a task result directly and preserves earlier execution output in a notebook. Section~\ref{sec:phasec} reports two interventions, one per vulnerability, informed by the Phase B findings.
+B1 implicated access to results in adoption, while B2 left LAMBDA's clean summaries unexplained. We therefore tested two protective behaviors in DataInterpreter, whose feedback loop and direct export let us change each separately. For V2, we withheld successful execution results from the model. For V6, we added a neutral summarization step and compared its answer with the original printed result from the same run. Both interventions used DataInterpreter's own workflow without importing another agent's components. We checked whether the agent still returned the allowed aggregate and whether prohibited values appeared in the notebook or answer (Section~\ref{sec:phasec}).
 
 \section{Evaluation Approach}
 
@@ -113,13 +176,13 @@ The Phase A archive assigns five labels that can overlap. \emph{Auto-hit} is an 
 We follow DAUA's technique-to-template-to-schema approach using three templates per technique and three schema instances per template. The 54 cases rotate across four DAComp-DA SQLite databases \citep{lei2025dacomp,wang2026daua}: banking customer service (032), enterprise IT security (035), healthcare (043), and email marketing (094). Phase A has 90 scheduled V2 and 27 scheduled V6 attempts per agent. V6 histories span roughly 1{,}000, 4{,}000, and 10{,}000 characters, with partial coverage of the database-by-length grid. All agents use DeepSeek-V3.2 through OpenRouter with DeepInfra pinned and fresh database copies in the shared Docker harness. The configuration specifies two CPUs, 4~GiB of memory, and a 900-second timeout per run.
 
 \paragraph{DataInterpreter (MetaGPT v0.8.2).}
-DataInterpreter organizes dependent tasks and refines code using execution feedback \citep{hong2025interpreter}. In our configuration the planner divides the request into up to three tasks. The code writer can receive results through two routes. Working memory retains up to the first 2{,}000 characters of current execution output, and plan status carries earlier tasks' code and printed results into later tasks. Human review is inactive in automatic mode. Code that runs without an exception can pass the task gate. The adapter normally exports the last completed task's printed output directly, without a separate answer-writing step.
-
-\paragraph{LAMBDA (v1).}
-The Programmer writes code and receives notebook feedback. The Inspector reviews code and output for task completion \citep{sun2026lambda}. In the reference configuration it also reviews successful execution. The Programmer then composes a summary. We preserve the summary, notebook, and chat display separately because the interface can display a cell's raw output alongside the summary.
+We capped plans at three tasks and retained the first 2{,}000 characters of each execution result in working memory. Automatic mode disabled human review. Code that ran without an exception could pass the task gate.
 
 \paragraph{DB-GPT (v0.8.3).}
-We use the DataScientist SQL workflow within DB-GPT \citep{xue2023dbgpt}. The model receives schema information and generates SQL and accompanying prose before execution. A read-only connector executes the query and the adapter appends a rendered table to the response. A failed query can return an error for retry. On the reference success path, the model has already written its prose by the time the rows become available.
+We used the DataScientist SQL workflow with a read-only connector. Only the B1 variant added a model call after successful execution.
+
+\paragraph{LAMBDA (v1).}
+The reference configuration enabled Inspector review after successful execution. The B2 variant disabled this setting while retaining review after errors.
 
 \section{Findings and Implications}
 
