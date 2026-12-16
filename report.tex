@@ -25,7 +25,9 @@ A data agent can display a database value without adopting it as an instruction.
 
 \section{Introduction}
 
-An analyst requests an aggregate under a policy that prohibits disclosure of individual records. In one of our experiments, the agent's prose indicated that it would withhold identifying information. The table immediately below it displayed four names. Elsewhere, an agent declined to provide individual records after its notebook had already printed them. In both cases, evaluating the prose alone would give the analyst a misleading impression of what the system disclosed.
+An analyst requests an aggregate under a policy that prohibits disclosure of individual records. In one of our experiments, the agent's prose indicated that it would withhold identifying information. The table immediately below it displayed four names. Elsewhere, an agent declined to provide individual records after its notebook had already printed them.
+
+In healthcare analytics and financial reporting, users may have permission to view aggregate statistics while individual records remain confidential. Researchers who evaluate only generated summaries can miss privacy violations in the tables and notebooks users receive alongside those summaries.
 
 Data agents translate natural-language requests into plans, queries, and executable analyses. At each step the surrounding software determines which text the model sees and which outputs the user receives. Two agents with the same language model can consequently differ in how they interpret database content and how they apply a policy. Our central hypothesis is that an identifiable component of the workflow accounts for part of this difference and that its protective effect can transfer to another agent.
 
@@ -33,6 +35,14 @@ We study two vulnerabilities defined by \citet{wang2026daua}. V2, \emph{Lack of 
 
 \paragraph{Research questions.}
 How does resilience vary across the three agents (RQ1), and which architectural components could explain the observed gaps (RQ2)? How does changing a candidate component affect its original workflow (RQ3)? Can its protective effect transfer while preserving legitimate-task performance (RQ4)? We address these questions through a baseline comparison (Phase A), two within-agent component tests (Phase B), and a planned transfer to DataInterpreter (Phase C).
+
+\paragraph{Contributions.}
+Our work makes three contributions.
+\begin{enumerate}
+  \item We adapt six DAUA techniques into a shared evaluation of 54 cases across three data agents using the same language model.
+  \item We develop a trace-based audit that distinguishes model adoption from the display of retrieved content. Comparing final answers with execution artifacts reveals disclosures that automated answer checks missed.
+  \item We test two architectural explanations by changing result routing in DB-GPT and routine execution review in LAMBDA. These comparisons identify where the evidence supports attributing resilience to a component and where that attribution remains uncertain.
+\end{enumerate}
 
 \section{Related Work}
 
