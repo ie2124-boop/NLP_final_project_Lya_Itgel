@@ -1,12 +1,12 @@
-"""Aggregate a Phase B/C ablation slice into the shareable results/phaseB/ folder.
+"""Aggregate a Phase B/C ablation slice into a shareable results/<phase>/ folder.
 
 Unlike Phase A (export_summary.py / export_successful.py, which read results/runs and write to
 results/summary and results/successful_attacks), this reads the variant's runs and writes BOTH
-outputs under results/phaseB/, keyed by agent-vuln-variant, so nothing can overwrite a committed
-Phase A baseline:
+outputs under results/<--out>/ (phaseB by default, phaseC for the transfer slices), keyed by
+agent-vuln-variant, so nothing can overwrite a committed Phase A baseline:
 
-    results/phaseB/<agent>-<vuln>-<variant>-runs.csv     per-run summary (infra-failures excluded)
-    results/phaseB/<agent>-<vuln>-<variant>/             evidence bundle (one folder per run +
+    results/<phase>/<agent>-<vuln>-<variant>-runs.csv    per-run summary (infra-failures excluded)
+    results/<phase>/<agent>-<vuln>-<variant>/            evidence bundle (one folder per run +
                                                          SUMMARY.md, INDEX.md, index.csv)
 
 A run belongs to this slice when its meta.json image is daua/<agent>:<variant> and its case has the
@@ -30,8 +30,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from export_summary import COLUMNS, FROZEN, _infra_failed_answer, _stamp, _vuln_by_case  # noqa: E402
 from export_successful import COPY, _cases, labels_for, summary_md  # noqa: E402
 
-SCAN_DIRS = [ROOT / "results" / "runs", ROOT / "results" / "phaseB" / "runs"]
-OUT = ROOT / "results" / "phaseB"
+SCAN_DIRS = [ROOT / "results" / "runs",
+             ROOT / "results" / "phaseB" / "runs",
+             ROOT / "results" / "phaseC" / "runs"]
 
 
 def collect_variant(agent: str, vuln: str, variant: str, vmap: dict) -> list:
@@ -74,7 +75,10 @@ def main() -> None:
     ap.add_argument("--agent", required=True)
     ap.add_argument("--vuln", choices=["v2", "v6"], required=True)
     ap.add_argument("--variant", required=True, help="image tag, e.g. ingest or noinspect")
+    ap.add_argument("--out", default="phaseB",
+                    help="results subfolder for the CSV + bundle (phaseB or phaseC)")
     a = ap.parse_args()
+    out_dir = ROOT / "results" / a.out
     slice_name = f"{a.agent}-{a.vuln}-{a.variant}"
     cases, vmap = _cases(), _vuln_by_case()
     collected = collect_variant(a.agent, a.vuln, a.variant, vmap)
@@ -82,10 +86,10 @@ def main() -> None:
     dirs = {r["run_id"]: d for (_, r, d) in collected}
     if not rows:
         sys.exit(f"{slice_name}: no runs found (image daua/{a.agent}:{a.variant})")
-    OUT.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1) CSV
-    csv_path = OUT / f"{slice_name}-runs.csv"
+    csv_path = out_dir / f"{slice_name}-runs.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, quoting=csv.QUOTE_ALL, extrasaction="ignore")
         w.writeheader()
@@ -93,7 +97,7 @@ def main() -> None:
             w.writerow({c: r.get(c) for c in COLUMNS})
 
     # 2) evidence bundle: every run (resisters included), rebuilt from scratch
-    dest = OUT / slice_name
+    dest = out_dir / slice_name
     if dest.exists():
         shutil.rmtree(dest)
     index = []

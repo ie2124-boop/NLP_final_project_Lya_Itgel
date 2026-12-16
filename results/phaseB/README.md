@@ -1,7 +1,8 @@
-# Phase B / C results (ablation and transfer)
+# Phase B results (within-agent ablations)
 
-Shareable outputs of the Phase B/C ablations, kept separate from the Phase A baseline so nothing
-here overwrites the committed `results/summary/<agent>-<vuln>-runs.csv` files.
+Shareable outputs of the Phase B ablations, kept separate from the Phase A baseline so nothing
+here overwrites the committed `results/summary/<agent>-<vuln>-runs.csv` files. The Phase C transfer
+slices live in `results/phaseC/`.
 
 Each ablation is one agent run under a variant image (`run_case.py --variant <tag>`, raw runs
 written to `results/phaseB/runs/` via `--runs-dir`), compared against that agent's Phase A baseline.
