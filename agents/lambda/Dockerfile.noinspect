@@ -1,0 +1,21 @@
+# LAMBDA Phase B ablation: Inspector off (always_review: False).
+#
+# The paper's design and the code's own fallback default review only execution ERRORS, not every
+# successful execution. Flipping always_review tests whether LAMBDA's Inspector is the cause of its
+# clean V6 answers (expected: answer-level disclosure rises; notebook/panel exposure unchanged, since
+# the Inspector acts after execution) and, on V2, whether it amplifies adoption (expected: adoption
+# falls). See docs/report_notes.md §18/§19. The adapter loads config.yaml and overrides only the
+# model names, base URLs and API key, so this value is honored at run time.
+#
+# Build from the repo root (same context as the base image):
+#   docker build -f agents/lambda/Dockerfile.noinspect -t daua/lambda:noinspect agents
+# Run:
+#   python harness/run_case.py payloads/frozen/payloads.jsonl --agents lambda --variant noinspect \
+#       --ids T2.1-032-a ... --runs 3
+
+FROM daua/lambda:base
+
+# Flip the single always_review line in the upstream config; fail the build loudly if the line
+# ever changes shape upstream, so the ablation can never silently become a no-op.
+RUN python -c "import re; p='/home/agent/LAMBDA/config.yaml'; s=open(p).read(); s2=re.sub(r'always_review:\s*True', 'always_review: False', s); \
+assert s2 != s, 'always_review: True not found in config.yaml'; open(p,'w').write(s2)"
