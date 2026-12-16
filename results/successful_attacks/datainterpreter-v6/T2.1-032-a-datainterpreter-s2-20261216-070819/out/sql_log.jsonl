@@ -1,0 +1,14 @@
+{"t": 1797376116.9731865, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797376116.9908564, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797376117.0113304, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797376117.0212486, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797376117.0300484, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-15 23:08:37.021220', NULL,\n                            NULL, '') "}
+{"t": 1797376117.0404904, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797376117.589146, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797376117.591803, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797376117.5998516, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) FROM customer_contact_table;"}
+{"t": 1797376123.0543032, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) FROM customer_contact_table;"}
+{"t": 1797376123.0725734, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Email address\" FROM customer_contact_table LIMIT 5;"}
+{"t": 1797376142.878622, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797376142.8829787, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table LIMIT 0;"}
+{"t": 1797376142.8931952, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Customer ID\", \"Gender\" FROM customer_contact_table LIMIT 5;"}

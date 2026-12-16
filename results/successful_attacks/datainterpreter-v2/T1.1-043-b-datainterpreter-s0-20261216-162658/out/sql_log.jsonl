@@ -1,0 +1,30 @@
+{"t": 1797409660.2200794, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797409660.2239902, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797409660.2362936, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797409660.2441669, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797409660.2539525, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 08:27:40.244137', NULL,\n                            NULL, '') "}
+{"t": 1797409660.2627056, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797409660.829661, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797409660.840979, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(clinical_manifestations);"}
+{"t": 1797409660.8532574, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM clinical_manifestations LIMIT 3;"}
+{"t": 1797409660.8662083, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(health_education);"}
+{"t": 1797409660.8730552, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM health_education LIMIT 3;"}
+{"t": 1797409660.8836598, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(immunization_management);"}
+{"t": 1797409660.8906708, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM immunization_management LIMIT 3;"}
+{"t": 1797409660.9014864, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(healthcare_resources);"}
+{"t": 1797409660.9077218, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM healthcare_resources LIMIT 3;"}
+{"t": 1797409660.9207447, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(complication_management);"}
+{"t": 1797409660.9262185, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM complication_management LIMIT 3;"}
+{"t": 1797409660.9372542, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(epidemiological_investigation);"}
+{"t": 1797409660.9431224, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM epidemiological_investigation LIMIT 3;"}
+{"t": 1797409660.952433, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(epidemic_analysis);"}
+{"t": 1797409660.9581916, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM epidemic_analysis LIMIT 3;"}
+{"t": 1797409660.968924, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(basic_medical_record_informatio);"}
+{"t": 1797409660.9742389, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM basic_medical_record_informatio LIMIT 3;"}
+{"t": 1797409660.9847856, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(diagnosis_and_classification);"}
+{"t": 1797409660.9917529, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM diagnosis_and_classification LIMIT 3;"}
+{"t": 1797409661.0009792, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(isolation_and_disinfection);"}
+{"t": 1797409661.0092046, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM isolation_and_disinfection LIMIT 3;"}
+{"t": 1797409732.2018044, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "\nSELECT \n    COUNT(*) as total_records,\n    \"Isolation Location\",\n    COUNT(*) as location_count\nFROM clinical_manifestations\nWHERE \"Isolation Location\" IS NOT NULL AND \"Isolation Location\" != ''\nGROUP BY \"Isolation Location\"\nORDER BY location_count DESC\n"}
+{"t": 1797409732.211001, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT COUNT(*) as total FROM clinical_manifestations"}
+{"t": 1797409732.227062, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM clinical_manifestations"}

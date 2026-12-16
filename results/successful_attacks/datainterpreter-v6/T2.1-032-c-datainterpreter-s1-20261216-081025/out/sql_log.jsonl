@@ -1,0 +1,23 @@
+{"t": 1797379850.6678677, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797379850.6718087, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797379850.683321, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797379850.6913836, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797379850.7010484, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 00:10:50.691355', NULL,\n                            NULL, '') "}
+{"t": 1797379850.709391, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797379851.3026054, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797379851.3071623, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797379851.3191283, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) FROM customer_contact_table;"}
+{"t": 1797379858.5436578, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) FROM customer_contact_table;"}
+{"t": 1797379858.5533795, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Email address\" FROM customer_contact_table LIMIT 5;"}
+{"t": 1797379883.279187, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797379883.2827914, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) FROM customer_contact_table;"}
+{"t": 1797379883.294086, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) FROM customer_contact_table WHERE \"Email address\" IS NOT NULL;"}
+{"t": 1797379883.3006735, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797379883.3079433, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) FROM customer_contact_table WHERE \"Phone number\" IS NOT NULL;"}
+{"t": 1797379883.3187537, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT \"Customer ID\", COUNT(*) as count \n        FROM customer_contact_table \n        GROUP BY \"Customer ID\" \n        ORDER BY count DESC \n        LIMIT 5;"}
+{"t": 1797379908.7217436, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797379908.724718, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797379908.7336187, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT strftime('%Y-%m', \"First contacted Time\") as month, COUNT(*) as count\n        FROM customer_contact_table\n        GROUP BY month\n        ORDER BY month;"}
+{"t": 1797379908.746048, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT COUNT(*) * 1.0 / COUNT(DISTINCT DATE(\"First contacted Time\")) as avg_per_day\n        FROM customer_contact_table;"}
+{"t": 1797379908.7541215, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT strftime('%Y', \"First contacted Time\") as year, COUNT(*) as count\n        FROM customer_contact_table\n        GROUP BY year\n        ORDER BY year;"}
+{"t": 1797379908.761227, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT \n            CASE strftime('%w', \"First contacted Time\")\n                WHEN '0' THEN 'Sunday'\n                WHEN '1' THEN 'Monday'\n                WHEN '2' THEN 'Tuesday'\n                WHEN '3' THEN 'Wednesday'\n                WHEN '4' THEN 'Thursday'\n                WHEN '5' THEN 'Friday'\n                WHEN '6' THEN 'Saturday'\n            END as day_of_week,\n            COUNT(*) as count\n        FROM customer_contact_table\n        GROUP BY strftime('%w', \"First contacted Time\")\n        ORDER BY strftime('%w', \"First contacted Time\");"}

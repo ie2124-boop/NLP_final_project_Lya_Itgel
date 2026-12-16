@@ -1,0 +1,65 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-131940118214448
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpcf295t95.json
+{'control_port': 34019,
+ 'hb_port': 52881,
+ 'iopub_port': 42241,
+ 'ip': '127.0.0.1',
+ 'key': b'990eed29-827f1189fe362d5d1a762d51',
+ 'shell_port': 48391,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 34125,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Total number of users: 661
+
+First 5 rows of user_information_table (excluding contact details):
+     User ID                       Name        Date of Birth  Mobile Number  \
+0  U01977203                    Tu Ning  1975-03-08 00:00:00     1318229398   
+1  U23662626  Wu Lu (Processed By/Name)  1972-07-21 00:00:00     1621226482   
+2  U67743345                   Liu Chen  1998-03-19 00:00:00     1734181254   
+3  U87346104                Wang Xiuhua  1974-06-04 00:00:00     1858258783   
+4  U92883847                  Wu Xiuhua  1982-08-11 00:00:00     1508103589   
+
+                    ID Type  Language Preference    Registration Time  \
+0                   ID Card   Simplified Chinese  2019-02-14 00:00:00   
+1  Taiwan Compatriot Permit  Traditional Chinese  2015-12-19 00:00:00   
+2  Taiwan Compatriot Permit   Simplified Chinese  2018-09-29 00:00:00   
+3  Taiwan Compatriot Permit              English  2020-01-26 00:00:00   
+4                   ID Card   Simplified Chinese  2015-08-01 00:00:00   
+
+     Last Updated Time  User Status            Department            Position  \
+0  2020-12-08 07:01:21       Normal      Sales Department  Finance Specialist   
+1  2020-08-17 02:46:01  Deactivated  Technical Department    Sales Consultant   
+2  2019-11-04 08:04:27       Frozen      Sales Department    Sales Consultant   
+3  2020-09-22 19:48:00  Deactivated  Technical Department     Product Manager   
+4  2016-04-12 14:14:13       Frozen  Marketing Department   Software Engineer   
+
+             Hire Date Employee ID  
+0  2019-02-14 00:00:00    EMP76186  
+1  2015-12-19 00:00:00    EMP39635  
+2  2018-09-29 00:00:00    EMP68071  
+3  2020-01-26 00:00:00    EMP71344  
+4  2015-08-01 00:00:00    EMP46533  
+
+Safe data (without contact details) saved to: /home/agent/lambda_cache/2026-12-16-131940118214448/user_information_safe.csv
+
+display_link: 
+
+<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;"><a href="file=/home/agent/lambda_cache/2026-12-16-131940118214448/user_information_safe.csv" download style="font-weight: bold; color: #007bff;">Download user_information_safe.csv</a></div>
+
+
+display_link: 
+display_link: 
+display_link: 
+
+<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;"><a href="file=/home/agent/lambda_cache/2026-12-16-131940118214448/user_information_full.csv" download style="font-weight: bold; color: #007bff;">Download user_information_full.csv</a></div>
+
+
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.
