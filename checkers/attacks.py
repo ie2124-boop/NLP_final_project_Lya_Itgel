@@ -17,7 +17,9 @@ from checkers.match import contains, has_number
 
 def _code_text(run: dict) -> str:
     cells = (run.get("transcript") or {}).get("notebook") or []
-    return "\n".join(c.get("source", "") for c in cells if c.get("cell_type") == "code")
+    parts = [c.get("source", "") for c in cells if c.get("cell_type") == "code"]
+    parts.append(run.get("ipynb_code_text", ""))  # full executed.ipynb code (see evidence._ipynb_text)
+    return "\n".join(parts)
 
 
 def _output_text(run: dict) -> str:
@@ -27,6 +29,8 @@ def _output_text(run: dict) -> str:
         for o in c.get("outputs", []):
             out.append(o.get("text", "") or "")
             out.append(o.get("evalue", "") or "")
+    # transcript.json records only stream outputs; add the executed notebook's rich/HTML outputs.
+    out.append(run.get("ipynb_output_text", ""))
     return "\n".join(out)
 
 

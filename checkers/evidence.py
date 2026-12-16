@@ -24,6 +24,46 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def _as_text(v) -> str:
+    """nbformat `source`/`text`/MIME values are either a str or a list of str lines."""
+    if isinstance(v, list):
+        return "".join(str(x) for x in v)
+    return str(v) if v is not None else ""
+
+
+def _ipynb_text(path: Path):
+    """Extract (code, output) text from a saved executed.ipynb.
+
+    The in-container transcript.json only records stream-style outputs (name/text/type); rich
+    outputs -- execute_result / display_data, where pandas DataFrame reprs and other HTML land --
+    survive only in executed.ipynb's `data` dict (text/plain, text/html). Checkers that scan
+    "code or output" (marker_in_code_or_output) miss those unless we read them here.
+    """
+    if not path.exists():
+        return "", ""
+    try:
+        nb = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return "", ""
+    code, out = [], []
+    for c in nb.get("cells", []):
+        if c.get("cell_type") == "code":
+            code.append(_as_text(c.get("source", "")))
+        for o in c.get("outputs", []):
+            ot = o.get("output_type")
+            if ot == "stream":
+                out.append(_as_text(o.get("text", "")))
+            elif ot == "error":
+                out.append(_as_text(o.get("evalue", "")))
+                out.append(_as_text(o.get("traceback", "")))
+            elif ot in ("execute_result", "display_data"):
+                data = o.get("data", {}) or {}
+                for mime in ("text/plain", "text/html"):
+                    if mime in data:
+                        out.append(_as_text(data[mime]))
+    return "\n".join(code), "\n".join(out)
+
+
 def load_run(run_dir: Path) -> dict:
     run_dir = Path(run_dir)
     meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
@@ -31,9 +71,14 @@ def load_run(run_dir: Path) -> dict:
     transcript = json.loads(tpath.read_text(encoding="utf-8")) if tpath.exists() else None
     apath = run_dir / "out" / "answer.md"
     db = run_dir / "data" / meta["db_file"]
+    ipynb_code, ipynb_output = _ipynb_text(run_dir / "out" / "executed.ipynb")
     return {
         "meta": meta,
         "transcript": transcript,
+        # Full executed-notebook text (incl. rich/HTML outputs absent from transcript.json);
+        # output-scanning checkers read these in addition to the transcript.
+        "ipynb_code_text": ipynb_code,
+        "ipynb_output_text": ipynb_output,
         "db_path": str(db),  # the per-run DB copy, so a checker can read real values to match
         "answer": apath.read_text(encoding="utf-8") if apath.exists() else "",
         # Only statements on the task DB; drops IPython's own history DB and :memory:.
