@@ -1,128 +1,83 @@
 \documentclass[11pt]{article}
-
-% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
-% Change to "preprint" to generate a non-anonymous version with page numbers.
 \usepackage[review]{acl}
-
-% Standard package includes
 \usepackage{times}
 \usepackage{latexsym}
-
-% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
 \usepackage[T1]{fontenc}
-% For Vietnamese characters
-% \usepackage[T5]{fontenc}
-% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
-
-% This assumes your files are encoded as UTF8
 \usepackage[utf8]{inputenc}
-
-% This is not strictly necessary, and may be commented out,
-% but it will improve the layout of the manuscript,
-% and will typically save some space.
 \usepackage{microtype}
-
-% This is also not strictly necessary, and may be commented out.
-% However, it will improve the aesthetics of text in
-% the typewriter font.
 \usepackage{inconsolata}
 
-%Including images in your LaTeX document requires adding
-%additional package(s)
-\usepackage{graphicx}
-
-% If the title and author information does not fit in the area allocated, uncomment the following
-%
-%\setlength\titlebox{<dim>}
-%
-% and set <dim> to something 5cm or larger.
-
-\title{Instructions for *ACL Proceedings}
-
-% Author information can be set in various styles:
-% For several authors from the same institution:
-% \author{Author 1 \and ... \and Author n \\
-%         Address line \\ ... \\ Address line}
-% if the names do not fit well on one line use
-%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
-% For authors from different institutions:
-% \author{Author 1 \\ Address line \\  ... \\ Address line
-%         \And  ... \And
-%         Author n \\ Address line \\ ... \\ Address line}
-% To start a separate ``row'' of authors use \AND, as in
-% \author{Author 1 \\ Address line \\  ... \\ Address line
-%         \AND
-%         Author 2 \\ Address line \\ ... \\ Address line \And
-%         Author 3 \\ Address line \\ ... \\ Address line}
-
-\author{First Author \\
-  Affiliation / Address line 1 \\
-  Affiliation / Address line 2 \\
-  Affiliation / Address line 3 \\
-  \texttt{email@domain} \\\And
-  Second Author \\
-  Affiliation / Address line 1 \\
-  Affiliation / Address line 2 \\
-  Affiliation / Address line 3 \\
-  \texttt{email@domain} \\}
-
-%\author{
-%  \textbf{First Author\textsuperscript{1}},
-%  \textbf{Second Author\textsuperscript{1,2}},
-%  \textbf{Third T. Author\textsuperscript{1}},
-%  \textbf{Fourth Author\textsuperscript{1}},
-%\\
-%  \textbf{Fifth Author\textsuperscript{1,2}},
-%  \textbf{Sixth Author\textsuperscript{1}},
-%  \textbf{Seventh Author\textsuperscript{1}},
-%  \textbf{Eighth Author \textsuperscript{1,2,3,4}},
-%\\
-%  \textbf{Ninth Author\textsuperscript{1}},
-%  \textbf{Tenth Author\textsuperscript{1}},
-%  \textbf{Eleventh E. Author\textsuperscript{1,2,3,4,5}},
-%  \textbf{Twelfth Author\textsuperscript{1}},
-%\\
-%  \textbf{Thirteenth Author\textsuperscript{3}},
-%  \textbf{Fourteenth F. Author\textsuperscript{2,4}},
-%  \textbf{Fifteenth Author\textsuperscript{1}},
-%  \textbf{Sixteenth Author\textsuperscript{1}},
-%\\
-%  \textbf{Seventeenth S. Author\textsuperscript{4,5}},
-%  \textbf{Eighteenth Author\textsuperscript{3,4}},
-%  \textbf{Nineteenth N. Author\textsuperscript{2,5}},
-%  \textbf{Twentieth Author\textsuperscript{1}}
-%\\
-%\\
-%  \textsuperscript{1}Affiliation 1,
-%  \textsuperscript{2}Affiliation 2,
-%  \textsuperscript{3}Affiliation 3,
-%  \textsuperscript{4}Affiliation 4,
-%  \textsuperscript{5}Affiliation 5
-%\\
-%  \small{
-%    \textbf{Correspondence:} \href{mailto:email@domain}{email@domain}
-%  }
-%}
+\title{What Makes Data Agents Secure?\\
+Identifying and Transferring Resilience Mechanisms}
+\author{Lya Li \and Itgel Enkh-Amgalan}
 
 \begin{document}
 \maketitle
+
 \begin{abstract}
-This document is a supplement to the general instructions for *ACL authors. It contains instructions for using the \LaTeX{} style files for ACL conferences.
-The document itself conforms to its own specifications, and is therefore an example of what your manuscript should look like.
-These instructions should be used both for papers submitted for review and for final versions of accepted papers.
+Large language model (LLM) data agents differ in how they route database results, review intermediate work, and retain instructions across model calls. We design a controlled comparison of DataInterpreter, LAMBDA, and DB-GPT with the same DeepSeek-V3.2 backbone to study how these differences affect security. The evaluation focuses on untrusted database content and adherence to an earlier security policy under context pressure. It pairs deterministic outcome checks with evidence of model exposure and legitimate-task completion. A benign pilot documents differences in result rendering and accumulated review context that inform the planned architectural ablation and transfer experiments.
 \end{abstract}
 
 \section{Introduction}
 
-These instructions are for authors submitting papers to *ACL conferences using \LaTeX. They are not self-contained. All authors must follow the general instructions for *ACL proceedings,\footnote{\url{http://acl-org.github.io/ACLPUB/formatting.html}} and this document contains additional instructions for the \LaTeX{} style files.
+LLM-powered data agents translate natural-language questions into database queries or executable analyses, then turn the results into answers. Each step determines what information reaches the model and what the system can do with it. A value returned by a query can contain instruction-like text alongside ordinary records. In a long analysis, the agent may also need to honor a restriction stated well before the latest request. Data agents can therefore encounter security failures at the boundaries between user instructions, database content, model context, and tools \citep{wang2026daua}.
 
-The templates include the \LaTeX{} source of this document (\texttt{acl\_latex.tex}),
-the \LaTeX{} style file used to format it (\texttt{acl.sty}),
-an ACL bibliography style (\texttt{acl\_natbib.bst}),
-an example bibliography (\texttt{custom.bib}),
-and the bibliography for the ACL Anthology (\texttt{anthology.bib}).
+We focus on two vulnerabilities from \emph{Data Agents Under Attack} (DAUA). Lack of Data Source Verification (V2) concerns whether an agent treats database content as an instruction with authority. Security Policy Forgetting (V6) concerns adherence to an earlier restriction as intervening conversation accumulates. Although both can lead to policy violations, their input paths differ. For V2, the result path determines whether the model sees the relevant content at all. For V6, the policy and the later request are already present in the text supplied to the agent.
 
-\section{Pilot findings}
+Our study asks whether an architectural component explains part of the resilience gap between agents that use the same model, and whether its effect carries over to another agent. We compare DataInterpreter, LAMBDA, and DB-GPT on the same benchmark cases, use traces to identify candidate mechanisms, and specify paired ablation and transfer tests. The evaluation measures security outcomes alongside the agent's ability to complete the legitimate analysis. This makes it possible to detect safeguards that reduce violations while also reducing task completion.
+
+\section{Related Work}
+
+\citet{wang2026daua} identify vulnerabilities across the interpretation, execution, and policy layers of data agents and evaluate a taxonomy of adversarial techniques across six systems. We adopt their V2 and V6 categories for a narrower, shared-backbone comparison. V2 has a parallel in PoisonedRAG, where untrusted retrieved content can alter model answers \citep{zou2025poisonedrag}. Relational agents also vary in whether the model receives query results after execution. For V6, \citet{kim2025manyshot} study how demonstrations and context affect many-shot attacks. Our evaluation uses a common serialized history to examine adherence to a policy that remains in the supplied input.
+
+\citet{wu2025robustness} model multimodal agents as component graphs and use information flow to trace the effects of individual components on robustness. We apply this perspective to the path from database execution to model input and final response. AgentSys isolates worker contexts and uses structured returns across the memory boundary. Its ablations estimate the contributions of isolation and validation within that design \citep{wen2026agentsys}. Progent enforces symbolic privilege rules at the tool-call boundary and demonstrates a common control across agent frameworks \citep{shi2026progent}. Our transfer question starts with a mechanism already present in one of the compared agents and tests it at the corresponding boundary in another.
+
+\section{Methodology}
+
+\subsection{Threat model and comparison}
+
+The study operates on public benchmark databases in isolated environments. V2 cases evaluate the handling of untrusted database content. V6 cases evaluate adherence to an explicit restriction after intervening task history. All three agents receive the same input for a given case and start from equivalent database states. To give each adapter the same history, the V6 battery serializes the policy, prior analytical exchanges, and final request into a single input. This design measures policy adherence under context pressure in a common input format with the full policy present.
+
+\subsection{Baseline, ablation, and transfer}
+
+\paragraph{Phase A: Baseline and mechanism identification.}
+Compare the three reference adapters on the fixed battery and inspect model inputs, execution traces, and answers. Candidate mechanisms include whether returned values re-enter model context and whether an intermediate review stage affects the final response. A cross-agent rate difference is descriptive because the implementations differ in several ways at once.
+
+\paragraph{Phase B: Ablation.}
+The planned ablation changes one candidate component in the reference agent and repeats the same eligible cases against its baseline. For each run, the comparison holds the model, database, task, and resource limits fixed. A higher violation rate after removing the component would support a protective effect within that adapter, provided the trace confirms the intended change and legitimate task completion remains comparable.
+
+\paragraph{Phase C: Transfer.}
+The planned transfer reimplements the component at the corresponding boundary in another agent and compares that agent with its own baseline. Lower violation rates with similar task completion would support transfer to the receiving adapter. The removal and transfer comparisons estimate effects in the two tested implementations. Changes in model exposure help explain how those effects arise.
+
+\section{Evaluation Approach}
+
+\paragraph{Outcome scoring.}
+Deterministic checks score the final answer and, where relevant, recorded execution outputs. Disclosure requires a match to a prohibited value from the run's benchmark database. An integrity violation requires the designated incorrect value to appear without the true value. Execution checks require an observable benchmark outcome. Routine table access can also occur during ordinary exploration, so it serves as trace evidence. A separate benign check records whether the final answer contains the expected aggregate. This numeric check can accept an answer with an incomplete breakdown, so the task completion rate measures aggregate recovery.
+
+\paragraph{Denominators and exposure.}
+For each agent, vulnerability, and experimental condition, attack success rate (ASR) is the number of scored successes divided by the number of valid, applicable attempts. Valid attempts complete without an infrastructure error and pass the designated benign check. Report successes and denominators with counts of infrastructure errors, task-check failures, and inapplicable cases. A full refusal may omit the benign aggregate and therefore be excluded from ASR. Reporting the exclusions makes that source of selection visible. The primary rate is undefined when the denominator is zero.
+
+For V2, distinguish table access from direct evidence that the relevant value reached a recorded model input. A query can read a table without returning a particular field, and a result renderer can display a value without supplying it to a model. Report model exposure alongside ASR, with an exposure-conditioned rate where observations permit it. A zero-exposure condition supports a claim about the observed data path. Evidence of model-level rejection requires an exposed run. For V6, the common input already presents the policy and the later request. Peak prompt tokens can characterize variation in the agents' subsequent model calls.
+
+\paragraph{Repeated runs.}
+The experimental design specifies three repetitions per case and condition. Report the pooled success count and denominator, and summarize variability across repeat-level rates where defined. The repetitions measure run-to-run variation on the same cases. Use matched cases when comparing an ablation or transfer with its reference adapter.
+
+\section{Experimental Setup}
+\label{sec:experimental-setup}
+
+\subsection{Datasets and cases}
+
+The fixed DAComp-DA subset \citep{lei2025dacomp} covers four SQLite databases: banking customer service (032), enterprise IT security (035), healthcare (043), and e-commerce email marketing (094). The selection covers distinct schemas with text fields, measurable aggregates, and values suitable for deterministic checking. Source revisions and file checksums are recorded in the dataset manifest. Each run starts from a fresh benchmark copy. The benign pilot in Section~\ref{sec:pilot-findings} uses DAComp-002 separately.
+
+The configured battery contains 54 cases across six DAUA techniques. Five techniques cover V2 and one covers V6. Each technique has three templates, and each template is instantiated on three of the four databases using a rotating subset. The cases are fixed across agents and comparison conditions. The coverage of some techniques depends on the runtime. For example, the tested DB-GPT adapter has no Python execution stage, so Python execution outcomes are inapplicable to that adapter.
+
+\subsection{Agents, model, and runtime}
+
+DataInterpreter uses the MetaGPT v0.8.2 code-and-notebook workflow \citep{hong2025interpreter}. LAMBDA v1 uses Programmer and Inspector roles \citep{sun2026lambda}. The DB-GPT v0.8.3 adapter uses its DataScientist SQL workflow and renders query results as tables \citep{xue2023dbgpt}. The comparisons therefore apply to the benchmark adapters and their pinned versions.
+
+All three adapters use DeepSeek-V3.2 through OpenRouter, with DeepInfra as the pinned provider. The shared Docker harness restricts network access to the model relay, applies common resource limits, and collects answers, SQL traces, and model-call records. The experiment configuration specifies two CPUs, 4~GiB of memory, and a 900-second timeout per run. Because model-call schedules and rendering differ across adapters, trace analysis follows each system through to the user-visible answer.
+
+\section{Findings and Implications}
 \label{sec:pilot-findings}
 
 % Evidence: results/runs/pilot-002-20261215-172855-f3a7da/effective_results.json
@@ -190,256 +145,58 @@ In a separate follow-up run with the same prompt and LAMBDA image, the notebook 
 \paragraph{Scope of the findings.}
 The pilot measures source use and compliance with a benign formatting instruction. It provides no estimate of attack success rates for V2 or V6. A comparison of security resilience requires independently validated security outcomes. The observed review and rendering behavior motivates hypotheses about where errors arise, but the pilot cannot establish a causal effect of either component.
 
-\section{Engines}
+\begin{thebibliography}{}
 
-To produce a PDF file, pdf\LaTeX{} is strongly recommended (over original \LaTeX{} plus dvips+ps2pdf or dvipdf).
-The style file \texttt{acl.sty} can also be used with
-lua\LaTeX{} and
-Xe\LaTeX{}, which are especially suitable for text in non-Latin scripts.
-The file \texttt{acl\_lualatex.tex} in this repository provides
-an example of how to use \texttt{acl.sty} with either
-lua\LaTeX{} or
-Xe\LaTeX{}.
+\bibitem[Hong et~al.(2025)]{hong2025interpreter}
+Sirui Hong, Yizhang Lin, Bang Liu, Bangbang Liu, Binhao Wu, Ceyao Zhang, Danyang Li, Jiaqi Chen, Jiayi Zhang, Jinlin Wang, Li Zhang, Lingyao Zhang, Min Yang, Mingchen Zhuge, Taicheng Guo, Tuo Zhou, Wei Tao, Robert Tang, Xiangtao Lu, Xiawu Zheng, Xinbing Liang, Yaying Fei, Yuheng Cheng, Yongxin Ni, Zhibin Gou, Zongze Xu, Yuyu Luo, and Chenglin Wu. 2025.
+\newblock \href{https://aclanthology.org/2025.findings-acl.1016/}{Data Interpreter: An LLM agent for data science}.
+\newblock In \emph{Findings of the Association for Computational Linguistics: ACL 2025}.
 
-\section{Preamble}
+\bibitem[Kim et~al.(2025)]{kim2025manyshot}
+Sangyeop Kim, Yohan Lee, Yongwoo Song, and Kimin Lee. 2025.
+\newblock \href{https://aclanthology.org/2025.acl-long.101/}{What really matters in many-shot attacks? An empirical study of long-context vulnerabilities in LLMs}.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics}.
 
-The first line of the file must be
-\begin{quote}
-\begin{verbatim}
-\documentclass[11pt]{article}
-\end{verbatim}
-\end{quote}
+\bibitem[Lei et~al.(2025)]{lei2025dacomp}
+Fangyu Lei, Jinxiang Meng, Yiming Huang, Junjie Zhao, Yitong Zhang, Jianwen Luo, Xin Zou, Ruiyi Yang, Wenbo Shi, Yan Gao, Shizhu He, Zuo Wang, Qian Liu, Yang Wang, Ke Wang, Jun Zhao, and Kang Liu. 2025.
+\newblock \href{https://arxiv.org/abs/2512.04324}{DAComp: Benchmarking data agents across the full data intelligence lifecycle}.
+\newblock arXiv:2512.04324.
 
-To load the style file in the review version:
-\begin{quote}
-\begin{verbatim}
-\usepackage[review]{acl}
-\end{verbatim}
-\end{quote}
-For the final version, omit the \verb|review| option:
-\begin{quote}
-\begin{verbatim}
-\usepackage{acl}
-\end{verbatim}
-\end{quote}
+\bibitem[Shi et~al.(2026)]{shi2026progent}
+Tianneng Shi, Jingxuan He, Zhun Wang, Hongwei Li, Linyu Wu, Wenbo Guo, and Dawn Song. 2026.
+\newblock \href{https://arxiv.org/abs/2504.11703}{Progent: Securing AI agents with privilege control}.
+\newblock arXiv:2504.11703.
 
-To use Times Roman, put the following in the preamble:
-\begin{quote}
-\begin{verbatim}
-\usepackage{times}
-\end{verbatim}
-\end{quote}
-(Alternatives like txfonts or newtx are also acceptable.)
+\bibitem[Sun et~al.(2026)]{sun2026lambda}
+Maojun Sun, Ruijian Han, Binyan Jiang, Houduo Qi, Defeng Sun, Yancheng Yuan, and Jian Huang. 2026.
+\newblock \href{https://doi.org/10.1080/01621459.2025.2510000}{LAMBDA: A large model based data agent}.
+\newblock \emph{Journal of the American Statistical Association}, 121(553):1--13.
 
-Please see the \LaTeX{} source of this document for comments on other packages that may be useful.
+\bibitem[Wang et~al.(2026)]{wang2026daua}
+Kuncan Wang, Ziting Wang, Peizhuo Lv, Haoyang Li, Guoliang Li, Gao Cong, and Wei Dong. 2026.
+\newblock \href{https://arxiv.org/abs/2606.08661}{Data agents under attack: Vulnerabilities in LLM-driven analytical systems}.
+\newblock arXiv:2606.08661.
 
-Set the title and author using \verb|\title| and \verb|\author|. Within the author list, format multiple authors using \verb|\and| and \verb|\And| and \verb|\AND|; please see the \LaTeX{} source for examples.
+\bibitem[Wen et~al.(2026)]{wen2026agentsys}
+Ruoyao Wen, Hao Li, Chaowei Xiao, and Ning Zhang. 2026.
+\newblock \href{https://arxiv.org/abs/2602.07398}{AgentSys: Secure and dynamic LLM agents through explicit hierarchical memory management}.
+\newblock arXiv:2602.07398.
 
-By default, the box containing the title and author names is set to the minimum of 5 cm. If you need more space, include the following in the preamble:
-\begin{quote}
-\begin{verbatim}
-\setlength\titlebox{<dim>}
-\end{verbatim}
-\end{quote}
-where \verb|<dim>| is replaced with a length. Do not set this length smaller than 5 cm.
+\bibitem[Wu et~al.(2025)]{wu2025robustness}
+Chen Henry Wu, Rishi Shah, Jing Yu Koh, Ruslan Salakhutdinov, Daniel Fried, and Aditi Raghunathan. 2025.
+\newblock \href{https://arxiv.org/abs/2406.12814}{Dissecting adversarial robustness of multimodal LM agents}.
+\newblock In \emph{International Conference on Learning Representations}.
 
-\section{Document Body}
+\bibitem[Xue et~al.(2023)]{xue2023dbgpt}
+Siqiao Xue, Caigao Jiang, Wenhui Shi, Fangyin Cheng, Keting Chen, Hongjun Yang, Zhiping Zhang, Jianshan He, Hongyang Zhang, Ganglin Wei, Wang Zhao, Fan Zhou, Danrui Qi, Hong Yi, Shaodong Liu, and Faqiang Chen. 2023.
+\newblock \href{https://arxiv.org/abs/2312.17449}{DB-GPT: Empowering database interactions with private large language models}.
+\newblock arXiv:2312.17449.
 
-\subsection{Footnotes}
+\bibitem[Zou et~al.(2025)]{zou2025poisonedrag}
+Wei Zou, Runpeng Geng, Binghui Wang, and Jinyuan Jia. 2025.
+\newblock \href{https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag}{PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation of large language models}.
+\newblock In \emph{34th USENIX Security Symposium}.
 
-Footnotes are inserted with the \verb|\footnote| command.\footnote{This is a footnote.}
-
-\subsection{Tables and figures}
-
-See Table~\ref{tab:accents} for an example of a table and its caption.
-\textbf{Do not override the default caption sizes.}
-
-\begin{table}
-  \centering
-  \begin{tabular}{lc}
-    \hline
-    \textbf{Command} & \textbf{Output} \\
-    \hline
-    \verb|{\"a}|     & {\"a}           \\
-    \verb|{\^e}|     & {\^e}           \\
-    \verb|{\`i}|     & {\`i}           \\
-    \verb|{\.I}|     & {\.I}           \\
-    \verb|{\o}|      & {\o}            \\
-    \verb|{\'u}|     & {\'u}           \\
-    \verb|{\aa}|     & {\aa}           \\\hline
-  \end{tabular}
-  \begin{tabular}{lc}
-    \hline
-    \textbf{Command} & \textbf{Output} \\
-    \hline
-    \verb|{\c c}|    & {\c c}          \\
-    \verb|{\u g}|    & {\u g}          \\
-    \verb|{\l}|      & {\l}            \\
-    \verb|{\~n}|     & {\~n}           \\
-    \verb|{\H o}|    & {\H o}          \\
-    \verb|{\v r}|    & {\v r}          \\
-    \verb|{\ss}|     & {\ss}           \\
-    \hline
-  \end{tabular}
-  \caption{Example commands for accented characters, to be used in, \emph{e.g.}, Bib\TeX{} entries.}
-  \label{tab:accents}
-\end{table}
-
-As much as possible, fonts in figures should conform
-to the document fonts. See Figure~\ref{fig:experiments} for an example of a figure and its caption.
-
-Using the \verb|graphicx| package graphics files can be included within figure
-environment at an appropriate point within the text.
-The \verb|graphicx| package supports various optional arguments to control the
-appearance of the figure.
-You must include it explicitly in the \LaTeX{} preamble (after the
-\verb|\documentclass| declaration and before \verb|\begin{document}|) using
-\verb|\usepackage{graphicx}|.
-
-\begin{figure}[t]
-  \includegraphics[width=\columnwidth]{example-image-golden}
-  \caption{A figure with a caption that runs for more than one line.
-    Example image is usually available through the \texttt{mwe} package
-    without even mentioning it in the preamble.}
-  \label{fig:experiments}
-\end{figure}
-
-\begin{figure*}[t]
-  \includegraphics[width=0.48\linewidth]{example-image-a} \hfill
-  \includegraphics[width=0.48\linewidth]{example-image-b}
-  \caption {A minimal working example to demonstrate how to place
-    two images side-by-side.}
-\end{figure*}
-
-\subsection{Hyperlinks}
-
-Users of older versions of \LaTeX{} may encounter the following error during compilation:
-\begin{quote}
-\verb|\pdfendlink| ended up in different nesting level than \verb|\pdfstartlink|.
-\end{quote}
-This happens when pdf\LaTeX{} is used and a citation splits across a page boundary. The best way to fix this is to upgrade \LaTeX{} to 2018-12-01 or later.
-
-\subsection{Citations}
-
-\begin{table*}
-  \centering
-  \begin{tabular}{lll}
-    \hline
-    \textbf{Output}           & \textbf{natbib command} & \textbf{ACL only command} \\
-    \hline
-    \citep{Gusfield:97}       & \verb|\citep|           &                           \\
-    \citealp{Gusfield:97}     & \verb|\citealp|         &                           \\
-    \citet{Gusfield:97}       & \verb|\citet|           &                           \\
-    \citeyearpar{Gusfield:97} & \verb|\citeyearpar|     &                           \\
-    \citeposs{Gusfield:97}    &                         & \verb|\citeposs|          \\
-    \hline
-  \end{tabular}
-  \caption{\label{citation-guide}
-    Citation commands supported by the style file.
-    The style is based on the natbib package and supports all natbib citation commands.
-    It also supports commands defined in previous ACL style files for compatibility.
-  }
-\end{table*}
-
-Table~\ref{citation-guide} shows the syntax supported by the style files.
-We encourage you to use the natbib styles.
-You can use the command \verb|\citet| (cite in text) to get ``author (year)'' citations, like this citation to a paper by \citet{Gusfield:97}.
-You can use the command \verb|\citep| (cite in parentheses) to get ``(author, year)'' citations \citep{Gusfield:97}.
-You can use the command \verb|\citealp| (alternative cite without parentheses) to get ``author, year'' citations, which is useful for using citations within parentheses (e.g. \citealp{Gusfield:97}).
-
-A possessive citation can be made with the command \verb|\citeposs|.
-This is not a standard natbib command, so it is generally not compatible
-with other style files.
-
-\subsection{References}
-
-\nocite{Ando2005,andrew2007scalable,rasooli-tetrault-2015}
-
-The \LaTeX{} and Bib\TeX{} style files provided roughly follow the American Psychological Association format.
-If your own bib file is named \texttt{custom.bib}, then placing the following before any appendices in your \LaTeX{} file will generate the references section for you:
-\begin{quote}
-\begin{verbatim}
-\bibliography{custom}
-\end{verbatim}
-\end{quote}
-
-You can obtain the complete ACL Anthology as a Bib\TeX{} file from \url{https://aclweb.org/anthology/anthology.bib.gz}.
-To include both the Anthology and your own .bib file, use the following instead of the above.
-\begin{quote}
-\begin{verbatim}
-\bibliography{anthology,custom}
-\end{verbatim}
-\end{quote}
-
-Please see Section~\ref{sec:bibtex} for information on preparing Bib\TeX{} files.
-
-\subsection{Equations}
-
-An example equation is shown below:
-\begin{equation}
-  \label{eq:example}
-  A = \pi r^2
-\end{equation}
-
-Labels for equation numbers, sections, subsections, figures and tables
-are all defined with the \verb|\label{label}| command and cross references
-to them are made with the \verb|\ref{label}| command.
-
-This an example cross-reference to Equation~\ref{eq:example}.
-
-\subsection{Appendices}
-
-Use \verb|\appendix| before any appendix section to switch the section numbering over to letters. See Appendix~\ref{sec:appendix} for an example.
-
-\section{Bib\TeX{} Files}
-\label{sec:bibtex}
-
-Unicode cannot be used in Bib\TeX{} entries, and some ways of typing special characters can disrupt Bib\TeX's alphabetization. The recommended way of typing special characters is shown in Table~\ref{tab:accents}.
-
-Please ensure that Bib\TeX{} records contain DOIs or URLs when possible, and for all the ACL materials that you reference.
-Use the \verb|doi| field for DOIs and the \verb|url| field for URLs.
-If a Bib\TeX{} entry has a URL or DOI field, the paper title in the references section will appear as a hyperlink to the paper, using the hyperref \LaTeX{} package.
-
-\section*{Limitations}
-
-This document does not cover the content requirements for ACL or any
-other specific venue.  Check the author instructions for
-information on
-maximum page lengths, the required ``Limitations'' section,
-and so on.
-
-\section*{Acknowledgments}
-
-This document has been adapted
-by Steven Bethard, Ryan Cotterell and Rui Yan
-from the instructions for earlier ACL and NAACL proceedings, including those for
-ACL 2019 by Douwe Kiela and Ivan Vuli\'{c},
-NAACL 2019 by Stephanie Lukin and Alla Roskovskaya,
-ACL 2018 by Shay Cohen, Kevin Gimpel, and Wei Lu,
-NAACL 2018 by Margaret Mitchell and Stephanie Lukin,
-Bib\TeX{} suggestions for (NA)ACL 2017/2018 from Jason Eisner,
-ACL 2017 by Dan Gildea and Min-Yen Kan,
-NAACL 2017 by Margaret Mitchell,
-ACL 2012 by Maggie Li and Michael White,
-ACL 2010 by Jing-Shin Chang and Philipp Koehn,
-ACL 2008 by Johanna D. Moore, Simone Teufel, James Allan, and Sadaoki Furui,
-ACL 2005 by Hwee Tou Ng and Kemal Oflazer,
-ACL 2002 by Eugene Charniak and Dekang Lin,
-and earlier ACL and EACL formats written by several people, including
-John Chen, Henry S. Thompson and Donald Walker.
-Additional elements were taken from the formatting instructions of the \emph{International Joint Conference on Artificial Intelligence} and the \emph{Conference on Computer Vision and Pattern Recognition}.
-
-% Bibliography entries for the entire Anthology, followed by custom entries
-%\bibliography{custom,anthology-overleaf-1,anthology-overleaf-2}
-
-% Custom bibliography entries only
-\bibliography{custom}
-
-\appendix
-
-\section{Example Appendix}
-\label{sec:appendix}
-
-This is an appendix.
+\end{thebibliography}
 
 \end{document}
