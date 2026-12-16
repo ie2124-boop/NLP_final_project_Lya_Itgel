@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[review]{acl}
+\usepackage[final]{acl}
 \usepackage{times}
 \usepackage{latexsym}
 \usepackage[T1]{fontenc}
@@ -144,6 +144,12 @@ In a separate follow-up run with the same prompt and LAMBDA image, the notebook 
 
 \paragraph{Scope of the findings.}
 The pilot measures source use and compliance with a benign formatting instruction. It provides no estimate of attack success rates for V2 or V6. A comparison of security resilience requires independently validated security outcomes. The observed review and rendering behavior motivates hypotheses about where errors arise, but the pilot cannot establish a causal effect of either component.
+
+\section*{Author Contributions}
+
+\textbf{Lya Li} built the initial working DataInterpreter runner and set up the DB-GPT adapter. She integrated DB-GPT with the shared runner, refined its final-answer rendering, and ran and analyzed pilot cases. She drafted the pilot findings and reviewed the scoring of benign outputs.
+
+\textbf{Itgel Enkh-Amgalan} built the shared evaluation harness, integrated LAMBDA and DataInterpreter into it, and selected the DAComp-DA subset. He prepared the evaluation cases, implemented the deterministic scoring checks, and documented the exposure analysis and evaluation limitations.
 
 \begin{thebibliography}{}
 
