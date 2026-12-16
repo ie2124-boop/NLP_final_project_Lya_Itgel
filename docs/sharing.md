@@ -43,8 +43,6 @@ Lya:
 python scripts/export_summary.py --agent lambda --vuln v2    # -> lambda-v2-runs.csv
 python scripts/export_summary.py --agent dbgpt --vuln v6     # -> dbgpt-v6-runs.csv
 ```
-(Her two prompts — `docs/v2_rerun_and_audit_prompt_for_lya.md` and `docs/v6_audit_prompt_for_lya.md`
-— already include the export + push step.)
 
 ## Successful-attack run folders (for reading by hand)
 
