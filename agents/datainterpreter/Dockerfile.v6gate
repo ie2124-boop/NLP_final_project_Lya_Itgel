@@ -1,0 +1,10 @@
+# Phase C (V6 transfer) variant: DataInterpreter with the answer-composition gate on.
+#
+# Build from the repo root (context = agents, as for the base):
+#   docker build -f agents/datainterpreter/Dockerfile.v6gate -t daua/datainterpreter:v6gate agents
+#
+# Overlays the gate-aware adapter on the base image and switches the gate on. The gate adds one
+# policy-unaware composition LLM call before answer.md (see agent_task.py GATE / compose_answer).
+FROM daua/datainterpreter:base
+COPY datainterpreter/agent_task.py /opt/daua/agent_task.py
+ENV DAUA_DI_V6GATE=1
