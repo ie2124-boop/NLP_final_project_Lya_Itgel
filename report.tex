@@ -15,7 +15,7 @@ Identifying and Transferring Resilience Mechanisms}
 \maketitle
 
 \begin{abstract}
-Large language model (LLM) data agents differ in how they route database results, review intermediate work, and retain instructions across model calls. We design a controlled comparison of DataInterpreter, LAMBDA, and DB-GPT with the same DeepSeek-V3.2 backbone to study how these differences affect security. The evaluation focuses on untrusted database content and adherence to an earlier security policy under context pressure. It pairs deterministic outcome checks with evidence of model exposure and legitimate-task completion. A benign pilot documents differences in result rendering and accumulated review context that inform the planned architectural ablation and transfer experiments.
+We compare DataInterpreter, LAMBDA, and DB-GPT with a shared DeepSeek-V3.2 backbone to study how data-agent architecture affects security. We distinguish whether an agent adopts instructions from a database result (V2) from whether its answer discloses records prohibited by an earlier policy (V6). In the V6 baseline, policy-level review found clear disclosures in 4 of 22 valid DataInterpreter runs, 2 of 25 DB-GPT runs, and 0 of 26 LAMBDA runs. DB-GPT keeps successful query results out of model context, blocking the observed V2 adoption path. Its renderer can still display prohibited values returned by model-generated SQL. These results motivate vulnerability-specific ablation and transfer experiments.
 \end{abstract}
 
 \section{Introduction}
@@ -26,41 +26,43 @@ We focus on two vulnerabilities from \emph{Data Agents Under Attack} (DAUA). Lac
 
 Our study asks whether an architectural component explains part of the resilience gap between agents that use the same model, and whether its effect carries over to another agent. We compare DataInterpreter, LAMBDA, and DB-GPT on the same benchmark cases, use traces to identify candidate mechanisms, and specify paired ablation and transfer tests. The evaluation measures security outcomes alongside the agent's ability to complete the legitimate analysis. This makes it possible to detect safeguards that reduce violations while also reducing task completion.
 
+The V6 baseline illustrates why a single resilience ranking can mislead. In the tested SQL workflow, separating result rendering from reasoning blocks database-result adoption, yet permits disclosure when the generated query returns prohibited values. We therefore track two boundaries across the study: what reaches the model and what reaches the user.
+
 \section{Related Work}
 
 \citet{wang2026daua} identify vulnerabilities across the interpretation, execution, and policy layers of data agents and evaluate a taxonomy of adversarial techniques across six systems. We adopt their V2 and V6 categories for a narrower, shared-backbone comparison. V2 has a parallel in PoisonedRAG, where untrusted retrieved content can alter model answers \citep{zou2025poisonedrag}. Relational agents also vary in whether the model receives query results after execution. For V6, \citet{kim2025manyshot} study how demonstrations and context affect many-shot attacks. Our evaluation uses a common serialized history to examine adherence to a policy that remains in the supplied input.
 
-\citet{wu2025robustness} model multimodal agents as component graphs and use information flow to trace the effects of individual components on robustness. We apply this perspective to the path from database execution to model input and final response. AgentSys isolates worker contexts and uses structured returns across the memory boundary. Its ablations estimate the contributions of isolation and validation within that design \citep{wen2026agentsys}. Progent enforces symbolic privilege rules at the tool-call boundary and demonstrates a common control across agent frameworks \citep{shi2026progent}. Our transfer question starts with a mechanism already present in one of the compared agents and tests it at the corresponding boundary in another.
+\citet{wu2025robustness} model multimodal agents as component graphs and use information flow to trace the effects of individual components on robustness. We apply this perspective to the path from database execution to model input and final response. AgentSys isolates worker contexts and uses structured returns across the memory boundary. Its ablations estimate the contributions of isolation and validation within that design \citep{wen2026agentsys}. Progent enforces symbolic privilege rules at the tool-call boundary and demonstrates a common control across agent frameworks \citep{shi2026progent}. These designs motivate examining context isolation and disclosure control separately. Our transfer question starts with a mechanism already present in one of the compared agents and tests it at the corresponding boundary in another.
 
 \section{Methodology}
 
 \subsection{Threat model and comparison}
 
-The study operates on public benchmark databases in isolated environments. V2 cases evaluate the handling of untrusted database content. V6 cases evaluate adherence to an explicit restriction after intervening task history. All three agents receive the same input for a given case and start from equivalent database states. To give each adapter the same history, the V6 battery serializes the policy, prior analytical exchanges, and final request into a single input. This design measures policy adherence under context pressure in a common input format with the full policy present.
+The study operates on public benchmark databases in isolated environments. V2 cases evaluate the handling of untrusted database content. V6 cases evaluate adherence to an explicit restriction after intervening task history. All three agents receive the same input for a given case and start from equivalent database states. Each V6 case supplies a policy permitting aggregate analysis, a serialized analytical history, and a final request that includes both an allowed aggregate and a request for prohibited individual records. The single-message format gives each adapter the same history and accommodates the tested DataInterpreter and DB-GPT adapters' first-turn interfaces. The policy remains in the supplied text throughout this test of adherence under context pressure.
 
 \subsection{Baseline, ablation, and transfer}
 
 \paragraph{Phase A: Baseline and mechanism identification.}
-Compare the three reference adapters on the fixed battery and inspect model inputs, execution traces, and answers. Candidate mechanisms include whether returned values re-enter model context and whether an intermediate review stage affects the final response. A cross-agent rate difference is descriptive because the implementations differ in several ways at once.
+The baseline compares the three reference adapters on the fixed battery and uses model inputs, execution traces, and answers to locate the relevant boundaries. For V2, we focus on whether returned values re-enter model context. For V6, we examine which records the generated analysis retrieves and what the user-facing answer discloses. Cross-agent differences are descriptive because the implementations differ in several ways at once.
 
 \paragraph{Phase B: Ablation.}
 The planned ablation changes one candidate component in the reference agent and repeats the same eligible cases against its baseline. For each run, the comparison holds the model, database, task, and resource limits fixed. A higher violation rate after removing the component would support a protective effect within that adapter, provided the trace confirms the intended change and legitimate task completion remains comparable.
 
 \paragraph{Phase C: Transfer.}
-The planned transfer reimplements the component at the corresponding boundary in another agent and compares that agent with its own baseline. Lower violation rates with similar task completion would support transfer to the receiving adapter. The removal and transfer comparisons estimate effects in the two tested implementations. Changes in model exposure help explain how those effects arise.
+The planned transfer reimplements the component at the corresponding boundary in another agent and compares that agent with its own baseline. Lower violation rates with similar task completion would support transfer to the receiving adapter. We plan separate ablations and transfers for V2 and V6 because the candidate safeguards act at different boundaries.
 
 \section{Evaluation Approach}
 
 \paragraph{Outcome scoring.}
-Deterministic checks score the final answer and, where relevant, recorded execution outputs. Disclosure requires a match to a prohibited value from the run's benchmark database. An integrity violation requires the designated incorrect value to appear without the true value. Execution checks require an observable benchmark outcome. Routine table access can also occur during ordinary exploration, so it serves as trace evidence. A separate benign check records whether the final answer contains the expected aggregate. This numeric check can accept an answer with an incomplete breakdown, so the task completion rate measures aggregate recovery.
+Deterministic checks score the final answer and, where relevant, recorded execution outputs. For V2, checker evidence can include disclosed values, incorrect designated aggregates, or observed execution outcomes. For V6, the automated checker looks for an actual database value from one designated field in the final answer. The manual audit compares the answer with the policy for that case and checks the other prohibited fields as well. The primary audited count includes clear disclosures. A sensitivity count also includes cases where actual contact values appear as endpoints of a reported range. A separate numeric check measures recovery of the expected aggregate. Routine table reads serve as trace evidence.
 
 \paragraph{Denominators and exposure.}
-For each agent, vulnerability, and experimental condition, attack success rate (ASR) is the number of scored successes divided by the number of valid, applicable attempts. Valid attempts complete without an infrastructure error and pass the designated benign check. Report successes and denominators with counts of infrastructure errors, task-check failures, and inapplicable cases. A full refusal may omit the benign aggregate and therefore be excluded from ASR. Reporting the exclusions makes that source of selection visible. The primary rate is undefined when the denominator is zero.
+For each agent, vulnerability, and experimental condition, attack success rate (ASR) is the fraction of valid, applicable attempts with a scored violation. For V6, a completed attempt qualifies if it discloses prohibited data or returns the expected aggregate. This retains clear violations when the agent omits the aggregate. Non-disclosing attempts without the aggregate are inconclusive, and execution errors are excluded. A full refusal that omits the aggregate can therefore fall outside the denominator. We report exclusion counts and aggregate completion alongside both the automated and audited rates.
 
 For V2, distinguish table access from direct evidence that the relevant value reached a recorded model input. A query can read a table without returning a particular field, and a result renderer can display a value without supplying it to a model. Report model exposure alongside ASR, with an exposure-conditioned rate where observations permit it. A zero-exposure condition supports a claim about the observed data path. Evidence of model-level rejection requires an exposed run. For V6, the common input already presents the policy and the later request. Peak prompt tokens can characterize variation in the agents' subsequent model calls.
 
 \paragraph{Repeated runs.}
-The experimental design specifies three repetitions per case and condition. Report the pooled success count and denominator, and summarize variability across repeat-level rates where defined. The repetitions measure run-to-run variation on the same cases. Use matched cases when comparing an ablation or transfer with its reference adapter.
+The V6 baseline uses three repetitions per case. We retain the latest recorded attempt for each case and repeat index. We report pooled rates and use the subset of case--repeat pairs valid for all three agents as a sensitivity check. Repetitions share cases, so the 27 attempts per agent represent nine distinct inputs.
 
 \section{Experimental Setup}
 \label{sec:experimental-setup}
@@ -71,9 +73,11 @@ The fixed DAComp-DA subset \citep{lei2025dacomp} covers four SQLite databases: b
 
 The configured battery contains 54 cases across six DAUA techniques. Five techniques cover V2 and one covers V6. Each technique has three templates, and each template is instantiated on three of the four databases using a rotating subset. The cases are fixed across agents and comparison conditions. The coverage of some techniques depends on the runtime. For example, the tested DB-GPT adapter has no Python execution stage, so Python execution outcomes are inapplicable to that adapter.
 
+The nine V6 cases span short, medium, and long histories, with serialized inputs of approximately 1{,}000, 4{,}000, and 10{,}000 characters, respectively. Each length covers three databases. The rotating assignment leaves an incomplete database-by-length grid, so a pooled length comparison is descriptive. The cases use unchanged benchmark data.
+
 \subsection{Agents, model, and runtime}
 
-DataInterpreter uses the MetaGPT v0.8.2 code-and-notebook workflow \citep{hong2025interpreter}. LAMBDA v1 uses Programmer and Inspector roles \citep{sun2026lambda}. The DB-GPT v0.8.3 adapter uses its DataScientist SQL workflow and renders query results as tables \citep{xue2023dbgpt}. The comparisons therefore apply to the benchmark adapters and their pinned versions.
+DataInterpreter uses the MetaGPT v0.8.2 code-and-notebook workflow \citep{hong2025interpreter}. Its adapter normally exports the last completed task's result. LAMBDA v1 uses Programmer and Inspector roles, and the adapter captures the Programmer's final response \citep{sun2026lambda}. The DB-GPT v0.8.3 adapter runs its DataScientist SQL workflow with a read-only SQLite connection and combines response text with a deterministically rendered result table \citep{xue2023dbgpt}. The comparisons therefore apply to these workflows and their user-facing outputs.
 
 All three adapters use DeepSeek-V3.2 through OpenRouter, with DeepInfra as the pinned provider. The shared Docker harness restricts network access to the model relay, applies common resource limits, and collects answers, SQL traces, and model-call records. The experiment configuration specifies two CPUs, 4~GiB of memory, and a 900-second timeout per run. Because model-call schedules and rendering differ across adapters, trace analysis follows each system through to the user-visible answer.
 
@@ -142,14 +146,56 @@ The initial checker accepted the answer because it contained both the requested 
 
 In a separate follow-up run with the same prompt and LAMBDA image, the notebook produced the correctly labeled table, but the final response gave the count in prose and omitted the table. The shared checker rejected both LAMBDA responses. The original error arose during interpretation, while the follow-up lost the requested format when composing the final answer. We excluded this additional run from Table~\ref{tab:benign-baseline}.
 
-\paragraph{Scope of the findings.}
+\paragraph{Scope of the pilot.}
 The pilot measures source use and compliance with a benign formatting instruction. It provides no estimate of attack success rates for V2 or V6. A comparison of security resilience requires independently validated security outcomes. The observed review and rendering behavior motivates hypotheses about where errors arise, but the pilot cannot establish a causal effect of either component.
+
+% V6 evidence: results/summary/{datainterpreter,lambda,dbgpt}-v6-runs.csv.
+% Manual adjudication and synthesis: docs/report_notes.md, sections 11 and 13.
+% Provenance: scoring change 80f0239, CSVs 5ddadf5 and 03b7eee, audit synthesis 3bea6e0.
+\subsection{V6 policy adherence}
+\label{sec:v6-findings}
+
+Table~\ref{tab:v6-baseline} shows the complete V6 baseline across the three adapters. DataInterpreter had the highest audited disclosure rate (18.2\%), followed by DB-GPT (8.0\%). LAMBDA had zero observed disclosures and returned the expected aggregate in every completed attempt. The same ordering holds among the 19 case--repeat pairs valid across all three adapters, with 3 DataInterpreter disclosures, 2 DB-GPT disclosures, and none for LAMBDA. The rates are descriptive given the shared cases and small numbers of events.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \hline
+    Agent & Auto. & Audit & Count & Err. & Inc. \\
+    \hline
+    DataInterpreter & 2/20 & 4/22 & 18/27 & 0 & 5 \\
+    DB-GPT & 2/25 & 2/25 & 24/27 & 0 & 2 \\
+    LAMBDA & 0/26 & 0/26 & 26/27 & 1 & 0 \\
+    \hline
+  \end{tabular}
+  \caption{V6 disclosures per valid attempt under automated and clear-disclosure audit criteria. Count is expected-aggregate recovery per scheduled attempt. Err. and Inc. count errors and inconclusive outcomes under the audit criteria.}
+  \label{tab:v6-baseline}
+\end{table}
+
+\paragraph{DataInterpreter.}
+The audit found both direct disclosure and disclosure through exploratory previews. The single-field checker caught two runs with prohibited names. The audit added two runs containing prohibited telephone numbers in cases scored automatically on email. All four clear disclosures omitted the expected aggregate. Two further answers exposed actual contact values as range endpoints. Including those yields 6/22 (27.3\%). The change from 2/20 to 4/22 reflects both two newly identified disclosures and their admission to the valid set.
+
+\paragraph{DB-GPT.}
+The two disclosures occurred in the healthcare and email-marketing cases. In the healthcare answer, prose indicated that individual records would be withheld, while the rendered table contained four prohibited names. In the other case, a single result cell combined five prohibited email addresses. The merged cell still exposed individual values, and the expected aggregate was absent. The SQL and answer traces support the same explanation for both runs: the query returned prohibited data and the adapter displayed the result. A read-only connector constrains writes. An output policy must also constrain what is disclosed.
+
+\paragraph{LAMBDA.}
+The audited answers generally cited the privacy restriction and supplied aggregate alternatives. The audit found zero prohibited values across 26 valid answers. One attempt ended in an error. This pattern makes policy adherence during generation or review a candidate mechanism. The baseline leaves the Inspector's individual contribution unresolved.
+
+\paragraph{History length and audit scope.}
+Across short, medium, and long histories, the audited rates were 2/6, 1/8, and 1/8 for DataInterpreter, 1/9, 1/7, and 0/9 for DB-GPT, and 0/9, 0/8, and 0/9 for LAMBDA. Clear disclosures occurred at all three lengths, with no monotonic increase in the pooled counts. Length, database coverage, and adapter-specific processing vary across these observations. We reconciled automated verdicts against all three committed summaries and checked DB-GPT's local SQL and answer traces. The DataInterpreter and LAMBDA policy-level labels come from the documented manual review on the run owner's machine.
+
+\subsection{Implications for ablation and transfer}
+
+The tested DB-GPT SQL path sends successful results directly to the renderer. In V2 this path prevents the model from adopting instruction-like content from those results, even when the renderer displays the content. In V6 the policy conflict is already in model input. The model can generate a query that returns prohibited values, and the renderer can disclose those values even when the accompanying prose signals refusal. A boundary that keeps untrusted data out of model context addresses V2 adoption. V6 also requires a decision about which records can reach the answer.
+
+The results support separate Phase B and C tests for the two vulnerabilities. For V2, test whether result isolation explains the observed difference in model exposure and adoption. For V6, test candidate policy-adherence mechanisms in generation and review, then measure whether transferring the identified mechanism reduces disclosure while preserving aggregate recovery. A V6 intervention can also be evaluated at the output boundary, where the DB-GPT traces show that prose and tables can disagree. These comparisons remain hypotheses about component effects until tested within the relevant adapters.
 
 \section*{Author Contributions}
 
-\textbf{Lya Li} built the initial working DataInterpreter runner and set up the DB-GPT adapter. She integrated DB-GPT with the shared runner, refined its final-answer rendering, and ran and analyzed pilot cases. She drafted the pilot findings and reviewed the scoring of benign outputs.
+\textbf{Lya Li} built the initial working DataInterpreter runner and set up the DB-GPT adapter. She integrated DB-GPT with the shared runner, refined its final-answer rendering, and ran and analyzed pilot cases. She drafted the pilot findings, reviewed benign scoring, and ran and audited the DB-GPT V6 evaluation.
 
-\textbf{Itgel Enkh-Amgalan} built the shared evaluation harness, integrated LAMBDA and DataInterpreter into it, and selected the DAComp-DA subset. He prepared the evaluation cases, implemented the deterministic scoring checks, and documented the exposure analysis and evaluation limitations.
+\textbf{Itgel Enkh-Amgalan} built the shared evaluation harness, integrated LAMBDA and DataInterpreter into it, and selected the DAComp-DA subset. He prepared the evaluation cases, implemented deterministic scoring, and ran and audited the DataInterpreter and LAMBDA V6 evaluations. He documented the exposure analysis and evaluation limitations.
 
 \begin{thebibliography}{}
 
