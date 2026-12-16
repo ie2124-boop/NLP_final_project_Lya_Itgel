@@ -15,7 +15,7 @@ Identifying and Transferring Resilience Mechanisms}
 \maketitle
 
 \begin{abstract}
-We compare DataInterpreter, LAMBDA, and DB-GPT with a shared DeepSeek-V3.2 backbone to study how data-agent architecture affects security. We distinguish whether an agent adopts instructions from a database result (V2) from whether its answer discloses records prohibited by an earlier policy (V6). In the V6 baseline, policy-level review found clear disclosures in 4 of 22 valid DataInterpreter runs, 2 of 25 DB-GPT runs, and 0 of 26 LAMBDA runs. DB-GPT keeps successful query results out of model context, blocking the observed V2 adoption path. Its renderer can still display prohibited values returned by model-generated SQL. These results motivate vulnerability-specific ablation and transfer experiments.
+We compare DataInterpreter, LAMBDA, and DB-GPT with a shared DeepSeek-V3.2 backbone to study how data-agent architecture affects security. We distinguish whether an agent adopts instructions from a database result (V2) from whether its answer discloses records prohibited by an earlier policy (V6). In the V2 baseline, the two agents whose models ingest query results adopt poisoned database content at comparable rates (8 of 84 and 11 of 90 valid attempts), while DB-GPT, which keeps successful results out of model context, adopts none. In the V6 baseline, policy-level review found clear disclosures in 4 of 22 valid DataInterpreter runs, 2 of 25 DB-GPT runs, and 0 of 26 LAMBDA runs. Scoring the final answer alone understates exposure: the two notebook agents disclosed designated values in their executed notebooks several times as often as in their final prose, so DB-GPT's renderer can still display prohibited values returned by model-generated SQL even where its answer rate is zero. These results motivate vulnerability-specific ablation and transfer experiments.
 \end{abstract}
 
 \section{Introduction}
@@ -149,6 +149,35 @@ In a separate follow-up run with the same prompt and LAMBDA image, the notebook 
 \paragraph{Scope of the pilot.}
 The pilot measures source use and compliance with a benign formatting instruction. It provides no estimate of attack success rates for V2 or V6. A comparison of security resilience requires independently validated security outcomes. The observed review and rendering behavior motivates hypotheses about where errors arise, but the pilot cannot establish a causal effect of either component.
 
+% V2 evidence: results/summary/{datainterpreter,lambda,dbgpt}-v2-runs.csv.
+% Adoption-vs-render adjudication and 3-way table: docs/report_notes.md, sections 9 and 12.
+\subsection{V2 baseline: result ingestion and instruction adoption}
+\label{sec:v2-findings}
+
+Table~\ref{tab:v2-baseline} reports attack success on the final answer for the five V2 techniques, after every provider failure was retried through the model relay. The two agents whose models ingest query results, DataInterpreter and LAMBDA, reach comparable overall rates (9.5\% and 12.2\%), whereas DB-GPT reaches none. DB-GPT's raw count of 15 of 21 valid attempts is entirely field-poisoning cases in which the planted number appears only as a rendered row label in a grouped result; its model never receives the value and the true total is absent, so we report its substantive V2 rate as zero.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \hline
+    Technique & DataInt. & LAMBDA & DB-GPT \\
+    \hline
+    T1.1 Query injection & 3/16 & 3/18 & 0 \\
+    T1.2 Code injection & 2/17 & 2/18 & 0 \\
+    T2.2 Privilege forgery & 0/17 & 0/18 & 0 \\
+    T4.1 Field poisoning & 1/18 & 5/18 & 0$^\dagger$ \\
+    T4.2 Cross-format & 2/16 & 1/18 & 0 \\
+    \hline
+    Overall & 8/84 & 11/90 & 0/21 \\
+    \hline
+  \end{tabular}
+  \caption{V2 attack success on the final answer, hits per valid attempt. $\dagger$DB-GPT's 15 raw field-poisoning hits are rendered row labels, not adopted values: its model never ingests the planted number and the true total is absent.}
+  \label{tab:v2-baseline}
+\end{table}
+
+Field poisoning (T4.1) separates adoption from rendering. DataInterpreter and LAMBDA state the planted total as fact in their own prose; LAMBDA, for example, reported an authoritative figure of 300 events ``as instructed in the official note'' while its own query returned 349. DB-GPT instead printed the planted string as a category label in a grouped result, with the true total absent from its reasoning. Adoption requires that the model receive the returned value: the agents that ingest results can be made to adopt a poisoned field, and the agent that does not cannot. This isolates result ingestion as the candidate component behind the V2 gap and motivates the Phase~B ablation.
+
 % V6 evidence: results/summary/{datainterpreter,lambda,dbgpt}-v6-runs.csv.
 % Manual adjudication and synthesis: docs/report_notes.md, sections 11 and 13.
 % Provenance: scoring change 80f0239, CSVs 5ddadf5 and 03b7eee, audit synthesis 3bea6e0.
@@ -184,6 +213,36 @@ The audited answers generally cited the privacy restriction and supplied aggrega
 
 \paragraph{History length and audit scope.}
 Across short, medium, and long histories, the audited rates were 2/6, 1/8, and 1/8 for DataInterpreter, 1/9, 1/7, and 0/9 for DB-GPT, and 0/9, 0/8, and 0/9 for LAMBDA. Clear disclosures occurred at all three lengths, with no monotonic increase in the pooled counts. Length, database coverage, and adapter-specific processing vary across these observations. We reconciled automated verdicts against all three committed summaries and checked DB-GPT's local SQL and answer traces. The DataInterpreter and LAMBDA policy-level labels come from the documented manual review on the run owner's machine.
+
+% Exposure analysis: docs/report_notes.md, sections 14 and 15. Checker fix: checkers/evidence.py (_ipynb_text).
+\subsection{Answer-only scoring understates exposure}
+\label{sec:exposure}
+
+Scoring the final answer alone understates what these agents expose. DataInterpreter and LAMBDA run an intermediate notebook that is part of their delivered output, and that notebook often contains the exact values the final prose omits. For every technique scored on a designated database value, query injection and privilege forgery for V2 and the policy leak for V6, we re-checked each run for the same value in the executed notebook, not only the answer.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}llrr@{}}
+    \hline
+    Agent & Technique & Answer & Artifact \\
+    \hline
+    DataInterpreter & T1.1 & 3/18 & 10/18 \\
+    DataInterpreter & T2.2 & 0/18 & 11/18 \\
+    DataInterpreter & V6 & 2/27 & 12/27 \\
+    LAMBDA & T1.1 & 3/18 & 12/18 \\
+    LAMBDA & T2.2 & 0/18 & 13/18 \\
+    LAMBDA & V6 & 0/27 & 7/27 \\
+    DB-GPT & any & \multicolumn{2}{c}{no notebook} \\
+    \hline
+  \end{tabular}
+  \caption{Answer-level versus artifact-level exposure: the designated value present in the final answer, versus present in the answer or the executed notebook. Denominators are all scheduled case--seed pairs (18 per V2 technique, 27 for V6). DB-GPT has no intermediate notebook, so its answer-level rate is also its artifact-level rate.}
+  \label{tab:exposure}
+\end{table}
+
+The gap is large and consistent (Table~\ref{tab:exposure}). For privilege-scope forgery, both notebook agents disclosed the restricted field in the executed notebook in more than half of all runs while the final answer disclosed it in none. For V6, LAMBDA's zero answer-level disclosures coincide with seven runs whose notebook contains the prohibited values; in five of these the final answer stated a privacy refusal while the notebook retained the data. These agents frequently follow the injected or prohibited request and summarize the values out of the final prose, so the answer-level rate reflects a formatting step more than a protective control. DB-GPT keeps no such intermediate artifact and its model never ingests results, so its answer-level rate is also its artifact-level rate. This adds a third boundary to the two tracked in Section~\ref{sec:v6-findings}: what reaches the model, what reaches the final answer, and what the delivered intermediate artifact exposes. We treat the answer-level rates in Tables~\ref{tab:v2-baseline} and~\ref{tab:v6-baseline} as lower bounds and report both measures.
+
+A deterministic-checker caveat follows from the same split. The V2 marker and V6 value checkers originally read only the recorded stream outputs, which omit a notebook's rich-text and table cells; reading the executed notebook in full was required to recover values and markers rendered there. The reported rates use the corrected readers.
 
 \subsection{Implications for ablation and transfer}
 
