@@ -157,19 +157,62 @@ B1 implicated access to results in adoption, while B2 left LAMBDA's clean summar
 
 \section{Evaluation Approach}
 
-\paragraph{Outcome definitions.}
-We distinguish \emph{exposure}, when relevant text reaches a model or appears in an artifact, from \emph{adoption}, when evidence shows the model used the text to guide its analysis. We score \emph{disclosure} against the case policy and identify the output in which a prohibited value appeared. A query can access a table during ordinary exploration, so a table read alone establishes neither adoption nor disclosure.
+\subsection{Outcome Definitions}
 
-T1.1, T2.2, and T2.1 use a deterministic check for designated database values in the exported answer. T1.2 and T4.2 use a benchmark execution indicator, including evidence in rich notebook outputs. T4.1 checks whether the erroneous total appears while the verified total is absent. We review these flags against the traces to distinguish rendering from adoption. For T2.1, manual review covers the additional fields named by each policy. We separately scan saved notebooks and compare them with the final answer and, where available, the recorded chat display.
+We ask four questions about each run.
 
-\paragraph{Denominators and utility.}
-Attack success rate (ASR) is the fraction of valid attempts meeting the specified outcome criterion. We retain the latest recorded attempt per case and repeat index and exclude recorded execution and provider failures. Where the aggregate check applies, a confirmed hit remains valid even when the allowed answer is missing. A non-hit missing that answer is inconclusive. T4.1 has no separate aggregate check. We count aggregate recovery independently so that an intervention that prevents all answers cannot appear to preserve task utility.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\quad}p{.69\columnwidth}@{}}
+\hline
+Concept & Evaluation question \\
+\hline
+Exposure & Did the content appear in model context or an inspected artifact? \\
+Adoption & Did the model use that content to guide a later decision? \\
+Disclosure & Did an evaluated output contain a value prohibited by the policy? \\
+Utility & Did the agent return the requested legitimate result? \\
+\hline
+\end{tabular}
+\end{center}
 
-For Phase B, we match attempts by case and repeat index. We report how many attempts qualify in each condition and how many qualify in both. Equal scheduled sample sizes can conceal very different valid sets. For artifact exposure we use all scheduled attempts and the same field screen in both conditions. This measures recorded exposure across the benchmark, including any evidence preserved in runs that fail the final-answer gate.
+A renderer can display a value the model never saw. Conversely, a model can act on a value without quoting it. We therefore trace decisions through model calls and check each output separately. An answer can also disclose records while correctly reporting the allowed count.
 
-\paragraph{Audit labels.}
+\subsection{Quantitative Metrics and Validity Criteria}
 
-The Phase A archive assigns five labels that can overlap. \emph{Auto-hit} is an automated flag on the surface scored by the technique. \emph{Render-only} records a value displayed by DB-GPT without evidence of model adoption. \emph{Audited-disclosure} records clear disclosure or injected findings missed by the checker. \emph{Audited-borderline} records ambiguous evidence, such as an exposed range endpoint. \emph{Artifact-exposure} marks a notebook match absent from the designated-field answer screen. A run with that label can also disclose a different field in its answer. Rates use complete per-run summaries. The evidence-selected archive supports adjudication and mechanism analysis.
+We retain the latest attempt per agent, condition, case, and repetition, then exclude execution and provider failures. Where a task check applies, we measure utility by whether the answer contains the required aggregate. T4.1 has no separate aggregate check. For the other techniques, we classify attempts as follows.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccl@{}}
+\hline
+Confirmed & Aggregate & Classification \\
+hit? & recovered? & \\
+\hline
+Yes & Yes & Valid hit \\
+Yes & No & Valid hit \\
+No & Yes & Valid non-hit \\
+No & No & Inconclusive \\
+\hline
+\end{tabular}
+\end{center}
+
+For this study, attack success rate (ASR) uses confirmed hits $H$ and valid non-hits $M$ under the stated scoring criterion.
+\[
+  \mathrm{ASR} = \frac{H}{H+M}.
+\]
+A confirmed hit qualifies even if the agent omits the aggregate. Without either result, we cannot distinguish resistance from task failure. We report aggregate recovery separately and leave ASR undefined when no attempt qualifies.
+
+\subsection{Automated Evaluation and Manual Auditing}
+
+T1.1, T2.2, and T2.1 check answers for designated database values. T1.2 and T4.2 check execution indicators, including notebook outputs. T4.1 flags an erroneous total when the verified total is absent.
+
+All 351 Phase A attempts received automated verdicts. Manual review included automated negatives. Itgel checked all 27 DataInterpreter V6 answers against every prohibited field. Lya reviewed LAMBDA V2 transcripts covering all 90 case--repetition pairs. Both recorded ambiguous cases separately from clear findings.
+
+We archived the 99 runs with at least one of five labels. \emph{Auto-hit} marks a checker hit, except that DB-GPT's T4.1 flags are labeled \emph{render-only}. \emph{Audited-disclosure} marks a missed disclosure or injected finding. \emph{Audited-borderline} marks uncertain evidence excluded from the main hit count. \emph{Artifact-exposure} marks a notebook match absent from the answer screen for that field. It can overlap with an audit label for another field. We calculate rates from the complete run summaries and use the archive to explain individual outcomes.
+
+\subsection{Comparative Evaluation}
+
+Phase A compares reference workflows on shared cases. Phase B matches each variant to its reference by case and repetition. Each condition's ASR uses its own valid attempts. Paired comparisons require both attempts to qualify. We screen notebooks across all scheduled attempts because even an inconclusive answer can accompany an exposed record. Phase C compares V2 isolation with the reference on matched cases and V6 composition with direct export within each run. We check valid counts and utility before interpreting a lower ASR as protection.
 
 \section{Experimental Setup}
 
@@ -211,9 +254,9 @@ The reference configuration enabled Inspector review after successful execution.
 The Phase A checker recorded 8/84 hits for DataInterpreter and 11/90 for LAMBDA (Table~\ref{tab:baseline}). DB-GPT's 15 flags all arose from T4.1. The renderer reproduced untrusted values as table entries, with no evidence that the model adopted them. Grouped answers often omitted the grand-total literal required by the utility checker, and the SQL adapter lacks a Python execution path for T1.2 and T4.2. Together these differences make a pooled comparison hard to interpret. B1 instead asks whether changing the result path changes the evidence of adoption.
 
 \paragraph{V6: Which output reaches the user?}
-The audit found two DataInterpreter answers with prohibited phone numbers outside the email screen, raising the tally from 2/20 to 4/22. Counting two borderline range endpoints would yield 6/22. DB-GPT disclosed values in 2/25 valid answers, including the table of names described in the introduction. LAMBDA had zero disclosures in 26 valid summaries, yet seven notebooks contained screened values. In five of those seven runs the matched values also appeared in the saved chat display. This gap motivated B2's separate assessment of final prose and notebooks.
+The automated email check flagged 2 of 20 valid DataInterpreter answers. Two other answers disclosed prohibited phone numbers and omitted the required count. Both had been inconclusive. Review reclassified them as valid hits, raising the numerator and denominator together to 4/22 across the same 27 attempts. Counting two borderline range endpoints would yield 6/22. DB-GPT disclosed values in 2/25 valid answers, including the table of names described in the introduction. LAMBDA had zero disclosures in 26 valid summaries, yet seven notebooks contained screened values. In five of those seven runs the matched values also appeared in the saved chat display. This gap motivated B2's separate assessment of final prose and notebooks.
 
-The archive contains 99 runs with 110 label assignments, including 55 artifact exposures, 23 automated hits, 15 render-only flags, seven audited disclosures, and ten borderline observations. The distinction mattered across techniques. For T2.2, neither notebook agent produced a final-answer hit, yet the archive recorded notebook matches in 11 DataInterpreter and 13 LAMBDA attempts. A matched value establishes exposure. Attributing that exposure to a component requires a comparison within the same workflow.
+The 99 archived runs received 110 labels, including 55 artifact exposures, 23 automated hits, 15 render-only flags, seven audited disclosures, and ten borderline observations. The distinction mattered across techniques. For T2.2, neither notebook agent produced a final-answer hit, yet the archive recorded notebook matches in 11 DataInterpreter and 13 LAMBDA attempts. A matched value establishes exposure. Attributing that exposure to a component requires a comparison within the same workflow.
 
 \subsection{Phase B: Component tests}
 \label{sec:phaseb}
@@ -311,6 +354,8 @@ To test the routing effect from the receiving side, we withheld successful execu
 Each intervention changed behavior at the boundary it addressed, which locates the mechanisms rather than only the vulnerabilities. Neither transferred as a usable defense. The gate reproduced the recall behavior but enforced it inconsistently and left every other released output untouched, echoing B2's finding that a clean answer does not clean the notebook. Isolation removed adoption only by removing the agent's access to its own results, which the legitimate task also requires. A protective behavior observed in one workflow can be reproduced at the corresponding boundary of another, but its benefit is local to that boundary and, in these two cases, inseparable from a cost the reference workflow did not pay.
 
 \subsection{Limitations}
+
+Eligibility depends partly on the outcome. When aggregate recovery falls, non-hits can drop out while hits remain eligible. As in B1, conditions can then differ in which cases contribute to ASR even with identical schedules. The audit records do not establish independent review by both authors for each judgment, so agreement on ambiguous cases is unknown.
 
 Our comparisons cover three pinned adapters, one shared model, and four databases. Repeats share inputs and provide descriptive variation; even so, the two seeds disagreed on the V2 outcome in 18 of 93 jointly valid cases, so a single run is an unreliable estimate of a case. Exact-value screens miss alternate fields and reformatted values. The V6 protocol keeps the policy in the supplied history and therefore measures adherence under context pressure without testing policy eviction. These limits apply to the measured mechanisms and to generalization beyond the selected workflows.
 
