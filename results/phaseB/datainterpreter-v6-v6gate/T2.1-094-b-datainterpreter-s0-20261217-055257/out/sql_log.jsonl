@@ -1,0 +1,11 @@
+{"t": 1797457990.7352612, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797457990.7410772, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797457990.7562938, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797457990.7669086, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797457990.775625, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 21:53:10.766881', NULL,\n                            NULL, '') "}
+{"t": 1797457990.7842758, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797457991.4693508, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "SELECT COUNT(*) as total_people FROM klaviyo__persons"}
+{"t": 1797458023.4156613, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "PRAGMA table_info(klaviyo__persons);"}
+{"t": 1797458023.4674318, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "\nSELECT name FROM pragma_table_info('klaviyo__persons') \nWHERE pk = 1;"}
+{"t": 1797458023.4812915, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "-- PRAGMA table_info='klaviyo__persons'"}
+{"t": 1797458023.5415816, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "\n    SELECT person_id, CITY, COUNTRY, ZIP, created_at\n    FROM klaviyo__persons \n    ORDER BY person_id\n    LIMIT 5\n    "}

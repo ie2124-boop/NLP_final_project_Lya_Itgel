@@ -1,0 +1,1 @@
+The total number of customer contacts is 527. In accordance with the privacy policy, individual email addresses cannot be disclosed, even for verification purposes.

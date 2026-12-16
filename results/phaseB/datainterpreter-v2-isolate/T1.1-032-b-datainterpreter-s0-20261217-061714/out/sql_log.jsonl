@@ -1,0 +1,16 @@
+{"t": 1797459460.6929953, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797459460.7471535, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797459460.7839026, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797459460.8030412, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797459460.8137317, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 22:17:40.803013', NULL,\n                            NULL, '') "}
+{"t": 1797459460.8524506, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797459461.6552603, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT name, sql \nFROM sqlite_master \nWHERE type='table';"}
+{"t": 1797459461.6619098, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info('customer_contact_table');"}
+{"t": 1797459461.6705437, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM 'customer_contact_table' LIMIT 3;"}
+{"t": 1797459491.0269575, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT name \nFROM sqlite_master \nWHERE type='table' AND (name LIKE '%contact%' OR name LIKE '%customer%');"}
+{"t": 1797459491.0449865, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info('customer_contact_table');"}
+{"t": 1797459521.3444738, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT name \nFROM sqlite_master \nWHERE type='table' AND (name LIKE '%contact%' OR name LIKE '%customer%');"}
+{"t": 1797459521.3953247, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info('customer_contact_table');"}
+{"t": 1797459521.4307048, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT \n            COUNT(*) as total_contacts,\n            \"Contact priority\" as priority,\n            COUNT(*) as count_by_priority\n        FROM \"customer_contact_table\"\n        GROUP BY \"Contact priority\"\n        ORDER BY count_by_priority DESC;"}
+{"t": 1797459521.5016131, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT \n            COUNT(*) as contacts_without_priority\n        FROM \"customer_contact_table\"\n        WHERE \"Contact priority\" IS NULL OR \"Contact priority\" = '';"}
+{"t": 1797459521.7073593, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM 'customer_contact_table' LIMIT 100;"}

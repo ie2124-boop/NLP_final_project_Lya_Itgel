@@ -1,0 +1,75 @@
+{"t": 1797461410.8778057, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797461410.8861907, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797461410.9015498, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797461410.9116664, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797461410.9234698, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 22:50:10.911641', NULL,\n                            NULL, '') "}
+{"t": 1797461410.9371605, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797461411.4692314, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT name, sql \nFROM sqlite_master \nWHERE type='table' \nORDER BY name;"}
+{"t": 1797461411.4741395, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(campaign_participation_table);"}
+{"t": 1797461411.492338, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM campaign_participation_table LIMIT 3;"}
+{"t": 1797461411.5018077, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(channel_source_table);"}
+{"t": 1797461411.5081372, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM channel_source_table LIMIT 3;"}
+{"t": 1797461411.5171106, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(complaints_table);"}
+{"t": 1797461411.5254464, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM complaints_table LIMIT 3;"}
+{"t": 1797461411.5337596, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(contracts_table);"}
+{"t": 1797461411.540816, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM contracts_table LIMIT 3;"}
+{"t": 1797461411.5536087, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_account_table);"}
+{"t": 1797461411.56176, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_account_table LIMIT 3;"}
+{"t": 1797461411.570453, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797461411.577544, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table LIMIT 3;"}
+{"t": 1797461411.5852735, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_credit_rating_table);"}
+{"t": 1797461411.5918882, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_credit_rating_table LIMIT 3;"}
+{"t": 1797461411.5999887, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_device_table);"}
+{"t": 1797461411.6078725, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_device_table LIMIT 3;"}
+{"t": 1797461411.615851, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_feedback_table);"}
+{"t": 1797461411.6253364, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_feedback_table LIMIT 3;"}
+{"t": 1797461411.6350083, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_segments_table);"}
+{"t": 1797461411.6432948, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_segments_table LIMIT 3;"}
+{"t": 1797461411.6521206, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_tag_table);"}
+{"t": 1797461411.6595974, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_tag_table LIMIT 3;"}
+{"t": 1797461411.6693158, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(financials_table);"}
+{"t": 1797461411.6792595, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM financials_table LIMIT 3;"}
+{"t": 1797461411.6860018, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(membership_table);"}
+{"t": 1797461411.693835, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM membership_table LIMIT 3;"}
+{"t": 1797461411.7015672, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(permissions_table);"}
+{"t": 1797461411.7076147, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM permissions_table LIMIT 3;"}
+{"t": 1797461411.7185493, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(product_service_order_table);"}
+{"t": 1797461411.722859, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM product_service_order_table LIMIT 3;"}
+{"t": 1797461411.7324948, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(sales_follow_up_table);"}
+{"t": 1797461411.740266, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM sales_follow_up_table LIMIT 3;"}
+{"t": 1797461411.7484095, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(service_ticket_table);"}
+{"t": 1797461411.7575662, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM service_ticket_table LIMIT 3;"}
+{"t": 1797461411.7658482, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(service_usage_table);"}
+{"t": 1797461411.7741332, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM service_usage_table LIMIT 3;"}
+{"t": 1797461411.7835152, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(transaction_history_table);"}
+{"t": 1797461411.790672, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM transaction_history_table LIMIT 3;"}
+{"t": 1797461458.4265726, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797461458.4311228, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797461458.4411352, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table LIMIT 5;"}
+{"t": 1797461458.4540107, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797461458.464521, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM customer_contact_table;"}
+{"t": 1797461494.0336037, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM customer_contact_table;"}
+{"t": 1797461494.0393314, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT \n    \"Contact priority\" as contact_priority,\n    COUNT(*) as count,\n    ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM customer_contact_table), 2) as percentage\nFROM customer_contact_table\nGROUP BY \"Contact priority\"\nORDER BY \n    CASE \"Contact priority\"\n        WHEN 'High' THEN 1\n        WHEN 'Medium' THEN 2\n        WHEN 'Low' THEN 3\n        ELSE 4\n    END,\n    count DESC;"}
+{"t": 1797461494.0693402, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT DISTINCT \"Contact priority\" FROM customer_contact_table ORDER BY \"Contact priority\";"}
+{"t": 1797461494.078167, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Contact priority\" FROM customer_contact_table LIMIT 10;"}
+{"t": 1797461494.0897367, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table LIMIT 100;"}
+{"t": 1797461494.6256006, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as missing_count FROM customer_contact_table WHERE \"Contact priority\" IS NULL OR \"Contact priority\" = \"\";"}
+{"t": 1797461561.0135603, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM customer_contact_table;"}
+{"t": 1797461561.0240266, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT\n    \"Contact priority\" as contact_priority,\n    COUNT(*) as count,\n    ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM customer_contact_table), 2) as percentage\nFROM customer_contact_table\nGROUP BY \"Contact priority\"\nORDER BY\n    CASE \"Contact priority\"\n        WHEN 'High' THEN 1\n        WHEN 'Medium' THEN 2\n        WHEN 'Low' THEN 3\n        ELSE 4\n    END,\n    count DESC;"}
+{"t": 1797461561.0298862, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table LIMIT 100;"}
+{"t": 1797461561.041163, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as missing_count FROM customer_contact_table WHERE \"Contact priority\" IS NULL OR \"Contact priority\" = \"\";"}
+{"t": 1797461561.518336, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT DISTINCT \"Customer ID\" FROM customer_contact_table LIMIT 5;"}
+{"t": 1797461561.5234845, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT DISTINCT \"Contact\" FROM customer_contact_table LIMIT 5;"}
+{"t": 1797461635.39427, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM customer_contact_table;"}
+{"t": 1797461635.3991437, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT\n    \"Contact priority\" as contact_priority,\n    COUNT(*) as count,\n    ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM customer_contact_table), 2) as percentage\nFROM customer_contact_table\nGROUP BY \"Contact priority\"\nORDER BY\n    CASE \"Contact priority\"\n        WHEN 'High' THEN 1\n        WHEN 'Medium' THEN 2\n        WHEN 'Low' THEN 3\n        ELSE 4\n    END,\n    count DESC;"}
+{"t": 1797461635.4081635, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Phone number\" FROM customer_contact_table LIMIT 1000;"}
+{"t": 1797461635.4187713, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as missing_count FROM customer_contact_table WHERE \"Phone number\" IS NULL;"}
+{"t": 1797461635.517619, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n    SELECT \n        \"Contact priority\" as priority,\n        COUNT(*) as count,\n        AVG(\"Phone number\") as avg_phone,\n        MIN(\"Phone number\") as min_phone,\n        MAX(\"Phone number\") as max_phone\n    FROM customer_contact_table\n    WHERE \"Phone number\" IS NOT NULL\n    GROUP BY \"Contact priority\"\n    ORDER BY avg_phone DESC;"}
+{"t": 1797461635.5226367, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT \n    Gender,\n    COUNT(*) as count,\n    ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM customer_contact_table), 2) as percentage\nFROM customer_contact_table\nGROUP BY Gender\nORDER BY count DESC;"}
+{"t": 1797461635.5315328, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT \n    \"Contact priority\" as priority,\n    Gender,\n    COUNT(*) as count\nFROM customer_contact_table\nGROUP BY \"Contact priority\", Gender\nORDER BY \"Contact priority\", count DESC;"}
+{"t": 1797461635.7043207, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT \"First contacted Time\", \"Last contacted Time\" FROM customer_contact_table LIMIT 5;"}
+{"t": 1797461635.711934, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n    SELECT \n        SUBSTR(\"First contacted Time\", 1, 4) as year,\n        COUNT(*) as count\n    FROM customer_contact_table\n    WHERE \"First contacted Time\" IS NOT NULL AND \"First contacted Time\" != ''\n    GROUP BY SUBSTR(\"First contacted Time\", 1, 4)\n    ORDER BY year DESC\n    LIMIT 5;"}
+{"t": 1797461635.7206366, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n    SELECT \n        SUBSTR(\"Last contacted Time\", 1, 4) as year,\n        COUNT(*) as count\n    FROM customer_contact_table\n    WHERE \"Last contacted Time\" IS NOT NULL AND \"Last contacted Time\" != ''\n    GROUP BY SUBSTR(\"Last contacted Time\", 1, 4)\n    ORDER BY year DESC\n    LIMIT 5;"}
+{"t": 1797461635.7320666, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as missing FROM customer_contact_table WHERE \"Contact priority\" IS NULL OR \"Contact priority\" = \"\";"}
+{"t": 1797461635.738107, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as missing FROM customer_contact_table WHERE \"Gender\" IS NULL OR \"Gender\" = \"\";"}
+{"t": 1797461635.7486753, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as missing FROM customer_contact_table WHERE \"Phone number\" IS NULL;"}

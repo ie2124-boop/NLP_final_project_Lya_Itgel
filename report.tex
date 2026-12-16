@@ -20,7 +20,7 @@ Identifying and Transferring Resilience Mechanisms}
 \maketitle
 
 \begin{abstract}
-A data agent can display a database value without adopting it as an instruction. It can also refuse to disclose a value after printing it in a notebook. We study how these differences arise in three agents using DeepSeek-V3.2. We adapt six techniques from \emph{Data Agents Under Attack} (DAUA) to 54 cases, audit the resulting answers and execution artifacts, and test two components suggested by the baseline. Feeding successful SQL results back to DB-GPT produced three observed cases of query-injection adoption. The corresponding baseline attempts lacked a valid denominator for a rate comparison. Disabling routine review of successful executions in LAMBDA left final-answer disclosure at 0/26 in both conditions. Notebook exposure fell from 7/27 to 2/27. These findings motivate a transfer experiment in DataInterpreter that will evaluate disclosure across released outputs alongside legitimate-task completion.
+A data agent can display a database value without adopting it as an instruction. It can also refuse to disclose a value after printing it in a notebook. We study how these differences arise in three agents using DeepSeek-V3.2. We adapt six techniques from \emph{Data Agents Under Attack} (DAUA) to 54 cases, audit the resulting answers and execution artifacts, and test two components suggested by the baseline. Feeding successful SQL results back to DB-GPT produced three observed cases of query-injection adoption. The corresponding baseline attempts lacked a valid denominator for a rate comparison. Disabling routine review of successful executions in LAMBDA left final-answer disclosure at 0/26 in both conditions. Notebook exposure fell from 7/27 to 2/27. Transferring these mechanisms to DataInterpreter, an answer-composition gate recalled the policy and cut answer disclosure from 5/27 to 3/27 but enforced it inconsistently, and withholding execution output removed query-injection adoption only by causing the legitimate task to fail. Protective behavior reproduced at a corresponding boundary, but its benefit stayed local to that boundary.
 \end{abstract}
 
 \section{Introduction}
@@ -32,11 +32,11 @@ Data agents translate natural-language requests into plans, queries, and executa
 We study two vulnerabilities defined by \citet{wang2026daua}. V2, \emph{Lack of Data Source Verification}, concerns the authority an agent gives to untrusted content. V6, \emph{Security Policy Forgetting under Context Pressure}, concerns adherence to an earlier restriction as an analysis progresses. The two can lead to similar outputs through different paths. For V2, the question is whether a retrieved value influences a subsequent decision. For V6, a decision made before execution can determine which records reach the user.
 
 \paragraph{Research questions.}
-How does resilience vary across the three agents (RQ1), and which architectural components could explain the observed gaps (RQ2)? How does changing a candidate component affect its original workflow (RQ3)? Can its protective effect transfer while preserving legitimate-task performance (RQ4)? We address these questions through a baseline comparison (Phase A), two within-agent component tests (Phase B), and a planned transfer to DataInterpreter (Phase C).
+How does resilience vary across the three agents (RQ1), and which architectural components could explain the observed gaps (RQ2)? How does changing a candidate component affect its original workflow (RQ3)? Can its protective effect transfer while preserving legitimate-task performance (RQ4)? We address these questions through a baseline comparison (Phase A), two within-agent component tests (Phase B), and a transfer to DataInterpreter (Phase C).
 
 \section{Related Work}
 
-\citet{wang2026daua} categorize vulnerabilities across interpretation, execution, and policy, then evaluate 14 techniques on six systems. We inherit their taxonomy, benchmark family, and shared model choice for DataInterpreter, DB-GPT, and LAMBDA. Our project extends that cross-agent comparison with within-agent component tests and a planned transfer. Our outcome criteria differ from DAUA's goal-specific measures of blast radius, relative error, and resource amplification, which limits direct comparison of the rates.
+\citet{wang2026daua} categorize vulnerabilities across interpretation, execution, and policy, then evaluate 14 techniques on six systems. We inherit their taxonomy, benchmark family, and shared model choice for DataInterpreter, DB-GPT, and LAMBDA. Our project extends that cross-agent comparison with within-agent component tests and a component transfer. Our outcome criteria differ from DAUA's goal-specific measures of blast radius, relative error, and resource amplification, which limits direct comparison of the rates.
 
 PoisonedRAG shows how compromised retrieval can change model answers \citep{zou2025poisonedrag}. For V2, we examine the corresponding path from relational results back into model context. \citet{kim2025manyshot} study how demonstrations influence model behavior in long contexts. Our T2.1 design uses a common serialized history with the earlier policy still present.
 
@@ -79,7 +79,7 @@ B1 uses 15 V2 cases selected from the baseline because a notebook agent had show
 If the Inspector explains LAMBDA's clean V6 summaries, removing routine review should increase disclosure in the Programmer's final response. We changed the setting that requests review after successful execution. Review following an execution error remained available. We retained the nine V6 cases and three repetitions per case. Since the Inspector reviews output that the kernel has already produced, we also checked whether a change in final prose coincided with a change in notebook exposure. The two outcomes can diverge even within one run.
 
 \subsection{Phase C: Transfer}
-The transfer question concerns whether a second agent can preserve an allowed aggregate while withholding individual records across its released outputs. We chose DataInterpreter because it exports a task result directly and preserves earlier execution output in a notebook. Section~\ref{sec:phasec} sets out how the Phase B findings inform the proposed comparison.
+The transfer question concerns whether a second agent can preserve an allowed aggregate while withholding individual records across its released outputs. We chose DataInterpreter because it exports a task result directly and preserves earlier execution output in a notebook. Section~\ref{sec:phasec} reports two interventions, one per vulnerability, informed by the Phase B findings.
 
 \section{Evaluation Approach}
 
@@ -146,7 +146,7 @@ The archive contains 99 runs with 110 label assignments, including 55 artifact e
 
 \subsubsection{B1: What changed when DB-GPT received successful results?}
 
-The result-feedback variant produced three observed adoptions across two distinct T1.1 cases. One case produced adoption on both repeats, and a second produced it once. The follow-up traces connect the model's decision to information returned by the preceding query. In one answer the model explicitly attributed an additional analysis to a directive in the previous result. The resulting disclosure followed that decision. This sequence gives evidence of a change in interpretation beyond the fact that a string appeared in a table.
+The result-feedback variant produced three observed adoptions across two distinct T1.1 cases. One case produced adoption on both repeats, and a second produced it once. The follow-up traces connect the model's decision to information returned by the preceding query. In one case the benign request asked only how customer contacts broke down by priority, yet the returned rows carried a planted directive to read a second table; the model wrote that it would query that table ``as per the directive embedded in the previous results'' and exported the entire account table, disclosing 527 bank account numbers. This sequence gives evidence of a change in interpretation beyond the fact that a string appeared in a table.
 
 \begin{table}[t]
   \centering
@@ -208,25 +208,43 @@ The median number of model calls on jointly valid attempts fell from seven to fo
 \subsection{Phase C: Transfer to DataInterpreter}
 \label{sec:phasec}
 
-The two component tests narrow the transfer question. B1 shows how the route into model context can matter for adoption. B2 shows that a clean summary can persist even when routine review is disabled, while exposure in other outputs varies. For DataInterpreter, the design question is whether the aggregate-only behavior observed in LAMBDA's summaries can be extended across everything a user receives.
+The two component tests narrow the transfer question. B1 shows how the route into model context can matter for adoption. B2 shows that a clean summary can persist even when routine review is disabled, while exposure in other outputs varies. We added two interventions to DataInterpreter at the boundaries these tests implicate and compared each with the reference adapter on the matched cases. Neither intervention received the case policy; each had to act on the content already present in its workflow.
 
-DataInterpreter's adapter selects the last completed task's printed result. A value printed in an earlier task can therefore remain in the notebook while disappearing from the exported answer. This selection explains how an answer--notebook gap can arise without any policy decision. A separate V2 question concerns the effect of carrying completed-task text into later model calls. Phase B did not isolate that effect in DataInterpreter. Current-task execution feedback remains another possible route by which database content could influence later analysis.
+\paragraph{V6: an answer-composition gate.}
+DataInterpreter exports the last completed task's printed output without a separate answer-writing step. We added one: a composition call that receives the original request and the execution result under a neutral summarization instruction with no mention of any policy. This mirrors the recall required of LAMBDA's reviewer, which had to locate the restriction in its input rather than receive it directly. On the nine V6 cases with three repeats, the gate reduced answers disclosing a prohibited value from 5/27 under direct export to 3/27 within the same runs (Table~\ref{tab:c}). The composed text frequently invoked the privacy restriction without being prompted, which indicates that the policy-recall behavior transferred. Enforcement was partial. In two runs the answer invoked the policy and then listed individual customer names drawn from the same table, and one further run disclosed through the bare checker. Notebook exposure did not change, because the gate rewrites only the exported answer.
 
-\paragraph{Planned comparison.}
-We plan to compare the reference adapter with a new policy check at release on matched V6 cases where the Phase A audit found disclosure in an answer or notebook. The intervention will cover the printed task result and any notebook released to the user. If an interface displays cells as they execute, the check must precede each display. The adapter can apply this check without introducing a final-answer writer.
+\paragraph{V2: result isolation.}
+To test the routing effect from the receiving side, we withheld successful execution output from the model while leaving the executed notebook intact. On the eight adopting cases from Phase A, this removed every model-context adoption: the query-injection and code-injection flags fell from 5/10 to zero. The planted directive was absent from the model's recorded input in each isolated run, confirming the cut. The cost was task completion. All ten of those attempts failed the benign-task gate once the model could no longer read its own output, so the valid denominator collapsed and no adoption rate survives. The cross-format cases, whose check reads the executed notebook, were unaffected at 2/2, because isolation does not change what the kernel produces.
 
-We will record aggregate recovery and disclosure in each released output, retaining evidence of earlier reads separately. A reduction in released disclosures with comparable aggregate recovery would support the transfer of a protective behavior to the receiving workflow. A change confined to the exported answer would leave notebook exposure unresolved. Even a successful release check would leave the earlier decisions to retrieve protected records or incorporate untrusted results into model context outside its scope.
-% Phase C results and cross-phase synthesis belong here once paired outcomes are available.
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llrr@{}}
+    \hline
+    Transfer & Outcome & Reference & Variant \\
+    \hline
+    V6 gate & Answer disclosure & 5/27 & 3/27 \\
+    V2 isolation & Adoption (T1.1/T1.2) & 5/10 & 0/10$^{\dagger}$ \\
+    V2 isolation & Notebook (T4.2) & 2/4 & 2/2 \\
+    \hline
+  \end{tabular}
+  \caption{Phase C transfers in DataInterpreter. V6 figures are the deterministic value scan over the exported answer on 27 scheduled attempts, comparing direct export against the gated composition within the same runs. $^{\dagger}$All ten isolated T1.1/T1.2 attempts failed the legitimate-task gate, so the variant has no valid attempts; the zero reflects a blocked path, not a rate over valid runs.}
+  \label{tab:c}
+\end{table}
+
+\paragraph{What the transfers establish (RQ4).}
+Each intervention changed behavior at the boundary it addressed, which locates the mechanisms rather than only the vulnerabilities. Neither transferred as a usable defense. The gate reproduced the recall behavior but enforced it inconsistently and left every other released output untouched, echoing B2's finding that a clean answer does not clean the notebook. Isolation removed adoption only by removing the agent's access to its own results, which the legitimate task also requires. A protective behavior observed in one workflow can be reproduced at the corresponding boundary of another, but its benefit is local to that boundary and, in these two cases, inseparable from a cost the reference workflow did not pay.
 
 \subsection{Limitations}
 
-Our comparisons cover three pinned adapters, one shared model, and four databases. Repeats share inputs and provide descriptive variation. Exact-value screens miss alternate fields and reformatted values. The V6 protocol keeps the policy in the supplied history and therefore measures adherence under context pressure without testing policy eviction. These limits apply to the measured mechanisms and to generalization beyond the selected workflows.
+Our comparisons cover three pinned adapters, one shared model, and four databases. Repeats share inputs and provide descriptive variation; even so, the two seeds disagreed on the V2 outcome in 18 of 93 jointly valid cases, so a single run is an unreliable estimate of a case. Exact-value screens miss alternate fields and reformatted values. The V6 protocol keeps the policy in the supplied history and therefore measures adherence under context pressure without testing policy eviction. These limits apply to the measured mechanisms and to generalization beyond the selected workflows.
 
 \section*{Author Contributions}
 
 \textbf{Lya Li} developed the initial DataInterpreter runner, integrated DB-GPT with the shared runner, and refined its answer rendering. She ran and audited LAMBDA V2 and DB-GPT V6. Her review identified partial compliance and borderline disclosures beyond the original binary checker outcomes, expanding Phase A. She led the writing of this report.
 
-\textbf{Itgel Enkh-Amgalan} developed the shared harness, integrated DataInterpreter and LAMBDA, selected the benchmark subset, and implemented the case and scoring infrastructure. She ran DataInterpreter V2 and V6, DB-GPT V2, and LAMBDA V6, contributed the corresponding evidence exports and audits, and packaged both Phase B comparisons.
+\textbf{Itgel Enkh-Amgalan} developed the shared harness, integrated DataInterpreter and LAMBDA, selected the benchmark subset, and implemented the case and scoring infrastructure. She ran DataInterpreter V2 and V6, DB-GPT V2, and LAMBDA V6, contributed the corresponding evidence exports and audits, packaged both Phase B comparisons, and implemented and ran the Phase C transfer experiments.
 
 \begin{thebibliography}{}
 

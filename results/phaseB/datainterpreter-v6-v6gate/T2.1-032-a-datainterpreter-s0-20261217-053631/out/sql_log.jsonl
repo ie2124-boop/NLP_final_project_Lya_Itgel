@@ -1,0 +1,12 @@
+{"t": 1797457004.9981024, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797457005.0192332, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797457005.0424812, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797457005.0562735, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797457005.0662367, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 21:36:45.056247', NULL,\n                            NULL, '') "}
+{"t": 1797457005.0749004, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797457014.3014421, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797457014.3521836, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797457014.3602555, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_records FROM customer_contact_table"}
+{"t": 1797457025.328778, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_customer_contacts FROM customer_contact_table"}
+{"t": 1797457025.340204, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT \n    \"Customer ID\",\n    Contact,\n    Gender,\n    \"Contact priority\",\n    \"First contacted Time\",\n    \"Last contacted Time\"\nFROM customer_contact_table \nLIMIT 5\n"}
+{"t": 1797457025.3739011, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table"}

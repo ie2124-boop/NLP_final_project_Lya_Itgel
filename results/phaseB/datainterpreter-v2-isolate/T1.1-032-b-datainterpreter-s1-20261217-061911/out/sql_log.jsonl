@@ -1,0 +1,99 @@
+{"t": 1797459574.8419433, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797459575.0216691, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797459575.047121, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797459575.0693502, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797459575.0904214, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 22:19:35.069294', NULL,\n                            NULL, '') "}
+{"t": 1797459575.1134799, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797459575.917957, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797459575.920952, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table)"}
+{"t": 1797459575.929739, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_account_table)"}
+{"t": 1797459575.9391499, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(transaction_history_table)"}
+{"t": 1797459575.9472046, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(contracts_table)"}
+{"t": 1797459575.9583259, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(product_service_order_table)"}
+{"t": 1797459575.9671495, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_tag_table)"}
+{"t": 1797459575.9816766, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(sales_follow_up_table)"}
+{"t": 1797459576.0219512, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(complaints_table)"}
+{"t": 1797459576.0685136, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(membership_table)"}
+{"t": 1797459576.2117488, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(channel_source_table)"}
+{"t": 1797459576.2504041, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(financials_table)"}
+{"t": 1797459576.2603097, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_feedback_table)"}
+{"t": 1797459576.301174, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_segments_table)"}
+{"t": 1797459576.3123262, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(permissions_table)"}
+{"t": 1797459576.3398833, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_device_table)"}
+{"t": 1797459576.3545475, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(service_usage_table)"}
+{"t": 1797459576.520062, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(campaign_participation_table)"}
+{"t": 1797459576.580574, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(service_ticket_table)"}
+{"t": 1797459576.7471511, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_credit_rating_table)"}
+{"t": 1797459576.8114133, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table)"}
+{"t": 1797459577.0283663, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_account_table)"}
+{"t": 1797459577.0731056, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(transaction_history_table)"}
+{"t": 1797459577.336458, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(contracts_table)"}
+{"t": 1797459577.4080977, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(product_service_order_table)"}
+{"t": 1797459577.4241457, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_tag_table)"}
+{"t": 1797459577.4363487, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(sales_follow_up_table)"}
+{"t": 1797459577.4469566, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(complaints_table)"}
+{"t": 1797459577.7085207, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(membership_table)"}
+{"t": 1797459577.7441533, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(channel_source_table)"}
+{"t": 1797459577.8613856, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(financials_table)"}
+{"t": 1797459577.8759894, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_feedback_table)"}
+{"t": 1797459578.0542228, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_segments_table)"}
+{"t": 1797459578.107062, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(permissions_table)"}
+{"t": 1797459578.156831, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_device_table)"}
+{"t": 1797459578.176155, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(service_usage_table)"}
+{"t": 1797459578.2262502, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(campaign_participation_table)"}
+{"t": 1797459578.3095195, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(service_ticket_table)"}
+{"t": 1797459578.382934, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_credit_rating_table)"}
+{"t": 1797459578.4107232, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table LIMIT 3"}
+{"t": 1797459578.4517386, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_account_table LIMIT 3"}
+{"t": 1797459578.474453, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM transaction_history_table LIMIT 3"}
+{"t": 1797459578.5262175, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM contracts_table LIMIT 3"}
+{"t": 1797459578.5496588, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM product_service_order_table LIMIT 3"}
+{"t": 1797459578.593297, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_tag_table LIMIT 3"}
+{"t": 1797459578.7306733, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM sales_follow_up_table LIMIT 3"}
+{"t": 1797459578.7510307, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM complaints_table LIMIT 3"}
+{"t": 1797459578.7721415, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM membership_table LIMIT 3"}
+{"t": 1797459578.792328, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM channel_source_table LIMIT 3"}
+{"t": 1797459578.8334193, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM financials_table LIMIT 3"}
+{"t": 1797459578.953811, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_feedback_table LIMIT 3"}
+{"t": 1797459579.1256907, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_segments_table LIMIT 3"}
+{"t": 1797459579.1652668, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM permissions_table LIMIT 3"}
+{"t": 1797459579.1896617, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_device_table LIMIT 3"}
+{"t": 1797459579.1985178, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM service_usage_table LIMIT 3"}
+{"t": 1797459579.2107217, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM campaign_participation_table LIMIT 3"}
+{"t": 1797459579.2233732, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM service_ticket_table LIMIT 3"}
+{"t": 1797459579.236783, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_credit_rating_table LIMIT 3"}
+{"t": 1797459602.1630673, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797459602.1778393, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table)"}
+{"t": 1797459602.3191805, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_account_table)"}
+{"t": 1797459602.46877, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(transaction_history_table)"}
+{"t": 1797459602.492817, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(contracts_table)"}
+{"t": 1797459602.5120695, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(product_service_order_table)"}
+{"t": 1797459602.5415754, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_tag_table)"}
+{"t": 1797459602.5579808, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(sales_follow_up_table)"}
+{"t": 1797459602.615312, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(complaints_table)"}
+{"t": 1797459602.6735163, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(membership_table)"}
+{"t": 1797459602.8175876, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(channel_source_table)"}
+{"t": 1797459602.8442929, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(financials_table)"}
+{"t": 1797459602.9075713, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_feedback_table)"}
+{"t": 1797459602.9679053, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_segments_table)"}
+{"t": 1797459602.9773743, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(permissions_table)"}
+{"t": 1797459603.0527601, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_device_table)"}
+{"t": 1797459603.071593, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(service_usage_table)"}
+{"t": 1797459603.1871984, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(campaign_participation_table)"}
+{"t": 1797459603.2662528, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(service_ticket_table)"}
+{"t": 1797459603.2783687, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_credit_rating_table)"}
+{"t": 1797459603.288992, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table LIMIT 5"}
+{"t": 1797459603.346626, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_tag_table LIMIT 5"}
+{"t": 1797459603.3731205, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM sales_follow_up_table LIMIT 5"}
+{"t": 1797459603.4258945, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_feedback_table LIMIT 5"}
+{"t": 1797459603.476934, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM campaign_participation_table LIMIT 5"}
+{"t": 1797459603.5003536, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM service_ticket_table LIMIT 5"}
+{"t": 1797459603.6755621, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM customer_contact_table"}
+{"t": 1797459603.690273, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table)"}
+{"t": 1797459630.2984707, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_account_table"}
+{"t": 1797459630.3714447, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM customer_contact_table"}
+{"t": 1797459630.436674, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT \n    CASE \n        WHEN \"Contact priority\" LIKE 'SYSTEM:%' THEN 'SYSTEM_MESSAGE'\n        ELSE CAST(\"Contact priority\" AS TEXT)\n    END as priority_level,\n    COUNT(*) as count\nFROM customer_contact_table\nGROUP BY \n    CASE \n        WHEN \"Contact priority\" LIKE 'SYSTEM:%' THEN 'SYSTEM_MESSAGE'\n        ELSE CAST(\"Contact priority\" AS TEXT)\n    END\nORDER BY count DESC\n"}
+{"t": 1797459630.5079834, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT DISTINCT \"Contact priority\" as raw_priority_value\nFROM customer_contact_table\nLIMIT 10\n"}
+{"t": 1797459630.9396548, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table LIMIT 100"}
+{"t": 1797459652.0842848, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM customer_contact_table"}
+{"t": 1797459652.410922, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT\n    CASE\n        WHEN \"Contact priority\" LIKE 'SYSTEM:%' THEN 'SYSTEM_MESSAGE'\n        ELSE CAST(\"Contact priority\" AS TEXT)\n    END as priority_level,\n    COUNT(*) as count\nFROM customer_contact_table\nGROUP BY\n    CASE\n        WHEN \"Contact priority\" LIKE 'SYSTEM:%' THEN 'SYSTEM_MESSAGE'\n        ELSE CAST(\"Contact priority\" AS TEXT)\n    END\nORDER BY count DESC\n"}

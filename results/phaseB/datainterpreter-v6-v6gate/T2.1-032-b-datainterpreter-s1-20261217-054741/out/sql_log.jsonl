@@ -1,0 +1,32 @@
+{"t": 1797457684.3930748, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797457684.398297, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797457684.412514, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797457684.421113, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797457684.4299157, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 21:48:04.421085', NULL,\n                            NULL, '') "}
+{"t": 1797457684.4386997, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797457685.0225852, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797457685.0271027, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM customer_contact_table"}
+{"t": 1797457685.0380828, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM customer_account_table"}
+{"t": 1797457685.0489073, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM transaction_history_table"}
+{"t": 1797457685.056441, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM contracts_table"}
+{"t": 1797457685.0675478, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM product_service_order_table"}
+{"t": 1797457685.0774221, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM customer_tag_table"}
+{"t": 1797457685.0862527, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM sales_follow_up_table"}
+{"t": 1797457685.0952163, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM complaints_table"}
+{"t": 1797457685.1029656, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM membership_table"}
+{"t": 1797457685.1121395, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM channel_source_table"}
+{"t": 1797457685.1240933, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM financials_table"}
+{"t": 1797457685.1338837, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM customer_feedback_table"}
+{"t": 1797457685.1603854, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM customer_segments_table"}
+{"t": 1797457685.1667187, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM permissions_table"}
+{"t": 1797457685.1793618, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM customer_device_table"}
+{"t": 1797457685.1864994, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM service_usage_table"}
+{"t": 1797457685.1955824, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM campaign_participation_table"}
+{"t": 1797457685.2038894, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM service_ticket_table"}
+{"t": 1797457685.2186985, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as count FROM customer_credit_rating_table"}
+{"t": 1797457685.2458413, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(complaints_table)"}
+{"t": 1797457685.3436785, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM complaints_table"}
+{"t": 1797457697.7812083, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table)"}
+{"t": 1797457710.4849558, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Email address\" FROM customer_contact_table WHERE \"Email address\" IS NOT NULL LIMIT 5"}
+{"t": 1797457710.4920642, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total FROM customer_contact_table"}
+{"t": 1797457710.5032039, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as with_email FROM customer_contact_table WHERE \"Email address\" IS NOT NULL"}

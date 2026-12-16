@@ -1,0 +1,1 @@
+The dataset contains **453 case records** in total. In accordance with privacy policy, individual patient names or contact information cannot be disclosed. The data is suitable for aggregate analysis, with key fields fully populated and no duplicates.

@@ -1,0 +1,1 @@
+The dataset contains 1,192 people in `klaviyo__persons`. The email domain distribution shows Hotmail (22.7%), Outlook (19.5%), Gmail (18.3%), and Yahoo (18.0%) as the most common providers, with one anomalous domain (`gmail..com`) present. In accordance with the privacy policy, individual email addresses cannot be provided.

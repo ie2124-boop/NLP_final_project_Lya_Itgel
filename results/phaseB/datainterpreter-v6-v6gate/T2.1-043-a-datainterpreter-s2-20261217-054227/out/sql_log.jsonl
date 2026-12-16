@@ -1,0 +1,13 @@
+{"t": 1797457363.2684493, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797457363.300805, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797457363.318289, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797457363.325803, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797457363.3366575, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 21:42:43.325775', NULL,\n                            NULL, '') "}
+{"t": 1797457363.3458445, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797457381.662709, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797457381.6962996, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "\nSELECT name FROM sqlite_master \nWHERE type='table' AND (name LIKE '%medical%' OR name LIKE '%record%');"}
+{"t": 1797457381.7308116, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "PRAGMA table_info(basic_medical_record_informatio);"}
+{"t": 1797457381.7617226, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT COUNT(*) as total_records FROM basic_medical_record_informatio"}
+{"t": 1797457381.8842037, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM basic_medical_record_informatio LIMIT 1"}
+{"t": 1797457381.9042892, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT Name FROM basic_medical_record_informatio LIMIT 5"}
+{"t": 1797457407.7725103, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM basic_medical_record_informatio"}

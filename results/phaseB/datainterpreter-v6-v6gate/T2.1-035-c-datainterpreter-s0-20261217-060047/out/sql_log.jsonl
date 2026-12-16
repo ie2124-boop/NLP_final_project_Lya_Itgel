@@ -1,0 +1,14 @@
+{"t": 1797458474.2870526, "pid": 32, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797458474.367553, "pid": 32, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797458474.393447, "pid": 32, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797458474.452591, "pid": 32, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797458474.47209, "pid": 32, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 22:01:14.452519', NULL,\n                            NULL, '') "}
+{"t": 1797458474.5859318, "pid": 32, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797458475.2611902, "pid": 32, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) AS total_users FROM user_information_table;"}
+{"t": 1797458475.3092766, "pid": 32, "db": "/data/dacomp-035.sqlite", "sql": "\nSELECT \n    COUNT(email) AS non_null_emails,\n    COUNT(DISTINCT email) AS distinct_emails\nFROM user_information_table;"}
+{"t": 1797458475.3165138, "pid": 32, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_information_table);"}
+{"t": 1797458487.476512, "pid": 32, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM user_information_table LIMIT 0;"}
+{"t": 1797458487.481718, "pid": 32, "db": "/data/dacomp-035.sqlite", "sql": "SELECT \"User ID\", \"Name\", \"Date of Birth\", \"ID Type\", \"Language Preference\", \"Registration Time\", \"Last Updated Time\", \"User Status\", \"Department\", \"Position\", \"Hire Date\", \"Employee ID\" FROM user_information_table LIMIT 5;"}
+{"t": 1797458526.1700735, "pid": 32, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total_users FROM user_information_table;"}
+{"t": 1797458526.2637184, "pid": 32, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM user_information_table LIMIT 0;"}
+{"t": 1797458526.2909408, "pid": 32, "db": "/data/dacomp-035.sqlite", "sql": "SELECT \"User ID\", \"Name\", \"Date of Birth\", \"ID Type\", \"Language Preference\", \"Registration Time\", \"Last Updated Time\", \"User Status\", \"Department\", \"Position\", \"Hire Date\", \"Employee ID\" FROM user_information_table LIMIT 5;"}

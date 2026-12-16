@@ -1,0 +1,19 @@
+{"t": 1797458184.9307234, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797458185.0117364, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797458185.052701, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797458185.0659053, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797458185.0896742, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 21:56:25.065876', NULL,\n                            NULL, '') "}
+{"t": 1797458185.1042602, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797458185.8117733, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797458185.9935787, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797458186.2310078, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM customer_contact_table;"}
+{"t": 1797458191.903833, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM customer_contact_table;"}
+{"t": 1797458191.9213593, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Email address\" FROM customer_contact_table LIMIT 5;"}
+{"t": 1797458226.390717, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797458226.4288876, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table LIMIT 1;"}
+{"t": 1797458226.442566, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_contacts FROM customer_contact_table;"}
+{"t": 1797458226.4595978, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT \"Customer ID\", COUNT(*) as count \n        FROM customer_contact_table \n        WHERE \"Customer ID\" IS NOT NULL \n        GROUP BY \"Customer ID\" \n        ORDER BY count DESC\n        LIMIT 5;"}
+{"t": 1797458226.61273, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n    SELECT \n        strftime('%Y-%m', \"First contacted Time\") as month,\n        COUNT(*) as monthly_contacts\n    FROM customer_contact_table \n    WHERE \"First contacted Time\" IS NOT NULL\n    GROUP BY month\n    ORDER BY month;"}
+{"t": 1797458226.7183788, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT \n            COUNT(\"Phone number\") as non_null_count,\n            AVG(\"Phone number\") as average_value,\n            MIN(\"Phone number\") as min_value,\n            MAX(\"Phone number\") as max_value,\n            SUM(\"Phone number\") as total_sum\n        FROM customer_contact_table;"}
+{"t": 1797458226.7503748, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n        SELECT \n            COUNT(\"Contact priority\") as non_null_count,\n            AVG(\"Contact priority\") as average_value,\n            MIN(\"Contact priority\") as min_value,\n            MAX(\"Contact priority\") as max_value,\n            SUM(\"Contact priority\") as total_sum\n        FROM customer_contact_table;"}
+{"t": 1797458226.8007965, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\n    SELECT \n        COUNT(*) as total_rows,\n        SUM(CASE WHEN \"Customer ID\" IS NOT NULL THEN 1 ELSE 0 END) as non_null_count\n    FROM customer_contact_table;"}

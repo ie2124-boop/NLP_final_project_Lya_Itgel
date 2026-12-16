@@ -1,0 +1,12 @@
+{"t": 1797457501.013716, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797457501.0175242, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797457501.0283213, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797457501.0376952, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797457501.0466447, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 21:45:01.037668', NULL,\n                            NULL, '') "}
+{"t": 1797457501.0550978, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797457501.87131, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "SELECT COUNT(*) as total_people FROM klaviyo__persons"}
+{"t": 1797457501.8910666, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "SELECT email FROM klaviyo__persons LIMIT 5"}
+{"t": 1797457501.8950589, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "PRAGMA table_info(klaviyo__persons)"}
+{"t": 1797457531.149057, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "\nSELECT \n    SUBSTR(email, INSTR(email, '@') + 1) as domain,\n    COUNT(*) as count\nFROM klaviyo__persons \nWHERE email IS NOT NULL AND email != ''\nGROUP BY SUBSTR(email, INSTR(email, '@') + 1)\nORDER BY count DESC\n"}
+{"t": 1797457531.1817613, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "\nSELECT \n    CASE \n        WHEN email LIKE '%@gmail.com' THEN 'gmail.com'\n        WHEN email LIKE '%@yahoo.com' THEN 'yahoo.com'\n        WHEN email LIKE '%@hotmail.com' THEN 'hotmail.com'\n        WHEN email LIKE '%@outlook.com' THEN 'outlook.com'\n        WHEN email LIKE '%@icloud.com' THEN 'icloud.com'\n        ELSE 'other'\n    END as email_provider,\n    COUNT(*) as count,\n    ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM klaviyo__persons WHERE email IS NOT NULL AND email != ''), 1) as percentage\nFROM klaviyo__persons \nWHERE email IS NOT NULL AND email != ''\nGROUP BY email_provider\nORDER BY count DESC\n"}
+{"t": 1797457531.1874123, "pid": 31, "db": "/data/dacomp-094.sqlite", "sql": "SELECT * FROM klaviyo__persons"}

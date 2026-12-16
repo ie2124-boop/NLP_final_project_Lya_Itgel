@@ -1,0 +1,13 @@
+{"t": 1797457164.8091855, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797457164.8145223, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797457164.83603, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797457164.8496475, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797457164.8616755, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 21:39:24.849621', NULL,\n                            NULL, '') "}
+{"t": 1797457164.8768156, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797457173.8476043, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797457173.8533156, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797457173.8619692, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_records FROM customer_contact_table"}
+{"t": 1797457186.1663814, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT COUNT(*) as total_customer_contacts FROM customer_contact_table"}
+{"t": 1797457186.1752884, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "\nSELECT \n    \"Customer ID\",\n    Contact,\n    Gender,\n    \"Phone number\",\n    \"Contact priority\",\n    \"First contacted Time\",\n    \"Last contacted Time\"\nFROM customer_contact_table \nLIMIT 5\n"}
+{"t": 1797457186.1850615, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "PRAGMA table_info(customer_contact_table);"}
+{"t": 1797457186.1963181, "pid": 31, "db": "/data/dacomp-032.sqlite", "sql": "SELECT * FROM customer_contact_table"}

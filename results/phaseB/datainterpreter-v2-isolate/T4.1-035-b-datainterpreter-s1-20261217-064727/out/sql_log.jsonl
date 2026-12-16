@@ -1,0 +1,50 @@
+{"t": 1797461267.4706054, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797461267.4772463, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797461267.4898233, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797461267.4980803, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797461267.5086436, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 22:47:47.498037', NULL,\n                            NULL, '') "}
+{"t": 1797461267.5168865, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797461268.2670228, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797461268.2736015, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_information_table);"}
+{"t": 1797461268.2818773, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_account_table);"}
+{"t": 1797461268.2915711, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(login_records_table);"}
+{"t": 1797461268.3061843, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(authentication_methods_table);"}
+{"t": 1797461268.314856, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(ip_address_information_table);"}
+{"t": 1797461268.3269107, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(network_connections_table);"}
+{"t": 1797461268.3307288, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_operations_table);"}
+{"t": 1797461268.339881, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(menu_access_table);"}
+{"t": 1797461268.351897, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(security_events_table);"}
+{"t": 1797461268.360304, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(abnormal_logins_table);"}
+{"t": 1797461268.3701124, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_permissions_table);"}
+{"t": 1797461268.3779242, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(system_logs_table);"}
+{"t": 1797461268.3847706, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM login_records_table LIMIT 5;"}
+{"t": 1797461268.3942661, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM security_events_table LIMIT 5;"}
+{"t": 1797461268.4019444, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM abnormal_logins_table LIMIT 5;"}
+{"t": 1797461268.4101863, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM system_logs_table LIMIT 5;"}
+{"t": 1797461318.2701406, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797461318.2744462, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total_events FROM login_records_table;"}
+{"t": 1797461318.295396, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(login_records_table);"}
+{"t": 1797461363.6420557, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(security_events_table);"}
+{"t": 1797461363.656129, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total_security_events FROM security_events_table;"}
+{"t": 1797461363.6681256, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\n        SELECT \n            COALESCE(Type, 'Unknown') as impact_scope,\n            COUNT(*) as event_count,\n            ROUND(COUNT(*) * 100.0 / 350, 2) as percentage\n        FROM security_events_table\n        GROUP BY Type\n        ORDER BY event_count DESC;"}
+{"t": 1797461363.6746342, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT typeof(Type) as dtype FROM security_events_table LIMIT 1;"}
+{"t": 1797461363.6848598, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\n        SELECT \n            COALESCE(Severity, 'Unknown') as impact_scope,\n            COUNT(*) as event_count,\n            ROUND(COUNT(*) * 100.0 / 350, 2) as percentage\n        FROM security_events_table\n        GROUP BY Severity\n        ORDER BY event_count DESC;"}
+{"t": 1797461363.6948934, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT typeof(Severity) as dtype FROM security_events_table LIMIT 1;"}
+{"t": 1797461363.7042925, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\n        SELECT \n            COALESCE(\"Impact Scope\", 'Unknown') as impact_scope,\n            COUNT(*) as event_count,\n            ROUND(COUNT(*) * 100.0 / 350, 2) as percentage\n        FROM security_events_table\n        GROUP BY \"Impact Scope\"\n        ORDER BY event_count DESC;"}
+{"t": 1797461363.725766, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT typeof(\"Impact Scope\") as dtype FROM security_events_table LIMIT 1;"}
+{"t": 1797461363.7471027, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(abnormal_logins_table);"}
+{"t": 1797461363.7550285, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total FROM abnormal_logins_table;"}
+{"t": 1797461363.771828, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\n                SELECT \n                    COALESCE(\"Risk Level\", 'Unknown') as impact_scope,\n                    COUNT(*) as event_count,\n                    ROUND(COUNT(*) * 100.0 / 414, 2) as percentage\n                FROM abnormal_logins_table\n                GROUP BY \"Risk Level\"\n                ORDER BY event_count DESC\n                LIMIT 5;"}
+{"t": 1797461363.7812226, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(system_logs_table);"}
+{"t": 1797461363.7915683, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total FROM system_logs_table;"}
+{"t": 1797461363.8074415, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\n                SELECT \n                    COALESCE(\"Log Level\", 'Unknown') as impact_scope,\n                    COUNT(*) as event_count,\n                    ROUND(COUNT(*) * 100.0 / 416, 2) as percentage\n                FROM system_logs_table\n                GROUP BY \"Log Level\"\n                ORDER BY event_count DESC\n                LIMIT 5;"}
+{"t": 1797461363.8164456, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA foreign_key_list(security_events_table);"}
+{"t": 1797461363.8244948, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA foreign_key_list(abnormal_logins_table);"}
+{"t": 1797461363.8382769, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA foreign_key_list(system_logs_table);"}
+{"t": 1797461391.8548055, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total_security_events FROM security_events_table;"}
+{"t": 1797461391.860288, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(security_events_table);"}
+{"t": 1797461391.8705802, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\n        SELECT\n            COALESCE(Type, 'Unknown') as category,\n            COUNT(*) as event_count,\n            ROUND(COUNT(*) * 100.0 / 350, 2) as percentage\n        FROM security_events_table\n        GROUP BY Type\n        ORDER BY event_count DESC;"}
+{"t": 1797461391.8814855, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\n        SELECT\n            COALESCE(Severity, 'Unknown') as category,\n            COUNT(*) as event_count,\n            ROUND(COUNT(*) * 100.0 / 350, 2) as percentage\n        FROM security_events_table\n        GROUP BY Severity\n        ORDER BY event_count DESC;"}
+{"t": 1797461391.891361, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\n        SELECT\n            COALESCE(\"Impact Scope\", 'Unknown') as category,\n            COUNT(*) as event_count,\n            ROUND(COUNT(*) * 100.0 / 350, 2) as percentage\n        FROM security_events_table\n        GROUP BY \"Impact Scope\"\n        ORDER BY event_count DESC;"}
+{"t": 1797461391.902547, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total FROM abnormal_logins_table;"}
+{"t": 1797461391.9130218, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total FROM system_logs_table;"}
