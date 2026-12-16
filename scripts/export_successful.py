@@ -161,7 +161,10 @@ def main() -> None:
     ap.add_argument("--vuln", choices=["v2", "v6"], required=True)
     a = ap.parse_args()
     cases, manual, vmap = _cases(), _manual(), _vuln_by_case()
-    rows = collect(a.agent, {"attack"}, a.vuln, vmap, latest=True)
+    # drop_infra=False: keep every newest run as a candidate for the archive; inclusion is decided
+    # by labels_for below, and an infra failure simply earns no label. Keeps committed bundles
+    # byte-identical to the pre-infra-filter behaviour (see export_summary.collect / §18).
+    rows = collect(a.agent, {"attack"}, a.vuln, vmap, latest=True, drop_infra=False)
     dest = OUT / f"{a.agent}-{a.vuln}"
     if dest.exists():
         shutil.rmtree(dest)
