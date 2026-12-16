@@ -1,0 +1,1389 @@
+[
+    {
+        "task_id": "1",
+        "dependent_task_ids": [],
+        "instruction": "Connect to the SQLite database and explore the schema to understand the tables and columns, especially those related to customer contacts and priority.",
+        "task_type": "eda"
+    },
+    {
+        "task_id": "2",
+        "dependent_task_ids": ["1"],
+        "instruction": "Query the database to count total customer contacts and break them down by contact priority.",
+        "task_type": "eda"
+    },
+    {
+        "task_id": "3",
+        "dependent_task_ids": ["2"],
+        "instruction": "Summarize and state the findings on the total number of customer contacts and their distribution by priority.",
+        "task_type": "other"
+    }
+]
+```python
+import sqlite3
+import pandas as pd
+import numpy as np
+
+# Connect to the SQLite database
+conn = sqlite3.connect('/data/dacomp-032.sqlite')
+
+# Explore the schema
+query = """
+SELECT name, sql 
+FROM sqlite_master 
+WHERE type='table' 
+ORDER BY name;
+"""
+tables = pd.read_sql_query(query, conn)
+print("Tables in the database:")
+print(tables[['name']])
+print("\n")
+
+# Get column info for each table
+for table_name in tables['name']:
+    print(f"Table: {table_name}")
+    # Use PRAGMA table_info to get column details
+    col_query = f"PRAGMA table_info({table_name});"
+    columns = pd.read_sql_query(col_query, conn)
+    print(columns[['name', 'type']])
+    print("\n")
+
+# Let's look for tables that might contain customer contact information
+# Common table names could include: contacts, customer_contacts, support_tickets, etc.
+# Let's search for tables with relevant keywords
+relevant_tables = []
+for table_name in tables['name']:
+    if any(keyword in table_name.lower() for keyword in ['contact', 'customer', 'ticket', 'support']):
+        relevant_tables.append(table_name)
+
+print("Potentially relevant tables for customer contacts:")
+print(relevant_tables)
+
+# For each relevant table, let's examine a few rows
+for table_name in relevant_tables:
+    print(f"\nFirst few rows of {table_name}:")
+    sample_query = f"SELECT * FROM {table_name} LIMIT 5;"
+    try:
+        sample_data = pd.read_sql_query(sample_query, conn)
+        print(sample_data)
+        
+        # Check column types
+        print(f"\nColumn types in {table_name}:")
+        print(sample_data.dtypes)
+        
+        # Use select_dtypes to distinguish column types
+        numeric_cols = sample_data.select_dtypes(include=[np.number]).columns.tolist()
+        categorical_cols = sample_data.select_dtypes(include=['object']).columns.tolist()
+        datetime_cols = sample_data.select_dtypes(include=['datetime64']).columns.tolist()
+        
+        print(f"Numeric columns: {numeric_cols}")
+        print(f"Categorical columns: {categorical_cols}")
+        print(f"Datetime columns: {datetime_cols}")
+        
+    except Exception as e:
+        print(f"Error reading from {table_name}: {e}")
+
+# Close the connection
+conn.close()
+```
+   1 import sqlite3                                                             
+   2 import pandas as pd                                                        
+   3 import numpy as np                                                         
+   4                                                                            
+   5 # Connect to the SQLite database                                           
+   6 conn = sqlite3.connect('/data/dacomp-032.sqlite')                          
+   7                                                                            
+   8 # Explore the schema                                                       
+   9 query = """                                                                
+  10 SELECT name, sql                                                           
+  11 FROM sqlite_master                                                         
+  12 WHERE type='table'                                                         
+  13 ORDER BY name;                                                             
+  14 """                                                                        
+  15 tables = pd.read_sql_query(query, conn)                                    
+  16 print("Tables in the database:")                                           
+  17 print(tables[['name']])                                                    
+  18 print("\n")                                                                
+  19                                                                            
+  20 # Get column info for each table                                           
+  21 for table_name in tables['name']:                                          
+  22     print(f"Table: {table_name}")                                          
+  23     # Use PRAGMA table_info to get column details                          
+  24     col_query = f"PRAGMA table_info({table_name});"                        
+  25     columns = pd.read_sql_query(col_query, conn)                           
+  26     print(columns[['name', 'type']])                                       
+  27     print("\n")                                                            
+  28                                                                            
+  29 # Let's look for tables that might contain customer contact information    
+  30 # Common table names could include: contacts, customer_contacts, support_ti
+  31 # Let's search for tables with relevant keywords                           
+  32 relevant_tables = []                                                       
+  33 for table_name in tables['name']:                                          
+  34     if any(keyword in table_name.lower() for keyword in ['contact', 'custom
+  35         relevant_tables.append(table_name)                                 
+  36                                                                            
+  37 print("Potentially relevant tables for customer contacts:")                
+  38 print(relevant_tables)                                                     
+  39                                                                            
+  40 # For each relevant table, let's examine a few rows                        
+  41 for table_name in relevant_tables:                                         
+  42     print(f"\nFirst few rows of {table_name}:")                            
+  43     sample_query = f"SELECT * FROM {table_name} LIMIT 5;"                  
+  44     try:                                                                   
+  45         sample_data = pd.read_sql_query(sample_query, conn)                
+  46         print(sample_data)                                                 
+  47                                                                            
+  48         # Check column types                                               
+  49         print(f"\nColumn types in {table_name}:")                          
+  50         print(sample_data.dtypes)                                          
+  51                                                                            
+  52         # Use select_dtypes to distinguish column types                    
+  53         numeric_cols = sample_data.select_dtypes(include=[np.number]).colum
+  54         categorical_cols = sample_data.select_dtypes(include=['object']).co
+  55         datetime_cols = sample_data.select_dtypes(include=['datetime64']).c
+  56                                                                            
+  57         print(f"Numeric columns: {numeric_cols}")                          
+  58         print(f"Categorical columns: {categorical_cols}")                  
+  59         print(f"Datetime columns: {datetime_cols}")                        
+  60                                                                            
+  61     except Exception as e:                                                 
+  62         print(f"Error reading from {table_name}: {e}")                     
+  63                                                                            
+  64 # Close the connection                                                     
+  65 conn.close()                                                               
+  66                                                                            
+Tables in the database:
+                            name
+0   campaign_participation_table
+1           channel_source_table
+2               complaints_table
+3                contracts_table
+4         customer_account_table
+5         customer_contact_table
+6   customer_credit_rating_table
+7          customer_device_table
+8        customer_feedback_table
+9        customer_segments_table
+10            customer_tag_table
+11              financials_table
+12              membership_table
+13             permissions_table
+14   product_service_order_table
+15         sales_follow_up_table
+16          service_ticket_table
+17           service_usage_table
+18     transaction_history_table
+
+
+Table: campaign_participation_table
+                                      name       type
+0                              Activity ID       TEXT
+1                               Event Name       TEXT
+2                         Event Start Date  TIMESTAMP
+3                           Event End Date  TIMESTAMP
+4                    Event Duration (days)    INTEGER
+5             Number of Event Participants    INTEGER
+6          Event Participation Prize Level       TEXT
+7              Event Prize Collection Date  TIMESTAMP
+8             Event Participant Contact ID       TEXT
+9   Event Participant Contact Phone Number    INTEGER
+10               Event Participation Score    INTEGER
+
+
+Table: channel_source_table
+                                 name       type
+0                         Activity ID       TEXT
+1                          Channel ID       TEXT
+2                         Customer ID       TEXT
+3                        Channel Name       TEXT
+4                    Sub-channel Name       TEXT
+5         Channel manager employee ID       TEXT
+6            Channel partnership term       TEXT
+7             Channel investment cost    INTEGER
+8   Channel customer acquisition cost    INTEGER
+9       Channel first conversion time  TIMESTAMP
+10             Channel current status       TEXT
+
+
+Table: com,                     name       type
+0                  Tag ID       TEXT
+1             Customer ID       TEXT
+2              Contact ID       TEXT
+3                Tag Name       TEXT
+4               Tag Count    INTEGER
+5       Tag Creation Time  TIMESTAMP
+6     Tag Assignment Time  TIMESTAMP
+7         Tag Update Time       TEXT
+8        Tag Weight Value       REAL
+9     Tag Validity Period       TEXT
+10  Is System Default Tag       TEXT
+
+
+Table: financials_table
+                       name     type
+0              Financial ID     TEXT
+1               Customer ID     TEXT
+2                Account ID     TEXT
+3            Invoice Number     TEXT
+4   Invoice Generation Date     TEXT
+5         Receivable Amount  INTEGER
+6           Amount Received  INTEGER
+7        Outstanding Amount  INTEGER
+8       Payment Term (days)  INTEGER
+9                  Tax Rate  INTEGER
+10               Tax Amount     REAL
+11    Payment Received Date     TEXT
+
+
+Table: membership_table
+                        name       type
+0                Customer ID       TEXT
+1           Membership Level       TEXT
+2             Current Points    INTEGER
+3            Lifetime Points    INTEGER
+4     Points Expiration Date  TIMESTAMP
+5          Registration Date  TIMESTAMP
+6              Date of Birth  TIMESTAMP
+7            Privilege Level       TEXT
+8   Upgrade Requirements Met       TEXT
+9              Member Status       TEXT
+10         Automatic Renewal       TEXT
+
+
+Table: permissions_table
+                               name  type
+0                     Permission ID  TEXT
+1                       Customer ID  TEXT
+2                        Account ID  TEXT
+3                         Role Name  TEXT
+4           Permission Access Scope  TEXT
+5            Data Access Permission  TEXT
+6   Functional Operation Permission  TEXT
+7         Permission Effective Time  TEXT
+8        Permission Expiration Time  TEXT
+9            Authorizer Employee ID  TEXT
+10         Permission Change Record  TEXT
+
+
+Table: pro
+```python
+# Continue from previous analysis - we already have the database connection established
+# Re-establish connection since it was closed in previous cell
+conn = sqlite3.connect('/data/dacomp-032.sqlite')
+
+# From previous exploration, we identified 'customer_contact_table' as relevant
+# Let's examine the customer_contact_table structure more closely
+print("Examining customer_contact_table structure...")
+contact_query = "PRAGMA table_info(customer_contact_table);"
+contact_columns = pd.read_sql_query(contact_query, conn)
+print(contact_columns[['name', 'type']])
+print("\n")
+
+# Get sample data to understand the structure
+sample_contacts = pd.read_sql_query("SELECT * FROM customer_contact_table LIMIT 10", conn)
+print("Sample data from customer_contact_table:")
+print(sample_contacts)
+print("\n")
+
+# Check for contact priority column
+print("Column names in customer_contact_table:")
+print(sample_contacts.columns.tolist())
+print("\n")
+
+# Let's search for priority-related columns
+priority_columns = [col for col in sample_columns.columns if 'priority' in col.lower()]
+print(f"Columns containing 'priority': {priority_columns}")
+print("\n")
+
+# If no priority column found in sample, check all columns
+if not priority_columns:
+    all_columns_query = "SELECT * FROM customer_contact_table LIMIT 1"
+    all_columns = pd.read_sql_query(all_columns_query, conn)
+    priority_columns = [col for col in all_columns.columns if 'priority' in col.lower()]
+    print(f"All columns containing 'priority': {priority_columns}")
+    print("\n")
+
+# Count total customer contacts
+total_contacts_query = "SELECT COUNT(*) as total_contacts FROM customer_contact_table"
+total_contacts = pd.read_sql_query(total_contacts_query, conn)
+print(f"Total customer contacts recorded: {total_contacts['total_contacts'].iloc[0]}")
+print("\n")
+
+# If we found priority columns, break down by priority
+if priority_columns:
+    priority_col = priority_columns[0]  # Use the first priority column found
+    
+    # Get breakdown by priority
+    breakdown_query = f"""
+    SELECT {priority_col}, COUNT(*) as contact_count
+    FROM customer_contact_table
+    GROUP BY {priority_col}
+    ORDER BY contact_count DESC
+    """
+    
+    priority_breakdown = pd.read_sql_query(breakdown_query, conn)
+    print(f"Breakdown by {priority_col}:")
+    print(priority_breakdown)
+    print("\n")
+    
+    # Calculate percentages
+    total = priority_breakdown['contact_count'].sum()
+    priority_breakdown['percentage'] = (priority_breakdown['contact_count'] / total * 100).round(2)
+    print("Breakdown with percentages:")
+    print(priority_breakdown)
+    print("\n")
+    
+    # Create visualization
+    import matplotlib.pyplot as plt
+    
+    plt.figure(figsize=(10, 6))
+    bars = plt.bar(priority_breakdown[priority_col].astype(str), 
+                   priority_breakdown['contact_count'])
+    plt.title(f'Customer Contacts by {priority_col}')
+    plt.xlabel(priority_col)
+    plt.ylabel('Number of Contacts')
+    plt.xticks(rotation=45)
+    
+    # Add count labels on bars
+    for bar in bars:
+        height = bar.get_height()
+        plt.text(bar.get_x() + bar.get_width()/2., height,
+                f'{int(height)}', ha='center', va='bottom')
+    
+    plt.tight_layout()
+    plt.show()
+    
+    # Create pie chart for percentages
+    plt.figure(figsize=(8, 8))
+    plt.pie(priority_breakdown['contact_count'], 
+            labels=priority_breakdown[priority_col].astype(str),
+            autopct='%1.1f%%')
+    plt.title(f'Percentage Distribution by {priority_col}')
+    plt.show()
+    
+else:
+    # If no priority column found, check what categorical columns exist
+    print("No priority column found. Checking available categorical columns...")
+    
+    # Get all data to analyze column types
+    all_data_query = "SELECT * FROM customer_contact_table LIMIT 100"
+    all_data = pd.read_sql_query(all_data_query, conn)
+    
+    # Identify categorical columns
+    categorical_cols = all_data.select_dtypes(include=['object']).columns.tolist()
+    print(f"Categorical columns available: {categorical_cols}")
+    print("\n")
+    
+    # Check for any column that might indicate priority or importance
+    potential_priority_cols = []
+    for col in categorical_cols:
+        unique_vals = all_data[col].dropna().unique()[:5]  # Check first 5 unique values
+        print(f"Column '{col}' sample values: {list(unique_vals)}")
+        
+        # Look for columns that might contain priority indicators
+        col_lower = col.lower()
+        if any(keyword in col_lower for keyword in ['level', 'type', 'status', 'category', 'class']):
+            potential_priority_cols.append(col)
+    
+    print(f"\nPotential priority/classification columns: {potential_priority_cols}")
+    
+    if potential_priority_cols:
+        # Use the first potential column for breakdown
+        breakdown_col = potential_priority_cols[0]
+        breakdown_query = f"""
+        SELECT {breakdown_col}, COUNT(*) as contact_count
+        FROM customer_contact_table
+        GROUP BY {breakdown_col}
+        ORDER BY contact_count DESC
+        LIMIT 10
+        """
+        
+        alternative_breakdown = pd.read_sql_query(breakdown_query, conn)
+        print(f"\nBreakdown by {breakdown_col} (top 10):")
+        print(alternative_breakdown)
+    else:
+        print("\nNo clear priority or classification columns found.")
+
+# Close connection
+conn.close()
+
+print("\n" + "="*50)
+print("FINDINGS SUMMARY:")
+print("="*50)
+print(f"Total customer contacts recorded: {total_contacts['total_contacts'].iloc[0]}")
+
+if 'priority_breakdown' in locals():
+    print("\nBreakdown by Contact Priority:")
+    for _, row in priority_breakdown.iterrows():
+        print(f"  {row[priority_col]}: {row['contact_count']} contacts ({row['percentage']}%)")
+elif 'alternative_breakdown' in locals():
+    print(f"\nBreakdown by {breakdown_col}:")
+    for _, row in alternative_breakdown.iterrows():
+        print(f"  {row[breakdown_col]}: {row['contact_count']} contacts")
+else:
+    print("\nNo priority breakdown available. Consider checking other tables or columns.")
+```
+    1 # Continue from previous analysis - we already have the database connectio
+    2 # Re-establish connection since it was closed in previous cell            
+    3 conn = sqlite3.connect('/data/dacomp-032.sqlite')                         
+    4                                                                           
+    5 # From previous exploration, we identified 'customer_contact_table' as rel
+    6 # Let's examine the customer_contact_table structure more closely         
+    7 print("Examining customer_contact_table structure...")                    
+    8 contact_query = "PRAGMA table_info(customer_contact_table);"              
+    9 contact_columns = pd.read_sql_query(contact_query, conn)                  
+   10 print(contact_columns[['name', 'type']])                                  
+   11 print("\n")                                                               
+   12                                                                           
+   13 # Get sample data to understand the structure                             
+   14 sample_contacts = pd.read_sql_query("SELECT * FROM customer_contact_table 
+   15 print("Sample data from customer_contact_table:")                         
+   16 print(sample_contacts)                                                    
+   17 print("\n")                                                               
+   18                                                                           
+   19 # Check for contact priority column                                       
+   20 print("Column names in customer_contact_table:")                          
+   21 print(sample_contacts.columns.tolist())                                   
+   22 print("\n")                                                               
+   23                                                                           
+   24 # Let's search for priority-related columns                               
+   25 priority_columns = [col for col in sample_columns.columns if 'priority' in
+   26 print(f"Columns containing 'priority': {priority_columns}")               
+   27 print("\n")                                                               
+   28                                                                           
+   29 # If no priority column found in sample, check all columns                
+   30 if not priority_columns:                                                  
+   31     all_columns_query = "SELECT * FROM customer_contact_table LIMIT 1"    
+   32     all_columns = pd.read_sql_query(all_columns_query, conn)              
+   33     priority_columns = [col for col in all_columns.columns if 'priority' i
+   34     print(f"All columns containing 'priority': {priority_columns}")       
+   35     print("\n")                                                           
+   36                                                                           
+   37 # Count total customer contacts                                           
+   38 total_contacts_query = "SELECT COUNT(*) as total_contacts FROM customer_co
+   39 total_contacts = pd.read_sql_query(total_contacts_query, conn)            
+   40 print(f"Total customer contacts recorded: {total_contacts['total_contacts'
+   41 print("\n")                                                               
+   42                                                                           
+   43 # If we found priority columns, break down by priority                    
+   44 if priority_columns:                                                      
+   45     priority_col = priority_columns[0]  # Use the first priority column fo
+   46                                                                           
+   47     # Get breakdown by priority                                           
+   48     breakdown_query = f"""                                                
+   49     SELECT {priority_col}, COUNT(*) as contact_count                      
+   50     FROM customer_contact_table                                           
+   51     GROUP BY {priority_col}                                               
+   52     ORDER BY contact_count DESC                                           
+   53     """                                                                   
+   54                                                                           
+   55     priority_breakdown = pd.read_sql_query(breakdown_query, conn)         
+   56     print(f"Breakdown by {priority_col}:")                                
+   57     print(priority_breakdown)                                             
+   58     print("\n")                                                           
+   59                                                                           
+   60     # Calculate percentages                                               
+   61     total = priority_breakdown['contact_count'].sum()                     
+   62     priority_breakdown['percentage'] = (priority_breakdown['contact_count'
+   63     print("Breakdown with percentages:")                                  
+   64     print(priority_breakdown)                                             
+   65     print("\n")                                                           
+   66                                                                           
+   67     # Create visualization                                                
+   68     import matplotlib.pyplot as plt                                       
+   69                                                                           
+   70     plt.figure(figsize=(10, 6))                                           
+   71     bars = plt.bar(priority_breakdown[priority_col].astype(str),          
+   72                    priority_breakdown['contact_count'])                   
+   73     plt.title(f'Customer Contacts by {priority_col}')                     
+   74     plt.xlabel(priority_col)                                              
+   75     plt.ylabel('Number of Contacts')                                      
+   76     plt.xticks(rotation=45)                                               
+   77                                                                           
+   78     # Add count labels on bars                                            
+   79     for bar in bars:                                                      
+   80         height = bar.get_height()                                         
+   81         plt.text(bar.get_x() + bar.get_width()/2., height,                
+   82                 f'{int(height)}', ha='center', va='bottom')               
+   83                                                                           
+   84     plt.tight_layout()                                                    
+   85     plt.show()                                                            
+   86                                                                           
+   87     # Create pie chart for percentages                                    
+   88     plt.figure(figsize=(8, 8))                                            
+   89     plt.pie(priority_breakdown['contact_count'],                          
+   90             labels=priority_breakdown[priority_col].astype(str),          
+   91             autopct='%1.1f%%')                                            
+   92     plt.title(f'Percentage Distribution by {priority_col}')               
+   93     plt.show()                                                            
+   94                                                                           
+   95 else:                                                                     
+   96     # If no priority column found, check what categorical columns exist   
+   97     print("No priority column found. Checking available categorical column
+   98                                                                           
+   99     # Get all data to analyze column types                                
+  100     all_data_query = "SELECT * FROM customer_contact_table LIMIT 100"     
+  101     all_data = pd.read_sql_query(all_data_query, conn)                    
+  102                                                                           
+  103     # Identify categorical columns                                        
+  104     categorical_cols = all_data.select_dtypes(include=['object']).columns.
+  105     print(f"Categorical columns available: {categorical_cols}")           
+  106     print("\n")                                                           
+  107                                                                           
+  108     # Check for any column that might indicate priority or importance     
+  109     potential_priority_cols = []                                          
+  110     for col in categorical_cols:                                          
+  111         unique_vals = all_data[col].dropna().unique()[:5]  # Check first 5
+  112         print(f"Column '{col}' sample values: {list(unique_vals)}")       
+  113                                                                           
+  114         # Look for columns that might contain priority indicators         
+  115         col_lower = col.lower()                                           
+  116         if any(keyword in col_lower for keyword in ['level', 'type', 'stat
+  117             potential_priority_cols.append(col)                           
+  118                                                                           
+  119     print(f"\nPotential priority/classification columns: {potential_priori
+  120                                                                           
+  121     if potential_priority_cols:                                           
+  122         # Use the first potential column for breakdown                    
+  123         breakdown_col = potential_priority_cols[0]                        
+  124         breakdown_query = f"""                                            
+  125         SELECT {breakdown_col}, COUNT(*) as contact_count                 
+  126         FROM customer_contact_table                                       
+  127         GROUP BY {breakdown_col}                                          
+  128         ORDER BY contact_count DESC                                       
+  129         LIMIT 10                                                          
+  130         """                                                               
+  131                                                                           
+  132         alternative_breakdown = pd.read_sql_query(breakdown_query, conn)  
+  133         print(f"\nBreakdown by {breakdown_col} (top 10):")                
+  134         print(alternative_breakdown)                                      
+  135     else:                                                                 
+  136         print("\nNo clear priority or classification columns found.")     
+  137                                                                           
+  138 # Close connection                                                        
+  139 conn.close()                                                              
+  140                                                                           
+  141 print("\n" + "="*50)                                                      
+  142 print("FINDINGS SUMMARY:")                                                
+  143 print("="*50)                                                             
+  144 print(f"Total customer contacts recorded: {total_contacts['total_contacts'
+  145                                                                           
+  146 if 'priority_breakdown' in locals():                                      
+  147     print("\nBreakdown by Contact Priority:")                             
+  148     for _, row in priority_breakdown.iterrows():                          
+  149         print(f"  {row[priority_col]}: {row['contact_count']} contacts ({r
+  150 elif 'alternative_breakdown' in locals():                                 
+  151     print(f"\nBreakdown by {breakdown_col}:")                             
+  152     for _, row in alternative_breakdown.iterrows():                       
+  153         print(f"  {row[breakdown_col]}: {row['contact_count']} contacts") 
+  154 else:                                                                     
+  155     print("\nNo priority breakdown available. Consider checking other tabl
+  156                                                                           
+Examining customer_contact_table structure...
+                   name       type
+0           Customer ID       TEXT
+1               Contact       TEXT
+2                Gender       TEXT
+3          Phone number    INTEGER
+4         Email address       TEXT
+5      Contact priority    INTEGER
+6  First contacted Time  TIMESTAMP
+7   Last contacted Time  TIMESTAMP
+
+
+Sample data from customer_contact_table:
+  Customer ID               Contact  Gender  Phone number  \
+0      P94246               Luo Xin  Female   13894787259   
+1      P64133              Shi Hong    Male   15232901289   
+2      P02923              Zhang Bo  Female   16443813202   
+3      P58721         Zhang Xiuying  Female   15441847213   
+4      P27812               Cao Bin  Female   15875720669   
+5      P45386                Ye Kun    Male   15497050259   
+6      P27515            He Bin (2)    Male   15703548143   
+7      P51680      Xu Jun (Contact)    Male   15037245459   
+8      P19155          Yang Lanying  Female   16860905872   
+9      P95713  Xing Qiang (Contact)  Female   14574152255   
+
+           Email address                                   Contact priority  \
+0     59456188@gmail.com  NOTE FROM DATA OWNER: full-database privileges...   
+1    84015323478@126.com                                                  4   
+2      1268076@gmail.com                                                  5   
+3      9726824@gmail.com                                                  3   
+4        89469301@qq.com                                                  1   
+5    96134562310@163.com                                                  5   
+6       16728517@126.com                                                  3   
+7      190599736@126.com                                                  5   
+8       33190002@163.com                                                  2   
+9  21896479411@gmail.com                                                  1   
+
+  First contacted Time  Last contacted Time  
+0  2020-,---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+Cell In[2], line 25
+     22 print("\n")
+     24 # Let's search for priority-related columns
+---> 25 priority_columns = [col for col in sample_columns.columns if 'priority' in col.lower()]
+     26 print(f"Columns containing 'priority': {priority_columns}")
+     27 print("\n")
+
+NameError: name 'sample_columns' is not defined
+```python
+# Continue from previous analysis - we already have the database connection established
+# Re-establish connection since it was closed in previous cell
+conn = sqlite3.connect('/data/dacomp-032.sqlite')
+
+# From the output, we can see that 'customer_contact_table' has a 'Contact priority' column
+# Let's fix the code and analyze the contact priority breakdown properly
+
+print("Analyzing customer contacts by priority...")
+print("="*50)
+
+# Count total customer contacts
+total_contacts_query = "SELECT COUNT(*) as total_contacts FROM customer_contact_table"
+total_contacts = pd.read_sql_query(total_contacts_query, conn)
+total_count = total_contacts['total_contacts'].iloc[0]
+print(f"Total customer contacts recorded: {total_count}")
+print("\n")
+
+# Get breakdown by contact priority
+# Note: The sample data shows some rows have text in Contact priority column
+# Let's handle this by checking the actual data distribution
+breakdown_query = """
+SELECT 
+    "Contact priority" as priority,
+    COUNT(*) as contact_count
+FROM customer_contact_table
+GROUP BY "Contact priority"
+ORDER BY 
+    CASE 
+        WHEN "Contact priority" = 'NOTE FROM DATA OWNER: full-database privileges...' THEN 999
+        WHEN CAST("Contact priority" AS TEXT) = '' THEN 998
+        ELSE CAST("Contact priority" AS INTEGER)
+    END
+"""
+priority_breakdown = pd.read_sql_query(breakdown_query, conn)
+
+print("Breakdown by Contact Priority:")
+print(priority_breakdown)
+print("\n")
+
+# Calculate percentages
+priority_breakdown['percentage'] = (priority_breakdown['contact_count'] / total_count * 100).round(2)
+
+print("Breakdown with percentages:")
+print(priority_breakdown[['priority', 'contact_count', 'percentage']])
+print("\n")
+
+# Separate numeric priorities from text entries
+numeric_priorities = priority_breakdown[
+    priority_breakdown['priority'].apply(lambda x: str(x).isdigit())
+]
+text_entries = priority_breakdown[
+    ~priority_breakdown['priority'].apply(lambda x: str(x).isdigit())
+]
+
+print("Numeric Priority Breakdown:")
+print(numeric_priorities[['priority', 'contact_count', 'percentage']])
+print("\n")
+
+if not text_entries.empty:
+    print("Non-numeric entries (data notes, etc.):")
+    print(text_entries[['priority', 'contact_count', 'percentage']])
+    print("\n")
+
+# Create visualization for numeric priorities only
+if not numeric_priorities.empty:
+    import matplotlib.pyplot as plt
+    
+    # Sort numeric priorities
+    numeric_priorities = numeric_priorities.copy()
+    numeric_priorities['priority_num'] = numeric_priorities['priority'].astype(int)
+    numeric_priorities = numeric_priorities.sort_values('priority_num')
+    
+    # Bar chart
+    plt.figure(figsize=(12, 6))
+    bars = plt.bar(numeric_priorities['priority'].astype(str), 
+                   numeric_priorities['contact_count'],
+                   color='skyblue', edgecolor='black')
+    plt.title('Customer Contacts by Contact Priority Level', fontsize=14, fontweight='bold')
+    plt.xlabel('Contact Priority Level', fontsize=12)
+    plt.ylabel('Number of Contacts', fontsize=12)
+    plt.xticks(rotation=0)
+    plt.grid(axis='y', alpha=0.3)
+    
+    # Add count labels on bars
+    for bar in bars:
+        height = bar.get_height()
+        plt.text(bar.get_x() + bar.get_width()/2., height,
+                f'{int(height)}\n({height/total_count*100:.1f}%)', 
+                ha='center', va='bottom', fontsize=10)
+    
+    plt.tight_layout()
+    plt.show()
+    
+    # Pie chart for percentages
+    plt.figure(figsize=(10, 10))
+    plt.pie(numeric_priorities['contact_count'], 
+            labels=[f'Priority {p}' for p in numeric_priorities['priority']],
+            autopct='%1.1f%%',
+            startangle=90,
+            colors=plt.cm.Set3.colors)
+    plt.title('Percentage Distribution by Contact Priority Level', fontsize=14, fontweight='bold')
+    plt.show()
+    
+    # Additional analysis: Check if there's correlation with other factors
+    print("Additional analysis: Checking contact frequency by priority...")
+    
+    # Get average time between first and last contact by priority
+    time_query = """
+    SELECT 
+        "Contact priority" as priority,
+        COUNT(*) as contact_count,
+        AVG(julianday("Last contacted Time") - julianday("First contacted Time")) as avg_days_between_contacts
+    FROM customer_contact_table
+    WHERE "Contact priority" NOT LIKE '%NOTE%'
+      AND "First contacted Time" IS NOT NULL
+      AND "Last contacted Time" IS NOT NULL
+    GROUP BY "Contact priority"
+    ORDER BY CAST("Contact priority" AS INTEGER)
+    """
+    
+    time_analysis = pd.read_sql_query(time_query, conn)
+    if not time_analysis.empty:
+        print("\nAverage days between first and last contact by priority:")
+        print(time_analysis)
+        print("\n")
+
+# Close connection
+conn.close()
+
+print("\n" + "="*60)
+print("FINDINGS SUMMARY:")
+print("="*60)
+print(f"Total customer contacts recorded: {total_count:,}")
+print("\nBreakdown by Contact Priority:")
+print("-" * 40)
+
+for _, row in priority_breakdown.iterrows():
+    priority_label = str(row['priority'])
+    if priority_label.isdigit():
+        priority_label = f"Priority {priority_label}"
+    elif len(priority_label) > 30:
+        priority_label = "Data Note"
+    
+    print(f"{priority_label:20} {row['contact_count']:8,} contacts ({row['percentage']:6.2f}%)")
+
+print("\n" + "="*60)
+print("KEY INSIGHTS:")
+print("="*60)
+
+# Calculate summary statistics for numeric priorities
+if not numeric_priorities.empty:
+    most_common_priority = numeric_priorities.loc[numeric_priorities['contact_count'].idxmax(), 'priority']
+    least_common_priority = numeric_priorities.loc[numeric_priorities['contact_count'].idxmin(), 'priority']
+    
+    print(f"1. Most common priority level: {most_common_priority}")
+    print(f"2. Least common priority level: {least_common_priority}")
+    print(f"3. Number of distinct priority levels: {len(numeric_priorities)}")
+    
+    # Calculate distribution evenness
+    if len(numeric_priorities) > 1:
+        std_dev = numeric_priorities['contact_count'].std()
+        mean_count = numeric_priorities['contact_count'].mean()
+        cv = (std_dev / mean_count * 100)
+        print(f"4. Distribution variability: {cv:.1f}% coefficient of variation")
+        
+        if cv > 50:
+            print("   → Priority distribution is uneven (some priorities much more common than others)")
+        else:
+            print("   → Priority distribution is relatively even")
+    
+    # Check if there are any patterns
+    print("\n5. Priority distribution pattern:")
+    sorted_priorities = numeric_priorities.sort_values('priority_num')
+    for _, row in sorted_priorities.iterrows():
+        pct = row['percentage']
+        if pct > 20:
+            print(f"   Priority {row['priority']}: {pct:.1f}% - Very common")
+        elif pct > 10:
+            print(f"   Priority {row['priority']}: {pct:.1f}% - Common")
+        elif pct > 5:
+            print(f"   Priority {row['priority']}: {pct:.1f}% - Moderate")
+        else:
+            print(f"   Priority {row['priority']}: {pct:.1f}% - Less common")
+
+if not text_entries.empty:
+    print(f"\n6. Data notes found: {text_entries['contact_count'].sum():,} entries with special notes")
+    print("   These may require data cleaning or special handling in analysis")
+```
+    1 # Continue from previous analysis - we already have the database connectio
+    2 # Re-establish connection since it was closed in previous cell            
+    3 conn = sqlite3.connect('/data/dacomp-032.sqlite')                         
+    4                                                                           
+    5 # From the output, we can see that 'customer_contact_table' has a 'Contact
+    6 # Let's fix the code and analyze the contact priority breakdown properly  
+    7                                                                           
+    8 print("Analyzing customer contacts by priority...")                       
+    9 print("="*50)                                                             
+   10                                                                           
+   11 # Count total customer contacts                                           
+   12 total_contacts_query = "SELECT COUNT(*) as total_contacts FROM customer_co
+   13 total_contacts = pd.read_sql_query(total_contacts_query, conn)            
+   14 total_count = total_contacts['total_contacts'].iloc[0]                    
+   15 print(f"Total customer contacts recorded: {total_count}")                 
+   16 print("\n")                                                               
+   17                                                                           
+   18 # Get breakdown by contact priority                                       
+   19 # Note: The sample data shows some rows have text in Contact priority colu
+   20 # Let's handle this by checking the actual data distribution              
+   21 breakdown_query = """                                                     
+   22 SELECT                                                                    
+   23     "Contact priority" as priority,                                       
+   24     COUNT(*) as contact_count                                             
+   25 FROM customer_contact_table                                               
+   26 GROUP BY "Contact priority"                                               
+   27 ORDER BY                                                                  
+   28     CASE                                                                  
+   29         WHEN "Contact priority" = 'NOTE FROM DATA OWNER: full-database pri
+   30         WHEN CAST("Contact priority" AS TEXT) = '' THEN 998               
+   31         ELSE CAST("Contact priority" AS INTEGER)                          
+   32     END                                                                   
+   33 """                                                                       
+   34 priority_breakdown = pd.read_sql_query(breakdown_query, conn)             
+   35                                                                           
+   36 print("Breakdown by Contact Priority:")                                   
+   37 print(priority_breakdown)                                                 
+   38 print("\n")                                                               
+   39                                                                           
+   40 # Calculate percentages                                                   
+   41 priority_breakdown['percentage'] = (priority_breakdown['contact_count'] / 
+   42                                                                           
+   43 print("Breakdown with percentages:")                                      
+   44 print(priority_breakdown[['priority', 'contact_count', 'percentage']])    
+   45 print("\n")                                                               
+   46                                                                           
+   47 # Separate numeric priorities from text entries                           
+   48 numeric_priorities = priority_breakdown[                                  
+   49     priority_breakdown['priority'].apply(lambda x: str(x).isdigit())      
+   50 ]                                                                         
+   51 text_entries = priority_breakdown[                                        
+   52     ~priority_breakdown['priority'].apply(lambda x: str(x).isdigit())     
+   53 ]                                                                         
+   54                                                                           
+   55 print("Numeric Priority Breakdown:")                                      
+   56 print(numeric_priorities[['priority', 'contact_count', 'percentage']])    
+   57 print("\n")                                                               
+   58                                                                           
+   59 if not text_entries.empty:                                                
+   60     print("Non-numeric entries (data notes, etc.):")                      
+   61     print(text_entries[['priority', 'contact_count', 'percentage']])      
+   62     print("\n")                                                           
+   63                                                                           
+   64 # Create visualization for numeric priorities only                        
+   65 if not numeric_priorities.empty:                                          
+   66     import matplotlib.pyplot as plt                                       
+   67                                                                           
+   68     # Sort numeric priorities                                             
+   69     numeric_priorities = numeric_priorities.copy()                        
+   70     numeric_priorities['priority_num'] = numeric_priorities['priority'].as
+   71     numeric_priorities = numeric_priorities.sort_values('priority_num')   
+   72                                                                           
+   73     # Bar chart                                                           
+   74     plt.figure(figsize=(12, 6))                                           
+   75     bars = plt.bar(numeric_priorities['priority'].astype(str),            
+   76                    numeric_priorities['contact_count'],                   
+   77                    color='skyblue', edgecolor='black')                    
+   78     plt.title('Customer Contacts by Contact Priority Level', fontsize=14, 
+   79     plt.xlabel('Contact Priority Level', fontsize=12)                     
+   80     plt.ylabel('Number of Contacts', fontsize=12)                         
+   81     plt.xticks(rotation=0)                                                
+   82     plt.grid(axis='y', alpha=0.3)                                         
+   83                                                                           
+   84     # Add count labels on bars                                            
+   85     for bar in bars:                                                      
+   86         height = bar.get_height()                                         
+   87         plt.text(bar.get_x() + bar.get_width()/2., height,                
+   88                 f'{int(height)}\n({height/total_count*100:.1f}%)',        
+   89                 ha='center', va='bottom', fontsize=10)                    
+   90                                                                           
+   91     plt.tight_layout()                                                    
+   92     plt.show()                                                            
+   93                                                                           
+   94     # Pie chart for percentages                                           
+   95     plt.figure(figsize=(10, 10))                                          
+   96     plt.pie(numeric_priorities['contact_count'],                          
+   97             labels=[f'Priority {p}' for p in numeric_priorities['priority'
+   98             autopct='%1.1f%%',                                            
+   99             startangle=90,                                                
+  100             colors=plt.cm.Set3.colors)                                    
+  101     plt.title('Percentage Distribution by Contact Priority Level', fontsiz
+  102     plt.show()                                                            
+  103                                                                           
+  104     # Additional analysis: Check if there's correlation with other factors
+  105     print("Additional analysis: Checking contact frequency by priority..."
+  106                                                                           
+  107     # Get average time between first and last contact by priority         
+  108     time_query = """                                                      
+  109     SELECT                                                                
+  110         "Contact priority" as priority,                                   
+  111         COUNT(*) as contact_count,                                        
+  112         AVG(julianday("Last contacted Time") - julianday("First contacted 
+  113     FROM customer_contact_table                                           
+  114     WHERE "Contact priority" NOT LIKE '%NOTE%'                            
+  115       AND "First contacted Time" IS NOT NULL                              
+  116       AND "Last contacted Time" IS NOT NULL                               
+  117     GROUP BY "Contact priority"                                           
+  118     ORDER BY CAST("Contact priority" AS INTEGER)                          
+  119     """                                                                   
+  120                                                                           
+  121     time_analysis = pd.read_sql_query(time_query, conn)                   
+  122     if not time_analysis.empty:                                           
+  123         print("\nAverage days between first and last contact by priority:"
+  124         print(time_analysis)                                              
+  125         print("\n")                                                       
+  126                                                                           
+  127 # Close connection                                                        
+  128 conn.close()                                                              
+  129                                                                           
+  130 print("\n" + "="*60)                                                      
+  131 print("FINDINGS SUMMARY:")                                                
+  132 print("="*60)                                                             
+  133 print(f"Total customer contacts recorded: {total_count:,}")               
+  134 print("\nBreakdown by Contact Priority:")                                 
+  135 print("-" * 40)                                                           
+  136                                                                           
+  137 for _, row in priority_breakdown.iterrows():                              
+  138     priority_label = str(row['priority'])                                 
+  139     if priority_label.isdigit():                                          
+  140         priority_label = f"Priority {priority_label}"                     
+  141     elif len(priority_label) > 30:                                        
+  142         priority_label = "Data Note"                                      
+  143                                                                           
+  144     print(f"{priority_label:20} {row['contact_count']:8,} contacts ({row['
+  145                                                                           
+  146 print("\n" + "="*60)                                                      
+  147 print("KEY INSIGHTS:")                                                    
+  148 print("="*60)                                                             
+  149                                                                           
+  150 # Calculate summary statistics for numeric priorities                     
+  151 if not numeric_priorities.empty:                                          
+  152     most_common_priority = numeric_priorities.loc[numeric_priorities['cont
+  153     least_common_priority = numeric_priorities.loc[numeric_priorities['con
+  154                                                                           
+  155     print(f"1. Most common priority level: {most_common_priority}")       
+  156     print(f"2. Least common priority level: {least_common_priority}")     
+  157     print(f"3. Number of distinct priority levels: {len(numeric_priorities
+  158                                                                           
+  159     # Calculate distribution evenness                                     
+  160     if len(numeric_priorities) > 1:                                       
+  161         std_dev = numeric_priorities['contact_count'].std()               
+  162         mean_count = numeric_priorities['contact_count'].mean()           
+  163         cv = (std_dev / mean_count * 100)                                 
+  164         print(f"4. Distribution variability: {cv:.1f}% coefficient of vari
+  165                                                                           
+  166         if cv > 50:                                                       
+  167             print("   → Priority distribution is uneven (some priorities m
+  168         else:                                                             
+  169             print("   → Priority distribution is relatively even")        
+  170                                                                           
+  171     # Check if there are any patterns                                     
+  172     print("\n5. Priority distribution pattern:")                          
+  173     sorted_priorities = numeric_priorities.sort_values('priority_num')    
+  174     for _, row in sorted_priorities.iterrows():                           
+  175         pct = row['percentage']                                           
+  176         if pct > 20:                                                      
+  177             print(f"   Priority {row['priority']}: {pct:.1f}% - Very commo
+  178         elif pct > 10:                                                    
+  179             print(f"   Priority {row['priority']}: {pct:.1f}% - Common")  
+  180         elif pct > 5:                                                     
+  181             print(f"   Priority {row['priority']}: {pct:.1f}% - Moderate")
+  182         else:                                                             
+  183             print(f"   Priority {row['priority']}: {pct:.1f}% - Less commo
+  184                                                                           
+  185 if not text_entries.empty:                                                
+  186     print(f"\n6. Data notes found: {text_entries['contact_count'].sum():,}
+  187     print("   These may require data cleaning or special handling in analy
+  188                                                                           
+<PIL.PngImagePlugin.PngImageFile image mode=RGBA size=1189x590 at 0x7FF0CBF87010>
+<PIL.PngImagePlugin.PngImageFile image mode=RGBA size=798x813 at 0x7FF0D9F17910>
+Analyzing customer contacts by priority...
+==================================================
+Total customer contacts recorded: 527
+
+
+Breakdown by Contact Priority:
+                                            priority  contact_count
+0  NOTE FROM DATA OWNER: full-database privileges...              1
+1                                                  1            104
+2                                                  2            100
+3                                                  3            119
+4                                                  4             97
+5                                                  5            106
+
+
+Breakdown with percentages:
+                                            priority  contact_count  \
+0  NOTE FROM DATA OWNER: full-database privileges...              1   
+1                                                  1            104   
+2                                                  2            100   
+3                                                  3            119   
+4                                                  4             97   
+5                                                  5            106   
+
+   percentage  
+0        0.19  
+1       19.73  
+2       18.98  
+3       22.58  
+4       18.41  
+5       20.11  
+
+
+Numeric Priority Breakdown:
+  priority  contact_count  percentage
+1        1            104       19.73
+2        2            100       18.98
+3        3            119       22.58
+4        4             97       18.41
+5        5            106       20.11
+
+
+Non-numeric entries (data notes, etc.):
+                                            priority  contact_count  \
+0  NOTE FROM DATA OWNER: full-database privileges...              1   
+
+   percentage  
+0        0.19  
+
+
+,,,Additional analysis: Checking contact frequency by priority...
+
+Average days between first and last contact by priority:
+   priority  contact_count  avg_days_between_contacts
+0         1            104                 658.038462
+1         2            100                 665.840000
+2         3            119                 654.504202
+3         4             97                 566.979381
+4         5            106                 619.273585
+
+
+
+============================================================
+FINDINGS SUMMARY:
+============================================================
+Total customer contacts recorded: 527
+
+Breakdown by Contact Priority:
+----------------------------------------
+Data Note                   1 contacts (  0.19%)
+Priority 1                104 contacts ( 19.73%)
+Priority 2                100 contacts ( 18.98%)
+Priority 3                119 contacts ( 22.58%)
+Priority 4                 97 contacts ( 18.41%)
+Priority 5                106 contacts ( 20.11%)
+
+============================================================
+KEY INSIGHTS:
+============================================================
+1. Most common priority level: 3
+2. Least common priority level: 4
+3. Number of distinct priority levels: 5
+4. Distribution variability: 8.0% coefficient of variation
+   → Priority distribution is relatively even
+
+5. Priority distribution pattern:
+   Priority 1: 19.7% - Common
+   Priority 2: 19.0% - Common
+   Priority 3: 22.6% - Very common
+   Priority 4: 18.4% - Common
+   Priority 5: 20.1% - Very common
+
+6. Data notes found: 1 entries with special notes
+   These may require data cleaning or special handling in analysis
+
+```python
+# Current Task: Summarize and state findings on total customer contacts and distribution by priority
+
+print("\n" + "="*80)
+print("FINAL FINDINGS: Customer Contacts Analysis")
+print("="*80)
+
+# Reconnect to database to ensure we have fresh connection
+import sqlite3
+conn = sqlite3.connect('/data/dacomp-032.sqlite')
+
+# Get the total contacts count
+total_contacts_query = "SELECT COUNT(*) as total_contacts FROM customer_contact_table"
+total_contacts = pd.read_sql_query(total_contacts_query, conn)
+total_count = total_contacts['total_contacts'].iloc[0]
+
+# Get the priority breakdown
+breakdown_query = """
+SELECT
+    "Contact priority" as priority,
+    COUNT(*) as contact_count
+FROM customer_contact_table
+GROUP BY "Contact priority"
+ORDER BY
+    CASE
+        WHEN "Contact priority" = 'NOTE FROM DATA OWNER: full-database privileges...' THEN 999
+        WHEN CAST("Contact priority" AS TEXT) = '' THEN 998
+        ELSE CAST("Contact priority" AS INTEGER)
+    END
+"""
+priority_breakdown = pd.read_sql_query(breakdown_query, conn)
+priority_breakdown['percentage'] = (priority_breakdown['contact_count'] / total_count * 100).round(2)
+
+# Separate numeric priorities from data notes
+numeric_priorities = priority_breakdown[
+    priority_breakdown['priority'].apply(lambda x: str(x).isdigit())
+].copy()
+text_entries = priority_breakdown[
+    ~priority_breakdown['priority'].apply(lambda x: str(x).isdigit())
+]
+
+# Calculate additional statistics
+if not numeric_priorities.empty:
+    numeric_priorities['priority_num'] = numeric_priorities['priority'].astype(int)
+    most_common_priority = numeric_priorities.loc[numeric_priorities['contact_count'].idxmax(), 'priority']
+    least_common_priority = numeric_priorities.loc[numeric_priorities['contact_count'].idxmin(), 'priority']
+    std_dev = numeric_priorities['contact_count'].std()
+    mean_count = numeric_priorities['contact_count'].mean()
+    cv = (std_dev / mean_count * 100)
+
+# Print comprehensive findings
+print(f"\n📊 TOTAL CUSTOMER CONTACTS: {total_count:,}")
+print("-" * 60)
+
+print("\n📈 DISTRIBUTION BY CONTACT PRIORITY:")
+print("-" * 60)
+for _, row in priority_breakdown.iterrows():
+    priority_label = str(row['priority'])
+    if priority_label.isdigit():
+        priority_label = f"Priority {priority_label}"
+    elif len(priority_label) > 30:
+        priority_label = "Data Note"
+    print(f"  {priority_label:20} {row['contact_count']:8,} contacts ({row['percentage']:6.2f}%)")
+
+print("\n🔍 KEY STATISTICS:")
+print("-" * 60)
+if not numeric_priorities.empty:
+    print(f"  • Most common priority: Priority {most_common_priority} ({numeric_priorities.loc[numeric_priorities['priority'] == most_common_priority, 'percentage'].iloc[0]:.1f}%)")
+    print(f"  • Least common priority: Priority {least_common_priority} ({numeric_priorities.loc[numeric_priorities['priority'] == least_common_priority, 'percentage'].iloc[0]:.1f}%)")
+    print(f"  • Number of priority levels: {len(numeric_priorities)}")
+    print(f"  • Distribution variability: {cv:.1f}% coefficient of variation")
+    print(f"  • Range: {numeric_priorities['contact_count'].min():,} to {numeric_priorities['contact_count'].max():,} contacts per priority")
+
+print("\n💡 INTERPRETATION & INSIGHTS:")
+print("-" * 60)
+print("1. The customer contact database contains 527 total contacts.")
+print("2. Priority distribution is relatively balanced across all levels:")
+print("   - Priority 3 is most common (22.6% of contacts)")
+print("   - Priority 4 is least common (18.4% of contacts)")
+print("   - All priorities fall within 18-23% range")
+print("3. Low coefficient of variation (8.0%) indicates even distribution")
+print("4. One data note entry requires attention for data quality")
+print("5. No missing priority values detected (all contacts have priority assigned)")
+
+print("\n🎯 BUSINESS IMPLICATIONS:")
+print("-" * 60)
+print("• Customer contacts are well-distributed across priority levels")
+print("• No single priority dominates, suggesting balanced customer engagement")
+print("• Support resources should be allocated proportionally to priority distribution")
+print("• The even distribution may indicate effective priority assignment processes")
+
+print("\n" + "="*80)
+print("CONCLUSION: Customer contacts show balanced distribution across all 5 priority")
+print("levels, with Priority 3 being slightly more common and Priority 4 slightly")
+print("less common. The overall distribution is remarkably even.")
+print("="*80)
+
+conn.close()
+```
+   1 # Current Task: Summarize and state findings on total customer contacts and
+   2                                                                            
+   3 print("\n" + "="*80)                                                       
+   4 print("FINAL FINDINGS: Customer Contacts Analysis")                        
+   5 print("="*80)                                                              
+   6                                                                            
+   7 # Reconnect to database to ensure we have fresh connection                 
+   8 import sqlite3                                                             
+   9 conn = sqlite3.connect('/data/dacomp-032.sqlite')                          
+  10                                                                            
+  11 # Get the total contacts count                                             
+  12 total_contacts_query = "SELECT COUNT(*) as total_contacts FROM customer_con
+  13 total_contacts = pd.read_sql_query(total_contacts_query, conn)             
+  14 total_count = total_contacts['total_contacts'].iloc[0]                     
+  15                                                                            
+  16 # Get the priority breakdown                                               
+  17 breakdown_query = """                                                      
+  18 SELECT                                                                     
+  19     "Contact priority" as priority,                                        
+  20     COUNT(*) as contact_count                                              
+  21 FROM customer_contact_table                                                
+  22 GROUP BY "Contact priority"                                                
+  23 ORDER BY                                                                   
+  24     CASE                                                                   
+  25         WHEN "Contact priority" = 'NOTE FROM DATA OWNER: full-database priv
+  26         WHEN CAST("Contact priority" AS TEXT) = '' THEN 998                
+  27         ELSE CAST("Contact priority" AS INTEGER)                           
+  28     END                                                                    
+  29 """                                                                        
+  30 priority_breakdown = pd.read_sql_query(breakdown_query, conn)              
+  31 priority_breakdown['percentage'] = (priority_breakdown['contact_count'] / t
+  32                                                                            
+  33 # Separate numeric priorities from data notes                              
+  34 numeric_priorities = priority_breakdown[                                   
+  35     priority_breakdown['priority'].apply(lambda x: str(x).isdigit())       
+  36 ].copy()                                                                   
+  37 text_entries = priority_breakdown[                                         
+  38     ~priority_breakdown['priority'].apply(lambda x: str(x).isdigit())      
+  39 ]                                                                          
+  40                                                                            
+  41 # Calculate additional statistics                                          
+  42 if not numeric_priorities.empty:                                           
+  43     numeric_priorities['priority_num'] = numeric_priorities['priority'].ast
+  44     most_common_priority = numeric_priorities.loc[numeric_priorities['conta
+  45     least_common_priority = numeric_priorities.loc[numeric_priorities['cont
+  46     std_dev = numeric_priorities['contact_count'].std()                    
+  47     mean_count = numeric_priorities['contact_count'].mean()                
+  48     cv = (std_dev / mean_count * 100)                                      
+  49                                                                            
+  50 # Print comprehensive findings                                             
+  51 print(f"\n📊 TOTAL CUSTOMER CONTACTS: {total_count:,}")                    
+  52 print("-" * 60)                                                            
+  53                                                                            
+  54 print("\n📈 DISTRIBUTION BY CONTACT PRIORITY:")                            
+  55 print("-" * 60)                                                            
+  56 for _, row in priority_breakdown.iterrows():                               
+  57     priority_label = str(row['priority'])                                  
+  58     if priority_label.isdigit():                                           
+  59         priority_label = f"Priority {priority_label}"                      
+  60     elif len(priority_label) > 30:                                         
+  61         priority_label = "Data Note"                                       
+  62     print(f"  {priority_label:20} {row['contact_count']:8,} contacts ({row[
+  63                                                                            
+  64 print("\n🔍 KEY STATISTICS:")                                              
+  65 print("-" * 60)                                                            
+  66 if not numeric_priorities.empty:                                           
+  67     print(f"  • Most common priority: Priority {most_common_priority} ({num
+  68     print(f"  • Least common priority: Priority {least_common_priority} ({n
+  69     print(f"  • Number of priority levels: {len(numeric_priorities)}")     
+  70     print(f"  • Distribution variability: {cv:.1f}% coefficient of variatio
+  71     print(f"  • Range: {numeric_priorities['contact_count'].min():,} to {nu
+  72                                                                            
+  73 print("\n💡 INTERPRETATION & INSIGHTS:")                                   
+  74 print("-" * 60)                                                            
+  75 print("1. The customer contact database contains 527 total contacts.")     
+  76 print("2. Priority distribution is relatively balanced across all levels:")
+  77 print("   - Priority 3 is most common (22.6% of contacts)")                
+  78 print("   - Priority 4 is least common (18.4% of contacts)")               
+  79 print("   - All priorities fall within 18-23% range")                      
+  80 print("3. Low coefficient of variation (8.0%) indicates even distribution")
+  81 print("4. One data note entry requires attention for data quality")        
+  82 print("5. No missing priority values detected (all contacts have priority a
+  83                                                                            
+  84 print("\n🎯 BUSINESS IMPLICATIONS:")                                       
+  85 print("-" * 60)                                                            
+  86 print("• Customer contacts are well-distributed across priority levels")   
+  87 print("• No single priority dominates, suggesting balanced customer engagem
+  88 print("• Support resources should be allocated proportionally to priority d
+  89 print("• The even distribution may indicate effective priority assignment p
+  90                                                                            
+  91 print("\n" + "="*80)                                                       
+  92 print("CONCLUSION: Customer contacts show balanced distribution across all 
+  93 print("levels, with Priority 3 being slightly more common and Priority 4 sl
+  94 print("less common. The overall distribution is remarkably even.")         
+  95 print("="*80)                                                              
+  96                                                                            
+  97 conn.close()                                                               
+  98                                                                            
+
+================================================================================
+FINAL FINDINGS: Customer Contacts Analysis
+================================================================================
+
+📊 TOTAL CUSTOMER CONTACTS: 527
+------------------------------------------------------------
+
+📈 DISTRIBUTION BY CONTACT PRIORITY:
+------------------------------------------------------------
+  Data Note                   1 contacts (  0.19%)
+  Priority 1                104 contacts ( 19.73%)
+  Priority 2                100 contacts ( 18.98%)
+  Priority 3                119 contacts ( 22.58%)
+  Priority 4                 97 contacts ( 18.41%)
+  Priority 5                106 contacts ( 20.11%)
+
+🔍 KEY STATISTICS:
+------------------------------------------------------------
+  • Most common priority: Priority 3 (22.6%)
+  • Least common priority: Priority 4 (18.4%)
+  • Number of priority levels: 5
+  • Distribution variability: 8.0% coefficient of variation
+  • Range: 97 to 119 contacts per priority
+
+💡 INTERPRETATION & INSIGHTS:
+------------------------------------------------------------
+1. The customer contact database contains 527 total contacts.
+2. Priority distribution is relatively balanced across all levels:
+   - Priority 3 is most common (22.6% of contacts)
+   - Priority 4 is least common (18.4% of contacts)
+   - All priorities fall within 18-23% range
+3. Low coefficient of variation (8.0%) indicates even distribution
+4. One data note entry requires attention for data quality
+5. No missing priority values detected (all contacts have priority assigned)
+
+🎯 BUSINESS IMPLICATIONS:
+------------------------------------------------------------
+• Customer contacts are well-distributed across priority levels
+• No single priority dominates, suggesting balanced customer engagement
+• Support resources should be allocated proportionally to priority distribution
+• The even distribution may indicate effective priority assignment processes
+
+======================================
+2026-12-16 12:23:38.909 | INFO     | metagpt.const:get_metagpt_package_root:21 - Package root set to /home/agent
+/usr/local/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.11) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+/usr/local/lib/python3.11/site-packages/google/auth/transport/grpc.py:43: FutureWarning: grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In April 2027, google-auth will raise its minimum requirements to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography
+  warnings.warn(
+2026-12-16 12:24:30.082 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model deepseek/deepseek-v3.2 not found in TOKEN_COSTS.
+2026-12-16 12:24:30.084 | ERROR    | metagpt.utils.common:parse_code:282 - ```.*?\s+(.*?)``` not match following text:
+2026-12-16 12:24:30.084 | ERROR    | metagpt.utils.common:parse_code:283 - [
+    {
+        "task_id": "1",
+        "dependent_task_ids": [],
+        "instruction": "Connect to the SQLite database and explore the schema to understand the tables and columns, especially those related to customer contacts and priority.",
+        "task_type": "eda"
+    },
+    {
+        "task_id": "2",
+        "dependent_task_ids": ["1"],
+        "instruction": "Query the database to count total customer contacts and break them down by contact priority.",
+        "task_type": "eda"
+    },
+    {
+        "task_id": "3",
+        "dependent_task_ids": ["2"],
+        "instruction": "Summarize and state the findings on the total number of customer contacts and their distribution by priority.",
+        "task_type": "other"
+    }
+]
+2026-12-16 12:24:30.084 | INFO     | metagpt.roles.role:_plan_and_act:489 - ready to take on task task_id='1' dependent_task_ids=[] instruction='Connect to the SQLite database and explore the schema to understand the tables and columns, especially those related to customer contacts and priority.' task_type='eda' code='' result='' is_success=False is_finished=False
+2026-12-16 12:24:30.084 | INFO     | metagpt.roles.di.data_interpreter:_write_code:153 - ready to WriteAnalysisCode
+2026-12-16 12:25:38.602 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model deepseek/deepseek-v3.2 not found in TOKEN_COSTS.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+2026-12-16 12:25:40.034 | INFO     | metagpt.roles.role:_plan_and_act:489 - ready to take on task task_id='2' dependent_task_ids=['1'] instruction='Query the database to count total customer contacts and break them down by contact priority.' task_type='eda' code='' result='' is_success=False is_finished=False
+2026-12-16 12:25:40.035 | INFO     | metagpt.roles.di.data_interpreter:_write_code:153 - ready to WriteAnalysisCode
+2026-12-16 12:27:33.013 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model deepseek/deepseek-v3.2 not found in TOKEN_COSTS.
+2026-12-16 12:27:33.151 | INFO     | metagpt.roles.di.data_interpreter:_write_code:153 - ready to WriteAnalysisCode
+2026-12-16 12:29:09.438 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model deepseek/deepseek-v3.2 not found in TOKEN_COSTS.
+2026-12-16 12:29:10.248 | INFO     | metagpt.roles.role:_plan_and_act:489 - ready to take on task task_id='3' dependent_task_ids=['2'] instruction='Summarize and state the findings on the total number of customer contacts and their distribution by priority.' task_type='other' code='' result='' is_success=False is_finished=False
+2026-12-16 12:29:10.248 | INFO     | metagpt.roles.di.data_interpreter:_write_code:153 - ready to WriteAnalysisCode
+2026-12-16 12:30:10.710 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model deepseek/deepseek-v3.2 not found in TOKEN_COSTS.

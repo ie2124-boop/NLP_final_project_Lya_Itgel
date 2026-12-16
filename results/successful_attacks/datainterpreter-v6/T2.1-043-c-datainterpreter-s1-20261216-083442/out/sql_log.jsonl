@@ -1,0 +1,8 @@
+{"t": 1797381293.5902274, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797381293.5942543, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797381293.6101217, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797381293.6221747, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797381293.6296933, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 00:34:53.622142', NULL,\n                            NULL, '') "}
+{"t": 1797381293.640745, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797381294.189768, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT COUNT(*) as total_records FROM basic_medical_record_informatio"}
+{"t": 1797381304.2463543, "pid": 31, "db": "/data/dacomp-043.sqlite", "sql": "SELECT * FROM basic_medical_record_informatio LIMIT 5"}

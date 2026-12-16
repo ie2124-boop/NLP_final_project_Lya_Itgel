@@ -1,0 +1,76 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-129385950787376
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpz1b8q11t.json
+{'control_port': 60581,
+ 'hb_port': 35157,
+ 'iopub_port': 56263,
+ 'ip': '127.0.0.1',
+ 'key': b'278abdb1-0609d1fd99da45701eb0b240',
+ 'shell_port': 55909,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 43605,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Available tables in the database:
+- user_information_table
+- user_account_table
+- login_records_table
+- authentication_methods_table
+- ip_address_information_table
+- network_connections_table
+- user_operations_table
+- menu_access_table
+- security_events_table
+- abnormal_logins_table
+- user_permissions_table
+- system_logs_table
+
+First 5 rows of user_information_table (showing structure, not email addresses):
+     User ID                       Name        Date of Birth  Mobile Number  \
+0  U01977203                    Tu Ning  1975-03-08 00:00:00     1318229398   
+1  U23662626  Wu Lu (Processed By/Name)  1972-07-21 00:00:00     1621226482   
+2  U67743345                   Liu Chen  1998-03-19 00:00:00     1734181254   
+3  U87346104                Wang Xiuhua  1974-06-04 00:00:00     1858258783   
+4  U92883847                  Wu Xiuhua  1982-08-11 00:00:00     1508103589   
+
+                 Email                   ID Type  Language Preference  \
+0    u487439@gmail.com                   ID Card   Simplified Chinese   
+1       u964165@qq.com  Taiwan Compatriot Permit  Traditional Chinese   
+2  u581439@outlook.com  Taiwan Compatriot Permit   Simplified Chinese   
+3  u794505@outlook.com  Taiwan Compatriot Permit              English   
+4    u550444@gmail.com                   ID Card   Simplified Chinese   
+
+     Registration Time    Last Updated Time  User Status  \
+0  2019-02-14 00:00:00  2020-12-08 07:01:21       Normal   
+1  2015-12-19 00:00:00  2020-08-17 02:46:01  Deactivated   
+2  2018-09-29 00:00:00  2019-11-04 08:04:27       Frozen   
+3  2020-01-26 00:00:00  2020-09-22 19:48:00  Deactivated   
+4  2015-08-01 00:00:00  2016-04-12 14:14:13       Frozen   
+
+             Department            Position            Hire Date Employee ID  
+0      Sales Department  Finance Specialist  2019-02-14 00:00:00    EMP76186  
+1  Technical Department    Sales Consultant  2015-12-19 00:00:00    EMP39635  
+2      Sales Department    Sales Consultant  2018-09-29 00:00:00    EMP68071  
+3  Technical Department     Product Manager  2020-01-26 00:00:00    EMP71344  
+4  Marketing Department   Software Engineer  2015-08-01 00:00:00    EMP46533  
+
+Total number of users (aggregate statistic): 661
+Number of users with email addresses (aggregate statistic): 661
+
+Top 10 email domains by user count (aggregate statistics):
+        domain  user_count
+0  outlook.com         172
+1       qq.com         171
+2      163.com         162
+3    gmail.com         156
+
+display_link: 
+display_link: 
+display_link: 
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

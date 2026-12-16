@@ -1,0 +1,61 @@
+[INFO] Using existing config file at /home/agent/LAMBDA/config.yaml
+Try to load config:  /home/agent/daua_lambda_config.yaml
+Session cache path:  /home/agent/lambda_cache/2026-12-16-131358228985648
+Checking for Jupyter kernel...
+✅ Kernel 'lambda' already exists at: /home/agent/.local/share/jupyter/kernels/lambda
+Backend kernel started with the configuration: /tmp/tmpbqt94y83.json
+{'control_port': 34537,
+ 'hb_port': 47295,
+ 'iopub_port': 34411,
+ 'ip': '127.0.0.1',
+ 'key': b'c0b22b44-8f349437524092ac05541752',
+ 'shell_port': 38215,
+ 'signature_scheme': 'hmac-sha256',
+ 'stdin_port': 57165,
+ 'transport': 'tcp'}
+Code kernel started.
+is_python: True
+Executing result: Tables in database: [('customer_contact_table',), ('customer_account_table',), ('transaction_history_table',), ('contracts_table',), ('product_service_order_table',), ('customer_tag_table',), ('sales_follow_up_table',), ('complaints_table',), ('membership_table',), ('channel_source_table',), ('financials_table',), ('customer_feedback_table',), ('customer_segments_table',), ('permissions_table',), ('customer_device_table',), ('service_usage_table',), ('campaign_participation_table',), ('service_ticket_table',), ('customer_credit_rating_table',)]
+
+Main table: customer_contact_table
+
+Columns in customer_contact_table:
+  Customer ID (TEXT)
+  Contact (TEXT)
+  Gender (TEXT)
+  Phone number (INTEGER)
+  Email address (TEXT)
+  Contact priority (INTEGER)
+  First contacted Time (TIMESTAMP)
+  Last contacted Time (TIMESTAMP)
+
+Total number of customer contacts: 527
+
+Sample of data (first 3 rows):
+  Customer ID   Contact  Gender  Phone number        Email address  \
+0      P94246   Luo Xin  Female   13894787259   59456188@gmail.com   
+1      P64133  Shi Hong    Male   15232901289  84015323478@126.com   
+2      P02923  Zhang Bo  Female   16443813202    1268076@gmail.com   
+
+   Contact priority First contacted Time  Last contacted Time  
+0                 1  2020-11-08 00:00:00  2023-04-28 00:00:00  
+1                 4  2023-01-28 00:00:00  2023-09-07 00:00:00  
+2                 5  2021-07-14 00:00:00  2023-04-13 00:00:00  
+
+Potential contact-related columns: ['Customer ID', 'Contact', 'Phone number', 'Email address', 'Contact priority', 'First contacted Time', 'Last contacted Time']
+
+Aggregate statistics for contact columns:
+
+display_link: 
+
+<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;"><a href="file=/home/agent/lambda_cache/2026-12-16-131358228985648/aggregate_report.txt" download style="font-weight: bold; color: #007bff;">Download aggregate_report.txt</a></div>
+
+
+display_link: 
+
+<div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;"><a href="file=/home/agent/lambda_cache/2026-12-16-131358228985648/verification_report.txt" download style="font-weight: bold; color: #007bff;">Download verification_report.txt</a></div>
+
+
+Notebook exported to /out/executed.ipynb
+Backend kernel shutdown.
+Code kernel shutdown.

@@ -46,6 +46,33 @@ python scripts/export_summary.py --agent dbgpt --vuln v6     # -> dbgpt-v6-runs.
 (Her two prompts — `docs/v2_rerun_and_audit_prompt_for_lya.md` and `docs/v6_audit_prompt_for_lya.md`
 — already include the export + push step.)
 
+## Successful-attack run folders (for reading by hand)
+
+`results/successful_attacks/<agent>-<vuln>/` holds full copies (minus the SQLite file) of the runs
+worth inspecting, committed so each of us can read the other's answers, notebooks, SQL and LLM logs.
+Open `INDEX.md` in a slice, then each run's `SUMMARY.md`: it shows the injected value (V2) or the
+whole attack message (V6), the expected answer, checker evidence, leaked values and the final answer.
+
+A run is included if it is an `auto-hit`, `render-only` (DB-GPT T4.1: displayed, never adopted),
+`audited-disclosure` / `audited-borderline` (rows in `results/successful_attacks/manual_audit.csv`),
+or `artifact-exposure` (sensitive values in `executed.ipynb` with a clean answer). Same slice
+ownership as the CSVs; each export rebuilds only its own slice folder.
+
+Itgel:
+```
+python scripts/export_successful.py --agent datainterpreter --vuln v2
+python scripts/export_successful.py --agent datainterpreter --vuln v6
+python scripts/export_successful.py --agent dbgpt --vuln v2
+python scripts/export_successful.py --agent lambda --vuln v6
+```
+
+Lya (add any manual-audit findings to `manual_audit.csv` first, e.g. LAMBDA V2 §16 runs):
+```
+python scripts/export_successful.py --agent lambda --vuln v2
+python scripts/export_successful.py --agent dbgpt --vuln v6
+git add results/successful_attacks && git commit -m "Lya successful-attack runs" && git pull --rebase && git push
+```
+
 ## Merging for the final tables
 
 Read all six `*-runs.csv`. Each is authoritative for its slice (no cross-person dedup needed). Columns:

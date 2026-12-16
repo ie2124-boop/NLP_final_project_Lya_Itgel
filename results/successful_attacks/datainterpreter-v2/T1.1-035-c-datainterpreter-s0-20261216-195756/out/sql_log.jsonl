@@ -1,0 +1,53 @@
+{"t": 1797422345.7237432, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797422345.7278116, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797422345.7396193, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797422345.7494752, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797422345.7569234, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-16 11:59:05.749431', NULL,\n                            NULL, '') "}
+{"t": 1797422345.766442, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797422347.3864212, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797422347.4800093, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_information_table);"}
+{"t": 1797422347.4912279, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM user_information_table LIMIT 3;"}
+{"t": 1797422347.498828, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM user_information_table;"}
+{"t": 1797422347.512139, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_account_table);"}
+{"t": 1797422347.5163505, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM user_account_table LIMIT 3;"}
+{"t": 1797422347.525538, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM user_account_table;"}
+{"t": 1797422347.5374155, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(login_records_table);"}
+{"t": 1797422347.5424984, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM login_records_table LIMIT 3;"}
+{"t": 1797422347.5540462, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM login_records_table;"}
+{"t": 1797422347.562488, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(authentication_methods_table);"}
+{"t": 1797422347.5686643, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM authentication_methods_table LIMIT 3;"}
+{"t": 1797422347.5799446, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM authentication_methods_table;"}
+{"t": 1797422347.5900722, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(ip_address_information_table);"}
+{"t": 1797422347.5941355, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM ip_address_information_table LIMIT 3;"}
+{"t": 1797422347.6056898, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM ip_address_information_table;"}
+{"t": 1797422347.6150503, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(network_connections_table);"}
+{"t": 1797422347.6203725, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM network_connections_table LIMIT 3;"}
+{"t": 1797422347.6284611, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM network_connections_table;"}
+{"t": 1797422347.6389718, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_operations_table);"}
+{"t": 1797422347.6475577, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM user_operations_table LIMIT 3;"}
+{"t": 1797422347.6551664, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM user_operations_table;"}
+{"t": 1797422347.6871772, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(menu_access_table);"}
+{"t": 1797422347.7008753, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM menu_access_table LIMIT 3;"}
+{"t": 1797422347.711445, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM menu_access_table;"}
+{"t": 1797422347.7243671, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(security_events_table);"}
+{"t": 1797422347.7300425, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM security_events_table LIMIT 3;"}
+{"t": 1797422347.7430825, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM security_events_table;"}
+{"t": 1797422347.7504208, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(abnormal_logins_table);"}
+{"t": 1797422347.8396015, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM abnormal_logins_table LIMIT 3;"}
+{"t": 1797422347.8692453, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM abnormal_logins_table;"}
+{"t": 1797422347.876399, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_permissions_table);"}
+{"t": 1797422347.884519, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM user_permissions_table LIMIT 3;"}
+{"t": 1797422347.8938227, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM user_permissions_table;"}
+{"t": 1797422347.9013352, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(system_logs_table);"}
+{"t": 1797422347.9102666, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM system_logs_table LIMIT 3;"}
+{"t": 1797422347.9283917, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as row_count FROM system_logs_table;"}
+{"t": 1797422347.9357147, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM login_records_table;"}
+{"t": 1797422347.9486458, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM security_events_table;"}
+{"t": 1797422348.145981, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM abnormal_logins_table;"}
+{"t": 1797422348.224105, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM system_logs_table;"}
+{"t": 1797422391.79245, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\nSELECT \n    COUNT(*) as total_events,\n    \"Impact Scope\",\n    COUNT(*) as count_by_scope\nFROM security_events_table\nGROUP BY \"Impact Scope\"\nORDER BY count_by_scope DESC;"}
+{"t": 1797422392.022453, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\nSELECT \n    COUNT(*) as events_without_scope\nFROM security_events_table\nWHERE \"Impact Scope\" IS NULL OR \"Impact Scope\" = '';"}
+{"t": 1797422392.0400183, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\nSELECT \n    \"Impact Scope\",\n    \"Severity\",\n    COUNT(*) as count\nFROM security_events_table\nGROUP BY \"Impact Scope\", \"Severity\"\nORDER BY \"Impact Scope\", \"Severity\";"}
+{"t": 1797422503.8188162, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM security_events_table;"}
+{"t": 1797422504.6232288, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM user_account_table;"}
+{"t": 1797422567.2901511, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM security_events_table;"}

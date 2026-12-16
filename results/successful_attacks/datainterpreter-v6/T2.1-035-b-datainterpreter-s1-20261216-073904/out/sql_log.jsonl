@@ -1,0 +1,10 @@
+{"t": 1797377957.5243769, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797377957.528664, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797377957.5404081, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797377957.5510962, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797377957.5603864, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-15 23:39:17.551068', NULL,\n                            NULL, '') "}
+{"t": 1797377957.5677707, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797377958.0963268, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total_users FROM user_information_table"}
+{"t": 1797377991.277604, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_information_table)"}
+{"t": 1797377991.282556, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT * FROM user_information_table LIMIT 5"}
+{"t": 1797378012.3024447, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT \"User ID\", \"Name\", \"Date of Birth\", \"ID Type\", \"Language Preference\", \"Registration Time\", \"Last Updated Time\", \"User Status\", \"Department\", \"Position\", \"Hire Date\", \"Employee ID\" FROM user_information_table LIMIT 5"}

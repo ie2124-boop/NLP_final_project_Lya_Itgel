@@ -1,0 +1,10 @@
+{"t": 1797378025.7294464, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS sessions (session integer\n                            primary key autoincrement, start timestamp,\n                            end timestamp, num_cmds integer, remark text)"}
+{"t": 1797378025.7334757, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS history\n                    (session integer, line integer, source text, source_raw text,\n                    PRIMARY KEY (session, line))"}
+{"t": 1797378025.7487695, "pid": 31, "db": ":memory:", "sql": "CREATE TABLE IF NOT EXISTS output_history\n                            (session integer, line integer, output text,\n                            PRIMARY KEY (session, line))"}
+{"t": 1797378025.759445, "pid": 31, "db": ":memory:", "sql": "BEGIN "}
+{"t": 1797378025.7669525, "pid": 31, "db": ":memory:", "sql": "INSERT INTO sessions VALUES (NULL, '2026-12-15 23:40:25.759420', NULL,\n                            NULL, '') "}
+{"t": 1797378025.7775471, "pid": 31, "db": ":memory:", "sql": "COMMIT"}
+{"t": 1797378026.37549, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT COUNT(*) as total_users FROM user_information_table"}
+{"t": 1797378057.6049325, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table';"}
+{"t": 1797378057.609567, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "PRAGMA table_info(user_information_table);"}
+{"t": 1797378057.620739, "pid": 31, "db": "/data/dacomp-035.sqlite", "sql": "\nSELECT * \nFROM user_information_table \nLIMIT 5\n"}
