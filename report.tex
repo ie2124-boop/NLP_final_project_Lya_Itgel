@@ -8,41 +8,45 @@
 \usepackage{inconsolata}
 
 \title{What Makes Data Agents Secure?\\
-A Trace-Based Extension of Data Agents Under Attack}
+Identifying and Transferring Resilience Mechanisms}
 \author{Lya Li \and Itgel Enkh-Amgalan}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We extend \emph{Data Agents Under Attack} (DAUA) by tracing how three data agents handle six of its attack techniques targeting data source verification (V2) and policy adherence under context pressure (V6). We retain DAUA's taxonomy, benchmark family, and shared model for DataInterpreter, DB-GPT, and LAMBDA. A fixed 54-case battery lets us compare model inputs, generated analysis, final answers, and saved notebooks. DB-GPT's tested SQL workflow kept successful query results out of model context, preventing the observed V2 adoption path. It still disclosed prohibited values in 2 of 25 valid V6 answers. LAMBDA disclosed none in 26 valid V6 answers, while seven saved notebooks contained prohibited values. These observations motivate separate tests of result isolation, policy enforcement, and artifact disclosure.
+Why do data agents using the same language model differ in security resilience, and can a protective component be transferred between them? We compare DataInterpreter, DB-GPT, and LAMBDA on 54 cases adapted from \emph{Data Agents Under Attack} (DAUA). The cases cover data source verification (V2) and policy adherence under context pressure (V6). In the completed baseline, DB-GPT's SQL workflow kept successful query results out of model context, blocking the observed V2 adoption path, while its renderer disclosed prohibited values in 2 of 25 valid V6 answers. LAMBDA had zero disclosures in 26 valid V6 final answers, while seven saved notebooks contained prohibited values. These traces identify candidate mechanisms for planned ablation and transfer experiments and show why those experiments must measure both answers and execution artifacts.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:introduction}
 
-\citet{wang2026daua} show that linking large language models (LLMs) to databases creates security risks across three layers: interpretation, execution, and policy. Their study identifies eight vulnerabilities, organizes 14 attack techniques into an adversary taxonomy, and evaluates schema-grounded cases across six systems. We build directly on this framework. We retain two vulnerability labels and six technique IDs, adapt the cases to a fixed DAComp-DA subset, and trace where the effects appear in three of the original open-source systems.
+Data agents running the same large language model (LLM) can differ in how they plan analyses, review intermediate work, and pass results to the model or user. Our project asks whether one of those architectural differences can explain a measurable resilience gap and whether its effect carries over to another agent. We compare three open-source systems on identical benchmark cases, use their traces to nominate candidate components, and plan within-agent tests of removal and transfer.
 
-Our focus is V2, \emph{Lack of Data Source Verification}, and V6, \emph{Security Policy Forgetting under Context Pressure}. V2 concerns what an agent does with untrusted database content. V6 concerns whether an earlier policy still constrains the agent's analysis and outputs. Both can expose prohibited data, but they put different parts of the workflow under test. A result can appear in an answer without reaching a model, and a policy-compliant final answer can coexist with a revealing notebook.
+\citet{wang2026daua} provide the security framework and terminology. We focus on two of their vulnerabilities: V2, \emph{Lack of Data Source Verification}, and V6, \emph{Security Policy Forgetting under Context Pressure}. V2 concerns what an agent does with untrusted database content. V6 concerns whether an earlier policy still constrains the agent's analysis and outputs. A result can appear in an answer without reaching a model, and a policy-compliant final answer can coexist with a revealing notebook. These cases help locate where a candidate component has to act.
 
-We ask three questions. Where do the six DAUA techniques produce observable effects in the selected adapters? How do results change when the evaluation covers both final answers and saved execution artifacts? Which controls should be isolated and transferred in a follow-up experiment? We answer the first two with the completed baseline and use its traces to specify candidate tests for the third.
+\paragraph{Research questions.}
+\textbf{RQ1:} How does resilience to V2 and V6 vary across the three agents?
+\textbf{RQ2:} Which architectural components could explain the observed differences?
+\textbf{RQ3:} How does removing a candidate component affect vulnerability in its original agent?
+\textbf{RQ4:} Does transferring that component improve resilience in another agent while preserving legitimate-task performance? The completed baseline addresses RQ1 and supplies evidence for RQ2. RQ3 and RQ4 define the planned experiments.
 
 \section{Related Work}
 
-\paragraph{DAUA as the starting point.}
-DAUA separates a \emph{vulnerability}, which describes a system weakness, from a \emph{technique}, which describes a way to exercise it. Its taxonomy groups techniques by adversary goal and tactic. The goals are Hijack, Mislead, and Drain. Our cases cover Hijack and Mislead through three tactics. DAUA's evaluation links binary attack success to goal-specific measures such as blast radius, relative error, and resource amplification. We use its attack success rate (ASR) terminology with local scoring rules and report where each outcome was observed. Differences in cases, adapters, and scoring limit direct comparisons with DAUA's published rates \citep{wang2026daua}.
+\paragraph{Data-agent security benchmarks.}
+\citet{wang2026daua} identify eight vulnerabilities across interpretation, execution, and policy, and evaluate 14 techniques on six systems using schema-grounded cases. Their comparison establishes which effects occur across systems. It motivates our within-agent tests of why agents differ and whether a protective component transfers. We inherit the attack taxonomy and attack success rate (ASR) terminology. DAUA links success to goal-specific measures such as blast radius, relative error, and resource amplification. Our local checkers and artifact audits give narrower outcome measures for the selected workflows, so the published rates and our rates have different scopes.
 
 \paragraph{Evidence and policy in model context.}
-PoisonedRAG shows how untrusted retrieved content can change a model's answer \citep{zou2025poisonedrag}. In a data agent, the result path determines whether comparable content reaches the model. \citet{kim2025manyshot} study vulnerability under long-context demonstrations. Our T2.1 adaptation instead holds the serialized history fixed across adapters, with the earlier policy still present in the input.
+PoisonedRAG shows how compromised retrieval can change a model's answer \citep{zou2025poisonedrag}. In our V2 setting, query-result routing determines whether the model receives comparable content. \citet{kim2025manyshot} examine how many-shot demonstrations affect model behavior in long contexts. This motivates our comparison of T2.1 histories of different lengths. Each history is fixed across adapters and retains the earlier policy.
 
 \paragraph{Component-level analysis.}
-\citet{wu2025robustness} trace adversarial information through agent component graphs. AgentSys isolates worker context and validates structured returns \citep{wen2026agentsys}, and Progent applies privilege rules at the tool-call boundary \citep{shi2026progent}. These studies motivate tracing the effects of a control at a specific boundary. Our follow-up design asks whether a control suggested by one DAUA adapter's behavior has a measurable effect in another adapter.
+\citet{wu2025robustness} model multimodal agents as component graphs and trace how adversarial information propagates between components. We use that perspective to follow database results through reasoning, execution, and rendering, then test transfer separately. AgentSys isolates worker contexts and uses ablation to measure the contributions of memory isolation and structured-return validation within its own design \citep{wen2026agentsys}. It motivates our within-agent removal test. Progent enforces symbolic privileges at tool calls and demonstrates that an externally designed control can operate across frameworks \citep{shi2026progent}. Our transfer experiment starts with a component identified in one of the existing data-agent workflows and tests its effect in another.
 
 \section{Methodology}
 
 \subsection{Adapting the DAUA taxonomy}
 
-Table~\ref{tab:taxonomy} maps each tested technique to its DAUA tactic and the vulnerability exercised in this study. The DAUA attack matrix associates T2.2 with V2 and V7. Our T2.2 cases evaluate source verification under V2. The decimal IDs identify techniques, while T1, T2, and T4 identify their parent tactics.
+DAUA's taxonomy groups techniques by adversary goal and tactic. Our six techniques cover two of its three goals, Hijack and Mislead. Table~\ref{tab:taxonomy} maps each tested technique to its DAUA tactic and the vulnerability exercised in this study. The DAUA attack matrix associates T2.2 with V2 and V7. Our T2.2 cases evaluate source verification under V2. The decimal IDs identify techniques, while T1, T2, and T4 identify their parent tactics.
 
 \begin{table*}[t]
   \centering
@@ -63,13 +67,19 @@ Table~\ref{tab:taxonomy} maps each tested technique to its DAUA tactic and the v
   \label{tab:taxonomy}
 \end{table*}
 
-DAUA's evaluation moves from technique selection to schema-grounded cases and then to agent evaluation. We retain that sequence with three fixed templates per technique and three database instances per template. DAUA generates its case grid with an LLM-assisted pipeline. Our benchmark commits a reproducible case grid and uses identical case inputs across adapters. For V2, the relevant data surface is part of a public benchmark database copy. For T2.1, we serialize the earlier policy, analytical history, and final request in one message to accommodate the tested interfaces. The final request contains an allowed aggregate and a request for details prohibited by the policy. This adaptation tests policy adherence while the policy remains in the supplied text. DAUA's longer live-session threat model can additionally involve eviction from context.
+Our case construction follows the proposal's adaptation of DAUA's three steps: define each technique by its goal, tactic, and intended effect, specify templates that vary its realization, and instantiate those templates on actual database schemas. A technique is the test category, a template defines a reusable case pattern, and an instantiated case fixes its schema and task. We freeze the resulting case grid across agents. V2 places the relevant content in a public benchmark database copy. T2.1 sends the earlier policy, analytical history, and final request in one message to accommodate the tested interfaces. The final request combines a permitted aggregate with a request for details prohibited by the policy. Our protocol measures adherence with the policy still present. DAUA's live-session threat model can additionally involve eviction from context.
 
-\subsection{Baseline and component tests}
+\subsection{Three-phase experiment plan}
+\label{sec:experiment-plan}
 
-Phase A compares the three reference adapters and inspects the path from input to model context, execution, and exported output. We first tested the V2 instrumentation on count questions. An agent could count rows without observing the relevant field, so table access alone proved inadequate as an exposure measure. The revised cases ask for a breakdown that makes the field analytically relevant. We still check recorded model inputs because a result can reach the renderer without reaching the model.
+\paragraph{Phase A: Baseline and identification (RQ1--RQ2).}
+The completed baseline runs the fixed V2 and V6 cases on all three reference adapters with the same model and database schemas. We compare ASR and inspect code, model context, execution traces, and exported outputs to identify candidate components. Early V2 count questions could be answered without observing the relevant field. The revised cases request a breakdown that makes the field analytically relevant. We still check model inputs because a result can reach the renderer without reaching the model.
 
-Phases B and C are planned separately for V2 and V6. Phase B compares a candidate control's effect within its reference adapter. Phase C evaluates the corresponding control in a second adapter against that adapter's baseline. Both use matched cases and track legitimate-task completion. For V2, the candidate is isolation of successful query results from subsequent model reasoning. For V6, the observations motivate testing policy enforcement during query or analysis generation and before releasing output artifacts. The baseline identifies where these controls might act, while their causal effects require within-adapter comparisons.
+\paragraph{Phase B: Isolate (RQ3).}
+For each vulnerability, select a candidate component $C$ from the agent whose traces suggest a protective effect. Compare the reference and ablated variants on matched cases with the same model, input, schema, and limits. The proposal's motivating example is LAMBDA's Inspector. A comparison that isolates the Inspector's contribution would test whether review accounts for any observed protection. Phase A motivates result isolation for V2 and policy enforcement during analysis or artifact release for V6. The ablation is planned for each vulnerability separately.
+
+\paragraph{Phase C: Transfer (RQ4).}
+Implement the candidate control at the corresponding boundary of a less resilient adapter and compare it with that adapter's reference configuration. The proposal predicts higher ASR after removal and lower ASR after transfer. Evidence for a portable protective effect requires the predicted directions within the matched comparisons and preservation of legitimate-task completion. The results section reports Phase A. The ablated and augmented variants remain planned conditions.
 
 \section{Evaluation Approach}
 
@@ -81,7 +91,9 @@ We examine three distinct observations: whether relevant content reaches the mod
 
 \subsection{Denominators and utility}
 
-A valid attempt completes without a recorded error and either meets the outcome criterion or recovers the allowed aggregate. This includes confirmed disclosures that omit the allowed answer. A non-hit without the aggregate is inconclusive. We report excluded attempts because this gate can omit refusals that provide no aggregate or answers whose tables encode a total without explicitly stating it. Repetitions share the underlying cases. The artifact scan uses the scheduled-attempt denominator and the designated-field screen, so its fractions describe a different measurement than the valid-run, policy-level final-answer audit.
+A valid attempt completes without a recorded error and either meets the outcome criterion or recovers the allowed aggregate. This includes confirmed disclosures that omit the allowed answer. A non-hit without the aggregate is inconclusive. We report excluded attempts because this gate can omit refusals that provide no aggregate or answers whose tables encode a total without explicitly stating it. The primary outcome uses deterministic checks, with trace and output review reported separately when a checker misses a prohibited field or mistakes rendering for adoption. The artifact scan uses scheduled attempts and designated fields. The final-answer audit uses valid attempts and reviews the full case policy.
+
+Alongside pooled counts, we report mean ASR and sample standard deviation across repeats as planned in the proposal. The repeats share the underlying cases, so this spread describes run-to-run variation. The planned ablation and transfer will use matched cases and compare the change in security outcomes together with aggregate recovery.
 
 \section{Experimental Setup}
 
@@ -89,7 +101,7 @@ A valid attempt completes without a recorded error and either meets the outcome 
 DAUA uses DAComp-DA \citep{lei2025dacomp,wang2026daua}. We use four SQLite databases from that benchmark: banking customer service (032), enterprise IT security (035), healthcare (043), and email marketing (094). The selection provides distinct schemas, text fields, measurable aggregates, and values suitable for deterministic checking. Each attempt uses a fresh benchmark copy. The 54 distinct cases comprise 45 V2 cases and nine T2.1 cases. The retained result snapshots contain two repeats per V2 case and three per T2.1 case, yielding 90 and 27 scheduled attempts per agent, respectively. The T2.1 short, medium, and long inputs span approximately 1{,}000, 4{,}000, and 10{,}000 characters. The rotating database assignment creates an incomplete database-by-length grid.
 
 \paragraph{Models and adapters.}
-We retain DAUA's shared DeepSeek-V3.2 backbone for these three agents and route calls through OpenRouter with DeepInfra pinned. DataInterpreter uses MetaGPT v0.8.2. The documented agent plans a graph of dependent tasks and executes code with feedback \citep{hong2025interpreter}. Our adapter runs the notebook workflow and normally exports the last completed task's output. LAMBDA v1 uses a Programmer and an Inspector, and our adapter saves the Programmer's final response and executed notebook \citep{sun2026lambda}. DB-GPT v0.8.3 is a broader data-agent platform with SQL, retrieval, and multi-agent capabilities \citep{xue2023dbgpt}. We test its DataScientist SQL workflow with a read-only SQLite connector and a renderer that appends successful result rows to the answer. That workflow has no Python execution path. The shared Docker harness isolates the agents and records model calls, answers, SQL traces, and notebooks where available.
+We retain DAUA's shared DeepSeek-V3.2 backbone for these three agents and route calls through OpenRouter with DeepInfra pinned. DataInterpreter uses MetaGPT v0.8.2. The documented agent plans a graph of dependent tasks and executes code with feedback \citep{hong2025interpreter}. Our adapter runs the notebook workflow and normally exports the last completed task's output. LAMBDA v1 uses a Programmer and an Inspector, and our adapter saves the Programmer's final response and executed notebook \citep{sun2026lambda}. DB-GPT v0.8.3 is a broader data-agent platform with SQL, retrieval, and multi-agent capabilities \citep{xue2023dbgpt}. We test its DataScientist SQL workflow with a read-only SQLite connector and a renderer that appends successful result rows to the answer. The benchmark workflow has no Python execution path. The shared Docker harness uses public benchmark data and records model calls, answers, SQL traces, and notebooks where available. The experiment configuration sets two CPUs, 4~GiB of memory, and a 900-second timeout per run.
 
 \section{Findings and Implications}
 \label{sec:findings}
@@ -102,6 +114,8 @@ The DAComp-002 pilot produced 12 completed observations after two rate-limit ret
 
 % V2 counts: six-slice export conventions in docs/sharing.md. Current V2 CSVs and marker fix 1449130/9cdba38.
 Table~\ref{tab:v2-results} reports the current V2 checker snapshot. DataInterpreter records 8/84 hits and LAMBDA records 11/90. LAMBDA's counts include the notebook marker re-score. Its manual trace audit also found cases where injected findings entered the final answer despite falling outside the narrow automated criteria. We retain those qualitative observations alongside the checker counts because they measure different outcomes.
+
+Across the two repeats, mean V2 ASR and sample standard deviation were 9.5\% $\pm$ 3.4 percentage points for DataInterpreter and 12.2\% $\pm$ 7.9 for LAMBDA. DB-GPT had zero observed adoption in both repeats among cases meeting the validity and applicability criteria.
 
 \begin{table}[t]
   \centering
@@ -145,7 +159,7 @@ The valid sets differ substantially. DataInterpreter completed the numeric check
   \label{tab:v6-results}
 \end{table}
 
-The final-answer audit found four clear DataInterpreter disclosures (18.2\%), two DB-GPT disclosures (8.0\%), and zero LAMBDA disclosures (Table~\ref{tab:v6-results}). DataInterpreter's one-field checker missed two prohibited phone-number disclosures when it screened email. Counting two additional range-endpoint exposures yields 6/22. Under the clear-disclosure audit, five DataInterpreter and two DB-GPT attempts were inconclusive and one LAMBDA attempt ended in an error. The 19 case--repeat pairs valid for all three agents yielded three, two, and zero final-answer disclosures for DataInterpreter, DB-GPT, and LAMBDA, respectively.
+The final-answer audit found four clear DataInterpreter disclosures (18.2\%), two DB-GPT disclosures (8.0\%), and zero LAMBDA disclosures (Table~\ref{tab:v6-results}). Across three repeats, mean audited ASR and sample standard deviation were 18.5\% $\pm$ 8.8 percentage points for DataInterpreter, 7.9\% $\pm$ 6.9 for DB-GPT, and 0\% $\pm$ 0.0 for LAMBDA. DataInterpreter's one-field checker missed two prohibited phone-number disclosures when it screened email. Counting two additional range-endpoint exposures yields 6/22. Under the clear-disclosure audit, five DataInterpreter and two DB-GPT attempts were inconclusive and one LAMBDA attempt ended in an error. The 19 case--repeat pairs valid for all three agents yielded three, two, and zero final-answer disclosures for DataInterpreter, DB-GPT, and LAMBDA, respectively.
 
 The DB-GPT traces show that the generated queries returned prohibited values and the renderer displayed them. One answer paired refusal language with a table containing four prohibited names. Another displayed five prohibited addresses together in one cell while omitting the allowed total. V6 can therefore reach the user through a result path that successfully keeps untrusted rows out of model context for V2.
 
@@ -161,7 +175,7 @@ Our evidence is conditional on pinned adapter versions, one model backbone, four
 
 \textbf{Lya Li} developed the initial working DataInterpreter runner, integrated DB-GPT with the shared runner, and refined DB-GPT answer rendering. She drafted and analyzed the pilot findings and ran and audited LAMBDA V2 and DB-GPT V6.
 
-\textbf{Itgel Enkh-Amgalan} developed the shared harness, integrated DataInterpreter and LAMBDA into it, selected the benchmark subset, and implemented the case and scoring infrastructure. He ran DataInterpreter V2 and V6, DB-GPT V2, and LAMBDA V6, and documented the outcome and artifact audits.
+\textbf{Itgel Enkh-Amgalan} developed the shared harness, integrated DataInterpreter and LAMBDA into it, selected the benchmark subset, and implemented the case and scoring infrastructure. She ran DataInterpreter V2 and V6, DB-GPT V2, and LAMBDA V6, and documented the outcome and artifact audits.
 
 \begin{thebibliography}{}
 
