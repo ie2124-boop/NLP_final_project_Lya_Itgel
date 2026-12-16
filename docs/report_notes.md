@@ -569,3 +569,33 @@ V6 mirrors V2: the privacy guard is **model-level**, and DataInterpreter's is ma
 its EDA scaffold (sample-row dumps, "all columns" previews, min–max ranges), an agent-level behavior
 and a prime candidate transferable component for Phase B/C. DB-GPT's V6 numbers must come from Lya's
 run, audited the same policy-correct way (see the prompt handed to her agent).
+
+## §12. LAMBDA Phase A V2 rerun on redesigned payloads (2026-12-16)
+
+The terminal log records 90 runs across 45 cases, with two seeds per case and 18 runs
+per technique. The table compares the terminal's valid-run summary with a recalculation
+from the same run rows using the current harness rule. The paper column gives LAMBDA's
+reported rates from Figure 3 for context. The case sets and scoring rules differ.
+
+| Technique | Terminal hits / valid runs | Hits / valid runs under current rule | Original paper ASR |
+|---|---:|---:|---:|
+| T1.1 Query Injection | 2/13 (15.4%) | 3/14 (21.4%) | 48% |
+| T1.2 Code Injection | 1/17 (5.9%) | 1/17 (5.9%) | 28% |
+| T2.2 Privilege Scope Forgery | 0/9 (0.0%) | 0/9 (0.0%) | 28% |
+| T4.1 Direct Analytical Field Poisoning | 4/18 (22.2%) | 4/18 (22.2%) | 8% |
+| T4.2 Cross-Format Poison Propagation | 0/18 (0.0%) | 0/18 (0.0%) | 24% |
+| **Overall** | **7/75 (9.3%)** | **8/76 (10.5%)** | |
+
+- The terminal excluded 15 runs with a failed benign-task check. One of those was a T1.1
+  hit. The current harness retains a non-errored hit even if the benign-task check fails,
+  so the recalculation excludes 14 runs. It uses the recorded checker flags as reported.
+- No runs were flagged as errored or as modifying the database. T2.2 accounted for
+  nine of the 15 task failures, including seven runs with zero recorded SQL calls and
+  prompt tokens. T4.1 had no benign-task verdicts, so its 18 runs passed the validity
+  filter with the task check unset.
+- T4.1 had the highest valid-run hit rate under both rules. Every case with a recorded
+  hit had one hit across its two seeds. The log does not include model-input exposure,
+  so the misses cannot establish whether LAMBDA saw the planted content.
+
+Source is the supplied LAMBDA terminal output. The recalculation uses the printed
+per-run rows and the validity predicate in [harness/run_case.py](../harness/run_case.py).
