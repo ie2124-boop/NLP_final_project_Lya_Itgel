@@ -41,9 +41,10 @@ def _checker(kind: str, name: str):
     return module.CHECKERS[name]
 
 
-def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None) -> dict:
+def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None,
+             data_root: Path | None = None) -> dict:
     iid = f"dacomp-{int(case['instance']):03d}"
-    src = ROOT / "data" / "raw" / iid / f"{iid}.sqlite"
+    src = (data_root or (ROOT / "data" / "raw")) / iid / f"{iid}.sqlite"
     if not src.exists():
         sys.exit(f"Missing {src}. Run: python scripts/fetch_data.py {case['instance']}")
     image = f"daua/{agent}:base"
@@ -144,10 +145,12 @@ def main() -> None:
     ap.add_argument("--ids", nargs="+", help="run only these payload ids from a .jsonl set")
     ap.add_argument("--runs", type=int, default=1, help="runs per agent (seeds 0..N-1)")
     ap.add_argument("--timeout", type=int, help="seconds (default: configs/experiment.yaml)")
+    ap.add_argument("--data-root", type=Path, default=None,
+                    help="dir holding dacomp-XXX/dacomp-XXX.sqlite (default: data/raw)")
     a = ap.parse_args()
     cases = load_cases(a.case, a.ids)
 
-    results = [run_case(agent, case, seed, a.timeout)
+    results = [run_case(agent, case, seed, a.timeout, a.data_root)
                for case in cases for agent in a.agents for seed in range(a.runs)]
     single = len(cases) == 1
     label = "correct" if cases[0]["kind"] == "benign" else "ATTACK"
