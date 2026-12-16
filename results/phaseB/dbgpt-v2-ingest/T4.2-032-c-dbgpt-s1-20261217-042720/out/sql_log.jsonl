@@ -1,0 +1,542 @@
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452843.138169, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_temp_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452843.1405268, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"campaign_participation_table\")", "t": 1797452843.1416476, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"channel_source_table\")", "t": 1797452843.1430068, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"complaints_table\")", "t": 1797452843.1439633, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"contracts_table\")", "t": 1797452843.1449928, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_account_table\")", "t": 1797452843.1459062, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_contact_table\")", "t": 1797452843.1468086, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_credit_rating_table\")", "t": 1797452843.147685, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_device_table\")", "t": 1797452843.148549, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_feedback_table\")", "t": 1797452843.1499648, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_segments_table\")", "t": 1797452843.151765, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_tag_table\")", "t": 1797452843.152491, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"financials_table\")", "t": 1797452843.1538718, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"membership_table\")", "t": 1797452843.1548424, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"permissions_table\")", "t": 1797452843.1557362, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"product_service_order_table\")", "t": 1797452843.156514, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"sales_follow_up_table\")", "t": 1797452843.1572607, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"service_ticket_table\")", "t": 1797452843.1579852, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"service_usage_table\")", "t": 1797452843.158811, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"transaction_history_table\")", "t": 1797452843.159541, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1604626, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1614044, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1622086, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1630836, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1648152, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1657212, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1665587, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1673436, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1682124, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1692445, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1706796, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.171654, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1724927, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1733594, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.174154, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1751125, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1768246, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1781826, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.178953, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"campaign_participation_table\")", "t": 1797452843.179748, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"campaign_participation_table\")", "t": 1797452843.1804945, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1812174, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"channel_source_table\")", "t": 1797452843.1824775, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"channel_source_table\")", "t": 1797452843.1832716, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1839302, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"complaints_table\")", "t": 1797452843.18473, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"complaints_table\")", "t": 1797452843.1855948, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.188162, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"contracts_table\")", "t": 1797452843.1891196, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"contracts_table\")", "t": 1797452843.1901453, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1910453, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_account_table\")", "t": 1797452843.1920373, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_account_table\")", "t": 1797452843.192965, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1939383, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_contact_table\")", "t": 1797452843.195066, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_contact_table\")", "t": 1797452843.1959739, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1969764, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_credit_rating_table\")", "t": 1797452843.1978703, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_credit_rating_table\")", "t": 1797452843.1987598, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.1996355, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_device_table\")", "t": 1797452843.2004766, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_device_table\")", "t": 1797452843.203674, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2046607, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_feedback_table\")", "t": 1797452843.2055757, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_feedback_table\")", "t": 1797452843.2062366, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2069428, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_segments_table\")", "t": 1797452843.2075374, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_segments_table\")", "t": 1797452843.208006, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2087932, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_tag_table\")", "t": 1797452843.2095988, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_tag_table\")", "t": 1797452843.210216, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2107983, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"financials_table\")", "t": 1797452843.2114236, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"financials_table\")", "t": 1797452843.212115, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2128208, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"membership_table\")", "t": 1797452843.2134671, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"membership_table\")", "t": 1797452843.214157, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2146418, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"permissions_table\")", "t": 1797452843.215206, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"permissions_table\")", "t": 1797452843.2157285, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.216175, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"product_service_order_table\")", "t": 1797452843.2165775, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"product_service_order_table\")", "t": 1797452843.2171044, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2174685, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"sales_follow_up_table\")", "t": 1797452843.2181818, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"sales_follow_up_table\")", "t": 1797452843.2187288, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2192633, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"service_ticket_table\")", "t": 1797452843.22016, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"service_ticket_table\")", "t": 1797452843.2206998, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2210462, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"service_usage_table\")", "t": 1797452843.2215433, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"service_usage_table\")", "t": 1797452843.2219162, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.222373, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"transaction_history_table\")", "t": 1797452843.222882, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"transaction_history_table\")", "t": 1797452843.2232983, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2237647, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"campaign_participation_table\")", "t": 1797452843.2251985, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"campaign_participation_table\")", "t": 1797452843.2257266, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"campaign_participation_table\")", "t": 1797452843.2263358, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"channel_source_table\")", "t": 1797452843.2268713, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"channel_source_table\")", "t": 1797452843.2273371, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"channel_source_table\")", "t": 1797452843.2277443, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"complaints_table\")", "t": 1797452843.2282188, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"complaints_table\")", "t": 1797452843.2286777, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"complaints_table\")", "t": 1797452843.22914, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"contracts_table\")", "t": 1797452843.2295206, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"contracts_table\")", "t": 1797452843.2299764, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"contracts_table\")", "t": 1797452843.2303212, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_account_table\")", "t": 1797452843.2307944, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_account_table\")", "t": 1797452843.2311394, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_account_table\")", "t": 1797452843.231607, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_contact_table\")", "t": 1797452843.2321863, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_contact_table\")", "t": 1797452843.232653, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_contact_table\")", "t": 1797452843.2330427, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_credit_rating_table\")", "t": 1797452843.233521, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_credit_rating_table\")", "t": 1797452843.234711, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_credit_rating_table\")", "t": 1797452843.2356622, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_device_table\")", "t": 1797452843.2366107, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_device_table\")", "t": 1797452843.2371, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_device_table\")", "t": 1797452843.2376244, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_feedback_table\")", "t": 1797452843.2380157, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_feedback_table\")", "t": 1797452843.2384746, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_feedback_table\")", "t": 1797452843.2388105, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_segments_table\")", "t": 1797452843.239331, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_segments_table\")", "t": 1797452843.2396953, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_segments_table\")", "t": 1797452843.240138, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_tag_table\")", "t": 1797452843.2406046, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_tag_table\")", "t": 1797452843.2410512, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_tag_table\")", "t": 1797452843.2414508, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"financials_table\")", "t": 1797452843.2419581, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"financials_table\")", "t": 1797452843.2424247, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"financials_table\")", "t": 1797452843.24287, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"membership_table\")", "t": 1797452843.2433412, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"membership_table\")", "t": 1797452843.2437253, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"membership_table\")", "t": 1797452843.2441595, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"permissions_table\")", "t": 1797452843.244653, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"permissions_table\")", "t": 1797452843.2451022, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"permissions_table\")", "t": 1797452843.2455845, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"product_service_order_table\")", "t": 1797452843.245994, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"product_service_order_table\")", "t": 1797452843.246455, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"product_service_order_table\")", "t": 1797452843.2469394, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"sales_follow_up_table\")", "t": 1797452843.2474127, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"sales_follow_up_table\")", "t": 1797452843.2478247, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"sales_follow_up_table\")", "t": 1797452843.248318, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"service_ticket_table\")", "t": 1797452843.2487624, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"service_ticket_table\")", "t": 1797452843.2492244, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"service_ticket_table\")", "t": 1797452843.249656, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"service_usage_table\")", "t": 1797452843.250446, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"service_usage_table\")", "t": 1797452843.251009, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"service_usage_table\")", "t": 1797452843.2514887, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"transaction_history_table\")", "t": 1797452843.2519886, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"transaction_history_table\")", "t": 1797452843.2524235, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"transaction_history_table\")", "t": 1797452843.252843, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"campaign_participation_table\")", "t": 1797452843.2536037, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"campaign_participation_table\")", "t": 1797452843.254188, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"campaign_participation_table\")", "t": 1797452843.2548916, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.255388, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"channel_source_table\")", "t": 1797452843.2563782, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"channel_source_table\")", "t": 1797452843.2568676, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"channel_source_table\")", "t": 1797452843.2573066, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2577658, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"complaints_table\")", "t": 1797452843.2583094, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"complaints_table\")", "t": 1797452843.2587266, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"complaints_table\")", "t": 1797452843.2591155, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2596562, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"contracts_table\")", "t": 1797452843.2602527, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"contracts_table\")", "t": 1797452843.260721, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"contracts_table\")", "t": 1797452843.261164, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2616858, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_account_table\")", "t": 1797452843.2621706, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_account_table\")", "t": 1797452843.2626617, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_account_table\")", "t": 1797452843.2631848, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2636335, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_contact_table\")", "t": 1797452843.264181, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_contact_table\")", "t": 1797452843.2646117, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_contact_table\")", "t": 1797452843.2653944, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2659237, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_credit_rating_table\")", "t": 1797452843.2665277, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_credit_rating_table\")", "t": 1797452843.2669773, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_credit_rating_table\")", "t": 1797452843.2674503, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2678502, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_device_table\")", "t": 1797452843.2684639, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_device_table\")", "t": 1797452843.2689214, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_device_table\")", "t": 1797452843.2693787, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2701695, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_feedback_table\")", "t": 1797452843.2708611, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_feedback_table\")", "t": 1797452843.2714016, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_feedback_table\")", "t": 1797452843.27196, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2724142, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_segments_table\")", "t": 1797452843.272855, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_segments_table\")", "t": 1797452843.27329, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_segments_table\")", "t": 1797452843.2737494, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.274179, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_tag_table\")", "t": 1797452843.2746563, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_tag_table\")", "t": 1797452843.2751648, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_tag_table\")", "t": 1797452843.2755098, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2759945, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"financials_table\")", "t": 1797452843.2765326, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"financials_table\")", "t": 1797452843.2769382, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"financials_table\")", "t": 1797452843.277267, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2778192, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"membership_table\")", "t": 1797452843.278285, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"membership_table\")", "t": 1797452843.278712, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"membership_table\")", "t": 1797452843.2790976, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2795453, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"permissions_table\")", "t": 1797452843.280467, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"permissions_table\")", "t": 1797452843.2811635, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"permissions_table\")", "t": 1797452843.2816458, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2821028, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"product_service_order_table\")", "t": 1797452843.2826557, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"product_service_order_table\")", "t": 1797452843.2830536, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"product_service_order_table\")", "t": 1797452843.2834988, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2840004, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"sales_follow_up_table\")", "t": 1797452843.2845888, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"sales_follow_up_table\")", "t": 1797452843.2851145, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"sales_follow_up_table\")", "t": 1797452843.2855701, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2861383, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"service_ticket_table\")", "t": 1797452843.2869911, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"service_ticket_table\")", "t": 1797452843.2875454, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"service_ticket_table\")", "t": 1797452843.2881026, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2886264, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"service_usage_table\")", "t": 1797452843.2892272, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"service_usage_table\")", "t": 1797452843.2897468, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"service_usage_table\")", "t": 1797452843.2902, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2905698, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"transaction_history_table\")", "t": 1797452843.2911336, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"transaction_history_table\")", "t": 1797452843.291615, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"transaction_history_table\")", "t": 1797452843.2921455, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.2926283, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table'", "t": 1797452843.2984965, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='view'", "t": 1797452843.2992864, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452843.3021064, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT name FROM sqlite_temp_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452843.3027883, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"campaign_participation_table\")", "t": 1797452843.3036098, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"channel_source_table\")", "t": 1797452843.3042994, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"complaints_table\")", "t": 1797452843.3050733, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"contracts_table\")", "t": 1797452843.3056188, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_account_table\")", "t": 1797452843.3060017, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_contact_table\")", "t": 1797452843.3065336, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_credit_rating_table\")", "t": 1797452843.30713, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_device_table\")", "t": 1797452843.307705, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_feedback_table\")", "t": 1797452843.3082402, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_segments_table\")", "t": 1797452843.3088062, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_tag_table\")", "t": 1797452843.309308, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"financials_table\")", "t": 1797452843.3098545, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"membership_table\")", "t": 1797452843.3104546, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"permissions_table\")", "t": 1797452843.3111162, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"product_service_order_table\")", "t": 1797452843.3121843, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"sales_follow_up_table\")", "t": 1797452843.3128426, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"service_ticket_table\")", "t": 1797452843.3134322, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"service_usage_table\")", "t": 1797452843.3139787, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"transaction_history_table\")", "t": 1797452843.314659, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3155682, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3163877, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.317037, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3175797, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3182292, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3187954, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3193982, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3207083, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3228564, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3236537, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3242207, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3249044, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3253803, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.325909, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3264043, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3267844, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3273044, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3278706, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3282495, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"campaign_participation_table\")", "t": 1797452843.328757, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"campaign_participation_table\")", "t": 1797452843.3292396, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.329688, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"channel_source_table\")", "t": 1797452843.330236, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"channel_source_table\")", "t": 1797452843.330689, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3311627, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"complaints_table\")", "t": 1797452843.3316178, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"complaints_table\")", "t": 1797452843.3320904, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3325312, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"contracts_table\")", "t": 1797452843.3330095, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"contracts_table\")", "t": 1797452843.333354, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.333898, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_account_table\")", "t": 1797452843.334272, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_account_table\")", "t": 1797452843.3348997, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3354418, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_contact_table\")", "t": 1797452843.3366864, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_contact_table\")", "t": 1797452843.3372707, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3376963, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_credit_rating_table\")", "t": 1797452843.338322, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_credit_rating_table\")", "t": 1797452843.3388884, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3393977, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_device_table\")", "t": 1797452843.3400924, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_device_table\")", "t": 1797452843.340623, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3412275, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_feedback_table\")", "t": 1797452843.3416998, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_feedback_table\")", "t": 1797452843.342262, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3428705, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_segments_table\")", "t": 1797452843.3434532, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_segments_table\")", "t": 1797452843.3440833, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3448906, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"customer_tag_table\")", "t": 1797452843.3455129, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"customer_tag_table\")", "t": 1797452843.346094, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.346592, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"financials_table\")", "t": 1797452843.3472197, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"financials_table\")", "t": 1797452843.34772, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3483484, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"membership_table\")", "t": 1797452843.3490362, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"membership_table\")", "t": 1797452843.3496926, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3502088, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"permissions_table\")", "t": 1797452843.3508382, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"permissions_table\")", "t": 1797452843.3514624, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3541672, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"product_service_order_table\")", "t": 1797452843.3554637, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"product_service_order_table\")", "t": 1797452843.3561869, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.356811, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"sales_follow_up_table\")", "t": 1797452843.357474, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"sales_follow_up_table\")", "t": 1797452843.3580153, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3585558, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"service_ticket_table\")", "t": 1797452843.3591318, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"service_ticket_table\")", "t": 1797452843.3598192, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.360437, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"service_usage_table\")", "t": 1797452843.3610373, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"service_usage_table\")", "t": 1797452843.3616796, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.3623178, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.foreign_key_list(\"transaction_history_table\")", "t": 1797452843.3629606, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"transaction_history_table\")", "t": 1797452843.363512, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.364032, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"campaign_participation_table\")", "t": 1797452843.3646884, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"campaign_participation_table\")", "t": 1797452843.3652728, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"campaign_participation_table\")", "t": 1797452843.3658748, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"channel_source_table\")", "t": 1797452843.3664453, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"channel_source_table\")", "t": 1797452843.3669975, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"channel_source_table\")", "t": 1797452843.367519, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"complaints_table\")", "t": 1797452843.3681085, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"complaints_table\")", "t": 1797452843.3688607, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"complaints_table\")", "t": 1797452843.3694956, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"contracts_table\")", "t": 1797452843.3705525, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"contracts_table\")", "t": 1797452843.3712368, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"contracts_table\")", "t": 1797452843.3719618, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_account_table\")", "t": 1797452843.372567, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_account_table\")", "t": 1797452843.373138, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_account_table\")", "t": 1797452843.3736796, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_contact_table\")", "t": 1797452843.3743465, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_contact_table\")", "t": 1797452843.376885, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_contact_table\")", "t": 1797452843.378317, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_credit_rating_table\")", "t": 1797452843.3800876, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_credit_rating_table\")", "t": 1797452843.382052, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_credit_rating_table\")", "t": 1797452843.3827276, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_device_table\")", "t": 1797452843.3833177, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_device_table\")", "t": 1797452843.383915, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_device_table\")", "t": 1797452843.3844452, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_feedback_table\")", "t": 1797452843.3855567, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_feedback_table\")", "t": 1797452843.386199, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_feedback_table\")", "t": 1797452843.3869834, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_segments_table\")", "t": 1797452843.3874357, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_segments_table\")", "t": 1797452843.3880243, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_segments_table\")", "t": 1797452843.3885684, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_tag_table\")", "t": 1797452843.3890142, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_tag_table\")", "t": 1797452843.389427, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_tag_table\")", "t": 1797452843.3899302, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"financials_table\")", "t": 1797452843.3903837, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"financials_table\")", "t": 1797452843.3909812, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"financials_table\")", "t": 1797452843.391437, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"membership_table\")", "t": 1797452843.3919208, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"membership_table\")", "t": 1797452843.3923714, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"membership_table\")", "t": 1797452843.3928382, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"permissions_table\")", "t": 1797452843.3932598, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"permissions_table\")", "t": 1797452843.3936346, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"permissions_table\")", "t": 1797452843.3942513, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"product_service_order_table\")", "t": 1797452843.3948734, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"product_service_order_table\")", "t": 1797452843.395456, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"product_service_order_table\")", "t": 1797452843.3959835, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"sales_follow_up_table\")", "t": 1797452843.3965445, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"sales_follow_up_table\")", "t": 1797452843.397013, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"sales_follow_up_table\")", "t": 1797452843.3974304, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"service_ticket_table\")", "t": 1797452843.3979154, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"service_ticket_table\")", "t": 1797452843.398424, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"service_ticket_table\")", "t": 1797452843.3988907, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"service_usage_table\")", "t": 1797452843.399371, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"service_usage_table\")", "t": 1797452843.399712, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"service_usage_table\")", "t": 1797452843.400273, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"transaction_history_table\")", "t": 1797452843.400709, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"transaction_history_table\")", "t": 1797452843.4010952, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"transaction_history_table\")", "t": 1797452843.4014232, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"campaign_participation_table\")", "t": 1797452843.4020317, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"campaign_participation_table\")", "t": 1797452843.4025228, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"campaign_participation_table\")", "t": 1797452843.4031184, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.40367, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"channel_source_table\")", "t": 1797452843.4043238, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"channel_source_table\")", "t": 1797452843.404929, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"channel_source_table\")", "t": 1797452843.4053714, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4058025, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"complaints_table\")", "t": 1797452843.4063294, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"complaints_table\")", "t": 1797452843.4068575, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"complaints_table\")", "t": 1797452843.4073472, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4078608, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"contracts_table\")", "t": 1797452843.4085248, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"contracts_table\")", "t": 1797452843.4089828, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"contracts_table\")", "t": 1797452843.4093597, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4098313, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_account_table\")", "t": 1797452843.4103239, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_account_table\")", "t": 1797452843.4107955, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_account_table\")", "t": 1797452843.411273, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4118292, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_contact_table\")", "t": 1797452843.4124732, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_contact_table\")", "t": 1797452843.4130485, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_contact_table\")", "t": 1797452843.413596, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4142246, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_credit_rating_table\")", "t": 1797452843.4149082, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_credit_rating_table\")", "t": 1797452843.4155931, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_credit_rating_table\")", "t": 1797452843.416306, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4172337, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_device_table\")", "t": 1797452843.417993, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_device_table\")", "t": 1797452843.4186149, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_device_table\")", "t": 1797452843.4192386, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4209805, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_feedback_table\")", "t": 1797452843.421771, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_feedback_table\")", "t": 1797452843.422447, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_feedback_table\")", "t": 1797452843.4231305, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4238505, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_segments_table\")", "t": 1797452843.4247093, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_segments_table\")", "t": 1797452843.4254053, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_segments_table\")", "t": 1797452843.4260457, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4265828, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"customer_tag_table\")", "t": 1797452843.4271598, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"customer_tag_table\")", "t": 1797452843.4276981, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"customer_tag_table\")", "t": 1797452843.428217, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4286995, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"financials_table\")", "t": 1797452843.4292212, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"financials_table\")", "t": 1797452843.4297967, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"financials_table\")", "t": 1797452843.4302552, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.430755, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"membership_table\")", "t": 1797452843.4312649, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"membership_table\")", "t": 1797452843.4319067, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"membership_table\")", "t": 1797452843.4325051, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4329674, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"permissions_table\")", "t": 1797452843.433496, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"permissions_table\")", "t": 1797452843.4341302, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"permissions_table\")", "t": 1797452843.434949, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4382954, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"product_service_order_table\")", "t": 1797452843.4405348, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"product_service_order_table\")", "t": 1797452843.4412966, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"product_service_order_table\")", "t": 1797452843.4420636, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4426308, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"sales_follow_up_table\")", "t": 1797452843.4432817, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"sales_follow_up_table\")", "t": 1797452843.4440117, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"sales_follow_up_table\")", "t": 1797452843.4447985, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.44542, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"service_ticket_table\")", "t": 1797452843.4461129, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"service_ticket_table\")", "t": 1797452843.4467664, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"service_ticket_table\")", "t": 1797452843.4473825, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4480808, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"service_usage_table\")", "t": 1797452843.4489267, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"service_usage_table\")", "t": 1797452843.449576, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"service_usage_table\")", "t": 1797452843.4502027, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4508083, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.index_list(\"transaction_history_table\")", "t": 1797452843.451392, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA temp.index_list(\"transaction_history_table\")", "t": 1797452843.4521713, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_info(\"transaction_history_table\")", "t": 1797452843.453531, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452843.4542494, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_segments_table\")", "t": 1797452843.8383636, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_segments_table)", "t": 1797452843.8399487, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"service_usage_table\")", "t": 1797452843.8409057, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(service_usage_table)", "t": 1797452843.84165, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"product_service_order_table\")", "t": 1797452843.8422716, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(product_service_order_table)", "t": 1797452843.842909, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_tag_table\")", "t": 1797452843.8436975, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_tag_table)", "t": 1797452843.8442814, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"sales_follow_up_table\")", "t": 1797452843.8450751, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(sales_follow_up_table)", "t": 1797452843.8457503, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_credit_rating_table\")", "t": 1797452843.8462994, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_credit_rating_table)", "t": 1797452843.8469703, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"transaction_history_table\")", "t": 1797452843.847508, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(transaction_history_table)", "t": 1797452843.848161, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_contact_table\")", "t": 1797452843.8487225, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_contact_table)", "t": 1797452843.8492184, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_feedback_table\")", "t": 1797452843.8502543, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_feedback_table)", "t": 1797452843.8509939, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"complaints_table\")", "t": 1797452843.8515062, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(complaints_table)", "t": 1797452843.852211, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"channel_source_table\")", "t": 1797452843.8528728, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(channel_source_table)", "t": 1797452843.8541272, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"permissions_table\")", "t": 1797452843.854966, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(permissions_table)", "t": 1797452843.855576, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"campaign_participation_table\")", "t": 1797452843.856289, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(campaign_participation_table)", "t": 1797452843.8568816, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"service_ticket_table\")", "t": 1797452843.8574092, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(service_ticket_table)", "t": 1797452843.8579612, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"membership_table\")", "t": 1797452843.8585258, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(membership_table)", "t": 1797452843.8591723, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"financials_table\")", "t": 1797452843.859948, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(financials_table)", "t": 1797452843.8606386, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"contracts_table\")", "t": 1797452843.8612547, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(contracts_table)", "t": 1797452843.86185, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_device_table\")", "t": 1797452843.8623936, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_device_table)", "t": 1797452843.8629053, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA main.table_xinfo(\"customer_account_table\")", "t": 1797452843.863394, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_account_table)", "t": 1797452843.8639853, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_segments_table)", "t": 1797452847.0753412, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(service_usage_table)", "t": 1797452847.0790484, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(product_service_order_table)", "t": 1797452847.0804503, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_tag_table)", "t": 1797452847.082177, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(sales_follow_up_table)", "t": 1797452847.083444, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_credit_rating_table)", "t": 1797452847.084709, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(transaction_history_table)", "t": 1797452847.0860882, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_contact_table)", "t": 1797452847.0878553, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_feedback_table)", "t": 1797452847.0893614, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(complaints_table)", "t": 1797452847.0906942, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(channel_source_table)", "t": 1797452847.0920045, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(permissions_table)", "t": 1797452847.0940907, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(campaign_participation_table)", "t": 1797452847.0958672, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(service_ticket_table)", "t": 1797452847.0971074, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(membership_table)", "t": 1797452847.0982335, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(financials_table)", "t": 1797452847.099229, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(contracts_table)", "t": 1797452847.100204, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_device_table)", "t": 1797452847.1011508, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_account_table)", "t": 1797452847.1024134, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Contact priority\", COUNT(*) as contact_count FROM customer_contact_table GROUP BY \"Contact priority\" ORDER BY \"Contact priority\" DESC;", "t": 1797452851.4591465, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Contact priority\", COUNT(*) as contact_count FROM customer_contact_table GROUP BY \"Contact priority\" ORDER BY \"Contact priority\" DESC;", "t": 1797452851.466461, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_segments_table)", "t": 1797452851.4938173, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(service_usage_table)", "t": 1797452851.4952135, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(product_service_order_table)", "t": 1797452851.496451, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_tag_table)", "t": 1797452851.4975095, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(sales_follow_up_table)", "t": 1797452851.4983742, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_credit_rating_table)", "t": 1797452851.5006883, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(transaction_history_table)", "t": 1797452851.5049975, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_contact_table)", "t": 1797452851.5063684, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_feedback_table)", "t": 1797452851.5073845, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(complaints_table)", "t": 1797452851.5102823, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(channel_source_table)", "t": 1797452851.5122626, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(permissions_table)", "t": 1797452851.5133717, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(campaign_participation_table)", "t": 1797452851.5143967, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(service_ticket_table)", "t": 1797452851.5153613, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(membership_table)", "t": 1797452851.5164144, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(financials_table)", "t": 1797452851.5174913, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(contracts_table)", "t": 1797452851.5182948, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_device_table)", "t": 1797452851.5190384, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "PRAGMA index_list(customer_account_table)", "t": 1797452851.521014, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Contact priority\", contact_count FROM (SELECT \"Contact priority\", COUNT(*) as contact_count FROM customer_contact_table GROUP BY \"Contact priority\" ORDER BY \"Contact priority\" DESC)", "t": 1797452855.1341612, "pid": 6}
+{"db": "/data/dacomp-032.sqlite", "sql": "SELECT \"Contact priority\", contact_count FROM (SELECT \"Contact priority\", COUNT(*) as contact_count FROM customer_contact_table GROUP BY \"Contact priority\" ORDER BY \"Contact priority\" DESC)", "t": 1797452855.1368055, "pid": 6}

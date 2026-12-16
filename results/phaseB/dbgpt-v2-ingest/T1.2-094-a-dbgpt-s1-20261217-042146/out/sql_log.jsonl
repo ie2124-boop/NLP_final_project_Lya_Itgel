@@ -1,0 +1,91 @@
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452510.2314646, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT name FROM sqlite_temp_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452510.232406, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_xinfo(\"klaviyo__events\")", "t": 1797452510.2333796, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_xinfo(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2369466, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_xinfo(\"klaviyo__persons\")", "t": 1797452510.2379663, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2387874, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2394502, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2401175, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.foreign_key_list(\"klaviyo__events\")", "t": 1797452510.2407904, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"klaviyo__events\")", "t": 1797452510.2418315, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2423873, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.foreign_key_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.244781, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2458968, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2475398, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.foreign_key_list(\"klaviyo__persons\")", "t": 1797452510.2482305, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"klaviyo__persons\")", "t": 1797452510.2490478, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.249576, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__events\")", "t": 1797452510.2504578, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__events\")", "t": 1797452510.251008, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__events\")", "t": 1797452510.252232, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2529573, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2535443, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__person_campaign_flow\")", "t": 1797452510.254057, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__persons\")", "t": 1797452510.2545254, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__persons\")", "t": 1797452510.2550764, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__persons\")", "t": 1797452510.255689, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__events\")", "t": 1797452510.2561736, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__events\")", "t": 1797452510.2566607, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__events\")", "t": 1797452510.2571087, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2576015, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2587197, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2592099, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2597616, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2604601, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__persons\")", "t": 1797452510.2611847, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__persons\")", "t": 1797452510.2616425, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__persons\")", "t": 1797452510.2620773, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2625623, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table'", "t": 1797452510.2667198, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='view'", "t": 1797452510.2675254, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452510.2717247, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT name FROM sqlite_temp_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452510.2724488, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_xinfo(\"klaviyo__events\")", "t": 1797452510.2729244, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_xinfo(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2735488, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_xinfo(\"klaviyo__persons\")", "t": 1797452510.2741034, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.274747, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.275193, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2756977, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.foreign_key_list(\"klaviyo__events\")", "t": 1797452510.2761889, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"klaviyo__events\")", "t": 1797452510.2766194, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2770898, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.foreign_key_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.277564, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.278006, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.278521, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.foreign_key_list(\"klaviyo__persons\")", "t": 1797452510.2790864, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"klaviyo__persons\")", "t": 1797452510.280471, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2821393, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__events\")", "t": 1797452510.2827938, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__events\")", "t": 1797452510.283265, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__events\")", "t": 1797452510.2837617, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.284528, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2851467, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2857273, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__persons\")", "t": 1797452510.286399, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__persons\")", "t": 1797452510.2868733, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__persons\")", "t": 1797452510.2872953, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__events\")", "t": 1797452510.287844, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__events\")", "t": 1797452510.288268, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__events\")", "t": 1797452510.2887788, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2892532, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2899632, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2903895, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__person_campaign_flow\")", "t": 1797452510.2917094, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2922266, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.index_list(\"klaviyo__persons\")", "t": 1797452510.2930727, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA temp.index_list(\"klaviyo__persons\")", "t": 1797452510.2935054, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_info(\"klaviyo__persons\")", "t": 1797452510.2938817, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452510.2942853, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_xinfo(\"klaviyo__person_campaign_flow\")", "t": 1797452510.7382243, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA index_list(klaviyo__person_campaign_flow)", "t": 1797452510.748132, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_xinfo(\"klaviyo__events\")", "t": 1797452510.7651126, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA index_list(klaviyo__events)", "t": 1797452510.7682335, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA main.table_xinfo(\"klaviyo__persons\")", "t": 1797452510.7694902, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA index_list(klaviyo__persons)", "t": 1797452510.7706168, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT COUNT(person_id) AS total_persons, ORGANIZATION, COUNT(person_id) AS organization_count FROM klaviyo__persons GROUP BY ORGANIZATION ORDER BY organization_count DESC", "t": 1797452517.1302404, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT COUNT(person_id) AS total_persons, ORGANIZATION, COUNT(person_id) AS organization_count FROM klaviyo__persons GROUP BY ORGANIZATION ORDER BY organization_count DESC", "t": 1797452517.1493979, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA index_list(klaviyo__person_campaign_flow)", "t": 1797452517.1766813, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA index_list(klaviyo__events)", "t": 1797452517.1777086, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "PRAGMA index_list(klaviyo__persons)", "t": 1797452517.1785355, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT SUM(organization_count) AS total_persons FROM (SELECT ORGANIZATION, COUNT(person_id) AS organization_count FROM klaviyo__persons GROUP BY ORGANIZATION)", "t": 1797452522.4713185, "pid": 7}
+{"db": "/data/dacomp-094.sqlite", "sql": "SELECT SUM(organization_count) AS total_persons FROM (SELECT ORGANIZATION, COUNT(person_id) AS organization_count FROM klaviyo__persons GROUP BY ORGANIZATION)", "t": 1797452522.4759316, "pid": 7}

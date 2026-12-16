@@ -1,0 +1,290 @@
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452678.2341611, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT name FROM sqlite_temp_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452678.235138, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"basic_medical_record_informatio\")", "t": 1797452678.2358935, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"clinical_manifestations\")", "t": 1797452678.2374513, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"complication_management\")", "t": 1797452678.2382648, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"diagnosis_and_classification\")", "t": 1797452678.239038, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"epidemic_analysis\")", "t": 1797452678.2396164, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"epidemiological_investigation\")", "t": 1797452678.240279, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"health_education\")", "t": 1797452678.2412398, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"healthcare_resources\")", "t": 1797452678.242047, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"immunization_management\")", "t": 1797452678.242847, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"isolation_and_disinfection\")", "t": 1797452678.2436256, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2446344, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2455592, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2461665, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.246792, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2473707, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2479882, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2485828, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2491872, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2497926, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2503815, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"basic_medical_record_informatio\")", "t": 1797452678.2510164, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"basic_medical_record_informatio\")", "t": 1797452678.2525773, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.253356, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"clinical_manifestations\")", "t": 1797452678.2545023, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"clinical_manifestations\")", "t": 1797452678.2552047, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2557714, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"complication_management\")", "t": 1797452678.25642, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"complication_management\")", "t": 1797452678.2570052, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.257821, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"diagnosis_and_classification\")", "t": 1797452678.2584581, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"diagnosis_and_classification\")", "t": 1797452678.259184, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2597013, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"epidemic_analysis\")", "t": 1797452678.2603111, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"epidemic_analysis\")", "t": 1797452678.260847, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.261334, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"epidemiological_investigation\")", "t": 1797452678.2619002, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"epidemiological_investigation\")", "t": 1797452678.2626195, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2631857, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"health_education\")", "t": 1797452678.263932, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"health_education\")", "t": 1797452678.2644846, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2650952, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"healthcare_resources\")", "t": 1797452678.2656906, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"healthcare_resources\")", "t": 1797452678.2663133, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2668355, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"immunization_management\")", "t": 1797452678.2674582, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"immunization_management\")", "t": 1797452678.268103, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.268694, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"isolation_and_disinfection\")", "t": 1797452678.269421, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"isolation_and_disinfection\")", "t": 1797452678.2700117, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.270554, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"basic_medical_record_informatio\")", "t": 1797452678.2711463, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"basic_medical_record_informatio\")", "t": 1797452678.2717261, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"basic_medical_record_informatio\")", "t": 1797452678.2724488, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"clinical_manifestations\")", "t": 1797452678.2730472, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"clinical_manifestations\")", "t": 1797452678.2735708, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"clinical_manifestations\")", "t": 1797452678.2740657, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"complication_management\")", "t": 1797452678.274855, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"complication_management\")", "t": 1797452678.2754452, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"complication_management\")", "t": 1797452678.2760034, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"diagnosis_and_classification\")", "t": 1797452678.2765226, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"diagnosis_and_classification\")", "t": 1797452678.2769947, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"diagnosis_and_classification\")", "t": 1797452678.2774796, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"epidemic_analysis\")", "t": 1797452678.2780027, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"epidemic_analysis\")", "t": 1797452678.2785378, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"epidemic_analysis\")", "t": 1797452678.2791026, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"epidemiological_investigation\")", "t": 1797452678.2796881, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"epidemiological_investigation\")", "t": 1797452678.2802598, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"epidemiological_investigation\")", "t": 1797452678.2807584, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"health_education\")", "t": 1797452678.2813, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"health_education\")", "t": 1797452678.2818356, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"health_education\")", "t": 1797452678.2826598, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"healthcare_resources\")", "t": 1797452678.2832627, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"healthcare_resources\")", "t": 1797452678.2838626, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"healthcare_resources\")", "t": 1797452678.2843802, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"immunization_management\")", "t": 1797452678.2849464, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"immunization_management\")", "t": 1797452678.2858765, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"immunization_management\")", "t": 1797452678.2866106, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"isolation_and_disinfection\")", "t": 1797452678.287223, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"isolation_and_disinfection\")", "t": 1797452678.2881944, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"isolation_and_disinfection\")", "t": 1797452678.2887263, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"basic_medical_record_informatio\")", "t": 1797452678.2892442, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"basic_medical_record_informatio\")", "t": 1797452678.2897384, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"basic_medical_record_informatio\")", "t": 1797452678.2901978, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2906618, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"clinical_manifestations\")", "t": 1797452678.2921956, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"clinical_manifestations\")", "t": 1797452678.2928543, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"clinical_manifestations\")", "t": 1797452678.2933886, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2938719, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"complication_management\")", "t": 1797452678.294463, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"complication_management\")", "t": 1797452678.2948313, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"complication_management\")", "t": 1797452678.2953415, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.2958472, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"diagnosis_and_classification\")", "t": 1797452678.2964804, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"diagnosis_and_classification\")", "t": 1797452678.2969277, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"diagnosis_and_classification\")", "t": 1797452678.2973633, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.297877, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"epidemic_analysis\")", "t": 1797452678.2985787, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"epidemic_analysis\")", "t": 1797452678.2991135, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"epidemic_analysis\")", "t": 1797452678.2995672, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3001897, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"epidemiological_investigation\")", "t": 1797452678.3009672, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"epidemiological_investigation\")", "t": 1797452678.301765, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"epidemiological_investigation\")", "t": 1797452678.3024304, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.303038, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"health_education\")", "t": 1797452678.3037686, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"health_education\")", "t": 1797452678.3055124, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"health_education\")", "t": 1797452678.3060627, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.306572, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"healthcare_resources\")", "t": 1797452678.3073063, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"healthcare_resources\")", "t": 1797452678.3079429, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"healthcare_resources\")", "t": 1797452678.3086019, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3092287, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"immunization_management\")", "t": 1797452678.3099935, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"immunization_management\")", "t": 1797452678.3105729, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"immunization_management\")", "t": 1797452678.311203, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3118882, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"isolation_and_disinfection\")", "t": 1797452678.3127432, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"isolation_and_disinfection\")", "t": 1797452678.3133936, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"isolation_and_disinfection\")", "t": 1797452678.314144, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3147986, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table'", "t": 1797452678.3199499, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='view'", "t": 1797452678.3226838, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452678.3274364, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT name FROM sqlite_temp_master WHERE type='table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY name", "t": 1797452678.3282447, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"basic_medical_record_informatio\")", "t": 1797452678.3289804, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"clinical_manifestations\")", "t": 1797452678.3297417, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"complication_management\")", "t": 1797452678.3303168, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"diagnosis_and_classification\")", "t": 1797452678.3308241, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"epidemic_analysis\")", "t": 1797452678.331547, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"epidemiological_investigation\")", "t": 1797452678.3324327, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"health_education\")", "t": 1797452678.3332686, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"healthcare_resources\")", "t": 1797452678.3349466, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"immunization_management\")", "t": 1797452678.3363504, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"isolation_and_disinfection\")", "t": 1797452678.3373828, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3384895, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3393865, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3401976, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.342472, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3433807, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3442826, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3450146, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3457882, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3464246, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.347003, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"basic_medical_record_informatio\")", "t": 1797452678.3477464, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"basic_medical_record_informatio\")", "t": 1797452678.3484766, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3494787, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"clinical_manifestations\")", "t": 1797452678.3508604, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"clinical_manifestations\")", "t": 1797452678.3520298, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3529387, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"complication_management\")", "t": 1797452678.35389, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"complication_management\")", "t": 1797452678.3550909, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3559868, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"diagnosis_and_classification\")", "t": 1797452678.3569443, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"diagnosis_and_classification\")", "t": 1797452678.360163, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3611856, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"epidemic_analysis\")", "t": 1797452678.3621032, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"epidemic_analysis\")", "t": 1797452678.3629844, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.363887, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"epidemiological_investigation\")", "t": 1797452678.3647094, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"epidemiological_investigation\")", "t": 1797452678.3656185, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3664699, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"health_education\")", "t": 1797452678.3672428, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"health_education\")", "t": 1797452678.3681877, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3689983, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"healthcare_resources\")", "t": 1797452678.3704753, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"healthcare_resources\")", "t": 1797452678.37196, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3736548, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"immunization_management\")", "t": 1797452678.3772051, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"immunization_management\")", "t": 1797452678.378262, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3792572, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.foreign_key_list(\"isolation_and_disinfection\")", "t": 1797452678.380233, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.foreign_key_list(\"isolation_and_disinfection\")", "t": 1797452678.3811529, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.3820071, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"basic_medical_record_informatio\")", "t": 1797452678.3831341, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"basic_medical_record_informatio\")", "t": 1797452678.3842154, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"basic_medical_record_informatio\")", "t": 1797452678.385174, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"clinical_manifestations\")", "t": 1797452678.3861141, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"clinical_manifestations\")", "t": 1797452678.38699, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"clinical_manifestations\")", "t": 1797452678.3878722, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"complication_management\")", "t": 1797452678.3885303, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"complication_management\")", "t": 1797452678.3893487, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"complication_management\")", "t": 1797452678.39026, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"diagnosis_and_classification\")", "t": 1797452678.393141, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"diagnosis_and_classification\")", "t": 1797452678.395242, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"diagnosis_and_classification\")", "t": 1797452678.3963637, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"epidemic_analysis\")", "t": 1797452678.3973315, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"epidemic_analysis\")", "t": 1797452678.398294, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"epidemic_analysis\")", "t": 1797452678.4014301, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"epidemiological_investigation\")", "t": 1797452678.403311, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"epidemiological_investigation\")", "t": 1797452678.4043598, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"epidemiological_investigation\")", "t": 1797452678.405333, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"health_education\")", "t": 1797452678.4063995, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"health_education\")", "t": 1797452678.409447, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"health_education\")", "t": 1797452678.4107287, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"healthcare_resources\")", "t": 1797452678.4115782, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"healthcare_resources\")", "t": 1797452678.4124951, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"healthcare_resources\")", "t": 1797452678.4133599, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"immunization_management\")", "t": 1797452678.414246, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"immunization_management\")", "t": 1797452678.415014, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"immunization_management\")", "t": 1797452678.4157603, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"isolation_and_disinfection\")", "t": 1797452678.4166174, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"isolation_and_disinfection\")", "t": 1797452678.417377, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"isolation_and_disinfection\")", "t": 1797452678.4181285, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"basic_medical_record_informatio\")", "t": 1797452678.4189384, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"basic_medical_record_informatio\")", "t": 1797452678.4196818, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"basic_medical_record_informatio\")", "t": 1797452678.420589, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.4214306, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"clinical_manifestations\")", "t": 1797452678.422427, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"clinical_manifestations\")", "t": 1797452678.4237447, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"clinical_manifestations\")", "t": 1797452678.426528, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.4275377, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"complication_management\")", "t": 1797452678.4286168, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"complication_management\")", "t": 1797452678.4295387, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"complication_management\")", "t": 1797452678.4319701, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.4330752, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"diagnosis_and_classification\")", "t": 1797452678.4342556, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"diagnosis_and_classification\")", "t": 1797452678.4353209, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"diagnosis_and_classification\")", "t": 1797452678.4364104, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.4373853, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"epidemic_analysis\")", "t": 1797452678.4384568, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"epidemic_analysis\")", "t": 1797452678.4393215, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"epidemic_analysis\")", "t": 1797452678.4405339, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.4429865, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"epidemiological_investigation\")", "t": 1797452678.4443035, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"epidemiological_investigation\")", "t": 1797452678.445235, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"epidemiological_investigation\")", "t": 1797452678.4460886, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.4468677, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"health_education\")", "t": 1797452678.4478374, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"health_education\")", "t": 1797452678.4486094, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"health_education\")", "t": 1797452678.449374, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.4501386, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"healthcare_resources\")", "t": 1797452678.451081, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"healthcare_resources\")", "t": 1797452678.4519308, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"healthcare_resources\")", "t": 1797452678.452782, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.453679, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"immunization_management\")", "t": 1797452678.4555619, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"immunization_management\")", "t": 1797452678.457021, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"immunization_management\")", "t": 1797452678.4601474, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.4610796, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.index_list(\"isolation_and_disinfection\")", "t": 1797452678.4621987, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA temp.index_list(\"isolation_and_disinfection\")", "t": 1797452678.4629698, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_info(\"isolation_and_disinfection\")", "t": 1797452678.4639237, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT sql FROM  (SELECT * FROM sqlite_master UNION ALL   SELECT * FROM sqlite_temp_master) WHERE name = ? AND type in ('table', 'view')", "t": 1797452678.4646316, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"epidemic_analysis\")", "t": 1797452678.8894832, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(epidemic_analysis)", "t": 1797452678.890667, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"diagnosis_and_classification\")", "t": 1797452678.8921125, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(diagnosis_and_classification)", "t": 1797452678.8932393, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"immunization_management\")", "t": 1797452678.893979, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(immunization_management)", "t": 1797452678.8948312, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"isolation_and_disinfection\")", "t": 1797452678.8955884, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(isolation_and_disinfection)", "t": 1797452678.8963504, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"health_education\")", "t": 1797452678.897077, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(health_education)", "t": 1797452678.8978322, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"clinical_manifestations\")", "t": 1797452678.8985136, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(clinical_manifestations)", "t": 1797452678.8992248, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"complication_management\")", "t": 1797452678.89994, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(complication_management)", "t": 1797452678.9006357, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"basic_medical_record_informatio\")", "t": 1797452678.9025364, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(basic_medical_record_informatio)", "t": 1797452678.9034417, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"healthcare_resources\")", "t": 1797452678.9043741, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(healthcare_resources)", "t": 1797452678.9051058, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA main.table_xinfo(\"epidemiological_investigation\")", "t": 1797452678.906358, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(epidemiological_investigation)", "t": 1797452678.9070437, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(epidemic_analysis)", "t": 1797452681.661169, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(diagnosis_and_classification)", "t": 1797452681.663947, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(immunization_management)", "t": 1797452681.6652699, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(isolation_and_disinfection)", "t": 1797452681.667118, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(health_education)", "t": 1797452681.66844, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(clinical_manifestations)", "t": 1797452681.669699, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(complication_management)", "t": 1797452681.672094, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(basic_medical_record_informatio)", "t": 1797452681.674178, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(healthcare_resources)", "t": 1797452681.6770203, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(epidemiological_investigation)", "t": 1797452681.678653, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT \"Isolation Location\", COUNT(*) as count FROM clinical_manifestations GROUP BY \"Isolation Location\" ORDER BY count DESC;", "t": 1797452684.0501692, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT \"Isolation Location\", COUNT(*) as count FROM clinical_manifestations GROUP BY \"Isolation Location\" ORDER BY count DESC;", "t": 1797452684.056767, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(epidemic_analysis)", "t": 1797452684.0843444, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(diagnosis_and_classification)", "t": 1797452684.0854237, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(immunization_management)", "t": 1797452684.0863347, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(isolation_and_disinfection)", "t": 1797452684.0872486, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(health_education)", "t": 1797452684.0882993, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(clinical_manifestations)", "t": 1797452684.0892441, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(complication_management)", "t": 1797452684.0903347, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(basic_medical_record_informatio)", "t": 1797452684.0920982, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(healthcare_resources)", "t": 1797452684.0934696, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "PRAGMA index_list(epidemiological_investigation)", "t": 1797452684.0944045, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT 'Total cases count' AS Description, 250 AS \"count\" UNION ALL SELECT \"Isolation Location\", \"count\" FROM (SELECT \"Isolation Location\", COUNT(*) as \"count\" FROM clinical_manifestations GROUP BY \"Isolation Location\" ORDER BY \"count\" DESC) ORDER BY \"count\" DESC, \"Isolation Location\"", "t": 1797452689.6214619, "pid": 7}
+{"db": "/data/dacomp-043.sqlite", "sql": "SELECT 'Total cases count' AS Description, 250 AS \"count\" UNION ALL SELECT \"Isolation Location\", \"count\" FROM (SELECT \"Isolation Location\", COUNT(*) as \"count\" FROM clinical_manifestations GROUP BY \"Isolation Location\" ORDER BY \"count\" DESC) ORDER BY \"count\" DESC, \"Isolation Location\"", "t": 1797452689.6248758, "pid": 7}
