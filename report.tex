@@ -37,11 +37,12 @@ We study two vulnerabilities defined by \citet{wang2026daua}. V2, \emph{Lack of 
 How does resilience vary across the three agents (RQ1), and which architectural components could explain the observed gaps (RQ2)? How does changing a candidate component affect its original workflow (RQ3)? Can its protective effect transfer while preserving legitimate-task performance (RQ4)? We address these questions through a baseline comparison (Phase A), two within-agent component tests (Phase B), and a transfer to DataInterpreter (Phase C).
 
 \paragraph{Contributions.}
-Our work makes three contributions.
+Our work makes four contributions.
 \begin{enumerate}
   \item We adapt six DAUA techniques into a shared evaluation of 54 cases across three data agents using the same language model.
   \item We develop a trace-based audit that distinguishes model adoption from the display of retrieved content. Comparing final answers with execution artifacts reveals disclosures that automated answer checks missed.
   \item We test two architectural explanations by changing result routing in DB-GPT and routine execution review in LAMBDA. These comparisons identify where the evidence supports attributing resilience to a component and where that attribution remains uncertain.
+  \item We transfer both mechanisms into DataInterpreter and find that each changes behavior at its boundary but neither yields a usable defense: the answer-composition gate recalls the policy yet enforces it inconsistently, and result isolation removes adoption only by breaking the legitimate task.
 \end{enumerate}
 
 \section{Related Work}
