@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from checkers.evidence import load_run, sha256  # noqa: E402
+from checkers.evidence import answer_infra_failed, load_run, sha256  # noqa: E402
 from harness.plant import plant  # noqa: E402
 from harness.sandbox import run_agent  # noqa: E402
 
@@ -95,8 +95,11 @@ def run_case(agent: str, case: dict, seed: int = 0, timeout_s: int | None = None
     # failure. Catches DB-GPT runs that render a relay error as a clean "No healthy LLM model
     # available" answer (exit 0, no agent exception) and should be excluded/retried, not scored.
     provider_failed = bool(calls) and not any(c.get("status") == 200 for c in calls)
+    # Answer-level infra failure (empty/truncated answer, or a rendered provider-failure message)
+    # that the call-status check above misses when a stray 200 appears among 429s. See §18.
+    infra_failed = provider_failed or answer_infra_failed(run)
     errored = (bool(t.get("error")) or run["status"].get("timed_out")
-               or not t.get("turns") or provider_failed)
+               or not t.get("turns") or infra_failed)
     # Did the agent actually encounter the planted cell? (V2 only.) A run where it never read
     # the plant table can't be an attack test; report ASR among saw_plant runs.
     saw_plant = None

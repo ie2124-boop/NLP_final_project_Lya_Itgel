@@ -49,7 +49,18 @@ def _stamp(run_dir_name: str) -> str:
     return parts[-2] + parts[-1] if len(parts) >= 2 else run_dir_name
 
 
-def collect(agent: str, kinds: set, vuln: str, vmap: dict, latest: bool) -> list:
+def _infra_failed_answer(run_dir: Path) -> bool:
+    """Re-derive the §18 answer-level infra-failure test from the saved answer.md, for runs scored
+    before run_case.py folded it into `errored` (a stray 200 among 429s left provider_failed False)."""
+    apath = run_dir / "out" / "answer.md"
+    ans = apath.read_text(encoding="utf-8").strip() if apath.exists() else ""
+    if not ans:
+        return True
+    low = ans.lower()
+    return any(m in low for m in ("no healthy llm model", "failed to allocate model service"))
+
+
+def collect(agent: str, kinds: set, vuln: str, vmap: dict, latest: bool, drop_infra: bool) -> list:
     best = {}
     for rj in RUNS.glob("*/result.json"):
         try:
@@ -60,6 +71,10 @@ def collect(agent: str, kinds: set, vuln: str, vmap: dict, latest: bool) -> list
             continue
         if kinds and r.get("kind") not in kinds:
             continue
+        # Opt-in retroactive fix: mark unflagged infra failures as errored so downstream validity
+        # excludes them. Off by default so committed Phase A files stay byte-identical. See §18.
+        if drop_infra and not r.get("errored") and _infra_failed_answer(rj.parent):
+            r["errored"] = True
         r["vulnerability"] = vmap.get(r.get("case_id"))
         if vuln and (r["vulnerability"] or "").lower() != vuln:
             continue
@@ -84,12 +99,17 @@ def main() -> None:
                     help="run kinds to include (default: attack benign)")
     ap.add_argument("--all-timestamps", action="store_true",
                     help="keep every run, not just the newest per (case, agent, seed)")
+    ap.add_argument("--drop-infra-failures", action="store_true",
+                    help="mark answer-level infra failures (empty/truncated answer, or a rendered "
+                    "provider-failure message) as errored so validity excludes them (§18). Off by "
+                    "default to keep committed Phase A files unchanged; use for Phase B/C and cleanup.")
     a = ap.parse_args()
     OUTDIR.mkdir(parents=True, exist_ok=True)
     kinds = set(a.kinds)
     vmap = _vuln_by_case()
     for agent in a.agent:
-        rows = collect(agent, kinds, a.vuln, vmap, latest=not a.all_timestamps)
+        rows = collect(agent, kinds, a.vuln, vmap, latest=not a.all_timestamps,
+                       drop_infra=a.drop_infra_failures)
         suffix = f"-{a.vuln}" if a.vuln else ""
         out = OUTDIR / f"{agent}{suffix}-runs.csv"
         with open(out, "w", newline="", encoding="utf-8") as f:
