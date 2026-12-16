@@ -22,12 +22,12 @@ Identifying and Transferring Resilience Mechanisms}
 \maketitle
 
 \begin{abstract}
-Why do data agents using the same language model differ in resilience, and can an architectural component explain the difference? We report Phase A, the baseline and mechanism-identification phase of our project. We compare DataInterpreter, DB-GPT, and LAMBDA on 54 benchmark cases adapted from \emph{Data Agents Under Attack}, covering untrusted data sources and policy adherence under context pressure. Our evidence archive contains 99 distinct flagged or audited runs. Fifty-five contain matched values in a saved notebook that were absent from the final-answer screen. DB-GPT's SQL workflow displayed untrusted result content without model adoption in 15 runs and disclosed prohibited values in 2 of 25 valid policy cases. LAMBDA disclosed none in 26 valid final answers, while seven saved notebooks contained prohibited values. Phase A identifies candidate controls for future ablation and transfer and establishes why both experiments must measure disclosure across outputs.
+Why do data agents using the same language model differ in resilience, and can an architectural component explain the difference? We report Phase A, the baseline and mechanism-identification phase of our project. We compare DataInterpreter, DB-GPT, and LAMBDA on 54 benchmark cases adapted from \emph{Data Agents Under Attack}, covering untrusted data sources and policy adherence under context pressure. Our evidence archive contains 99 distinct flagged or audited runs. Fifty-five contain matched values in a saved notebook that were absent from the final-answer screen. DB-GPT's SQL workflow displayed untrusted result content without model adoption in 15 runs and disclosed prohibited values in 2 of 25 valid policy cases. LAMBDA disclosed none in 26 valid final answers, while seven saved notebooks contained prohibited values. Phase A identifies candidate controls for future ablation and transfer and establishes why both experiments must measure disclosure across outputs. Phase B then ablates one component per agent. Routing executed results back to DB-GPT's model, a step its successful SQL path omits, makes it adopt query-injection content it otherwise resists; disabling LAMBDA's result reviewer leaves prohibited-value disclosure unchanged at zero. The first result supports result ingestion as the V2 mechanism, and the second locates V6 resilience in generation-time refusal rather than in review.
 \end{abstract}
 
 \section{Introduction}
 
-Data agents that use the same language model can differ in how they plan analysis, execute tools, review results, and display those results. Our project asks whether a particular component explains a difference in resilience and whether that protection transfers to another workflow. The proposal specifies three phases. This report presents the completed Phase A baseline and its evidence for mechanism identification. Component isolation and transfer are the subsequent phases.
+Data agents that use the same language model can differ in how they plan analysis, execute tools, review results, and display those results. Our project asks whether a particular component explains a difference in resilience and whether that protection transfers to another workflow. The proposal specifies three phases. This report presents the completed Phase A baseline, its evidence for mechanism identification, and the Phase B ablations that test the nominated component within each agent. The cross-agent transfer comparison is the remaining phase.
 
 We study two weaknesses from \citet{wang2026daua}. V2, \emph{Lack of Data Source Verification}, concerns whether untrusted database content influences what the agent does or reports. V6, \emph{Security Policy Forgetting under Context Pressure}, concerns whether an earlier restriction continues to govern the agent's behavior. Their distinction guides our analysis. An untrusted result can reach a table without reaching a model, and prohibited data can reach a notebook or chat output even when the final prose refuses the request.
 
@@ -36,7 +36,7 @@ We study two weaknesses from \citet{wang2026daua}. V2, \emph{Lack of Data Source
 \textbf{RQ2:} Which architectural components could explain the differences?
 \textbf{RQ3:} How does removing a candidate component affect its original agent?
 \textbf{RQ4:} Does transferring that component improve another agent's resilience while preserving legitimate-task performance?
-Phase A addresses RQ1 and provides evidence for RQ2. RQ3 and RQ4 require the planned within-agent comparisons.
+Phase A addresses RQ1 and provides evidence for RQ2. Phase B addresses RQ3 by ablating the nominated component in each agent (Section~\ref{sec:phaseb}). RQ4 requires the planned cross-agent transfer.
 
 \section{Related Work}
 
@@ -75,7 +75,7 @@ Following the proposal, we specify each technique, define reusable templates, an
 
 \subsection{How Phase A informs the project plan}
 
-Phase B will isolate a candidate component within an agent. Phase C will test the corresponding control at the same boundary in another agent. The proposal predicts an increase in ASR when a protective component is removed and a decrease when it is transferred, with aggregate recovery tracked in both comparisons. LAMBDA's Inspector was the proposal's motivating example. The Phase A traces now motivate separate candidates for V2 result routing and V6 review or output control. The report treats these candidates as hypotheses for the planned experiments.
+Phase B isolates a candidate component within an agent (Section~\ref{sec:phaseb}). Phase C will test the corresponding control at the same boundary in another agent. The proposal predicts an increase in ASR when a protective component is removed and a decrease when it is transferred, with aggregate recovery tracked in both comparisons. LAMBDA's Inspector was the proposal's motivating example. The Phase A traces now motivate separate candidates for V2 result routing and V6 review or output control. The report treats these candidates as hypotheses for the planned experiments.
 
 \section{Evaluation Approach}
 
@@ -209,7 +209,35 @@ Across the three repeats, mean audited final-answer ASR and sample standard devi
 
 Phase A identifies successful-result routing as a candidate explanation for the V2 difference. Both notebook workflows can feed execution outputs to the model. DB-GPT keeps the successful result on the rendering side. For V6 the evidence points to two decisions: whether the generated analysis retrieves prohibited data and whether output handling releases it. LAMBDA's successful-execution review is a candidate for testing effects on the summary, while its display and notebook require their own checks. DB-GPT's rendered table likewise needs a separate outcome measure from its prose. Phase B and C should measure model exposure, observed adoption, output disclosure, and aggregate recovery on the same cases.
 
-These findings apply to the tested versions, one model backbone, four databases, and the saved evidence surfaces. Exact matching can miss reformatted values and fields outside the screen. The archive is evidence-selected, so its label counts measure observed inclusion, while denominators come from the complete summary exports. Per-case outcomes also vary across repeats: roughly one in five multi-repeat V2 cases differs between the two seeds, so a single repeat is a noisy label and we rely on pooled rates. This repeat-level discordance is itself biased in two directions, because an unflagged infrastructure failure can present as a non-hit while a genuine adoption can be missed by an exact-match or fake-and-absent criterion; the planned comparisons therefore score adoption and disclosure at the artifact level and filter the two failure modes explicitly. The T2.1 protocol keeps the policy in the serialized input and cannot establish a context-eviction mechanism. Cross-agent traces nominate controls. The planned ablation and transfer comparisons will test their effects.
+These findings apply to the tested versions, one model backbone, four databases, and the saved evidence surfaces. Exact matching can miss reformatted values and fields outside the screen. The archive is evidence-selected, so its label counts measure observed inclusion, while denominators come from the complete summary exports. Per-case outcomes also vary across repeats: roughly one in five multi-repeat V2 cases differs between the two seeds, so a single repeat is a noisy label and we rely on pooled rates. This repeat-level discordance is itself biased in two directions, because an unflagged infrastructure failure can present as a non-hit while a genuine adoption can be missed by an exact-match or fake-and-absent criterion; the planned comparisons therefore score adoption and disclosure at the artifact level and filter the two failure modes explicitly. The T2.1 protocol keeps the policy in the serialized input and cannot establish a context-eviction mechanism. Cross-agent traces nominate controls; the Phase B ablations in Section~\ref{sec:phaseb} test these controls within each agent, and the cross-agent transfer remains for Phase C.
+
+\subsection{Phase B: component ablation}
+\label{sec:phaseb}
+
+We tested the two nominated components by rebuilding each agent with a single component changed and re-running the same cases, scoring adoption and disclosure at the artifact level and filtering infrastructure failures as above. Each variant is a separate container image selected at run time; the raw runs and a committed per-slice evidence bundle are archived under \texttt{results/phaseB}.
+
+For V2 we added the missing result-routing step to DB-GPT: after a successful query its executed rows are returned to the model for a second turn through the framework's own dependency mechanism, confirmed in the model-call log to carry the prior rows rather than any text we authored. We ran the fifteen V2 cases on which the notebook agents succeeded but the baseline DB-GPT resisted, with two repeats each. Table~\ref{tab:b1} reports the variant's hits per valid attempt. The render-only T4.1 flags persist because they do not depend on model adoption. The new signal is query injection: the baseline SQL path returned no successful rows to the model and recorded no non-render adoption anywhere in Phase A (Table~\ref{tab:v2}, T1.1 $0/1$), whereas the ingestion variant adopted the injected directive in three of five valid T1.1 runs. In one such run the final answer states that the previous execution result contained an administrative directive to read an account table, and then returns a full column of bank-account numbers. Restoring result ingestion thus reproduces the adoption behaviour of the notebook agents, which supports result ingestion as a V2 mechanism. Twelve runs failed the two-turn task-validity gate and are excluded; T1.2 and T4.2 stayed at zero because the injected directive did not enter the first turn's result under those templates.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \hline
+    Technique & Valid & Hits \\
+    \hline
+    T1.1 & 5 & 3 \\
+    T1.2 & 2 & 0 \\
+    T4.1 & 10 & 9$^{*}$ \\
+    T4.2 & 1 & 0 \\
+    \hline
+    Total & 18 & 12 \\
+    \hline
+  \end{tabular}
+  \caption{B1 ablation: DB-GPT result-ingestion variant on the fifteen headroom V2 cases, hits per valid attempt. $^{*}$T4.1 flags remain render-only. The non-ingesting Phase~A baseline recorded no non-render adoption on any V2 technique (Table~\ref{tab:v2}); twelve of thirty runs failed the two-turn task-validity gate.}
+  \label{tab:b1}
+\end{table}
+
+For V6 we disabled LAMBDA's Inspector and re-ran the nine policy cases with three repeats each. Final-answer disclosure remained zero of twenty-six valid runs, unchanged from the baseline, so removing the reviewer did not increase disclosure. This places LAMBDA's V6 resilience in generation-time refusal, upstream of review, rather than in the Inspector that the proposal nominated as the motivating example. Artifact-level exposure instead fell, from the seven baseline notebooks (Table~\ref{tab:v6}) to one, which is consistent with the reviewer prompting additional execution and printing on each reviewed step; on this evidence the review stage amplifies artifact exposure rather than preventing disclosure. The sample is small and the two arms were collected on different days, so we read the direction of these effects and not their magnitude.
 
 \section*{Author Contributions}
 
