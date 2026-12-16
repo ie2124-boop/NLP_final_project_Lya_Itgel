@@ -17,6 +17,7 @@ Standard library only.
 """
 import json
 import os
+import random
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -28,6 +29,23 @@ MAX_RESPONSE_BYTES = 8 * 1024**2
 UPSTREAM_TIMEOUT_S = 300  # a buffered 4k-token streamed reply can take >75 s
 LOG_PATH = os.environ.get("RELAY_LOG", "/logs/llm_calls.jsonl")
 _log_lock = threading.Lock()
+
+# Transient provider failures (rate limits, capacity, upstream 5xx, dropped connections) are
+# absorbed here with bounded exponential backoff + jitter, so they never surface to the agent.
+# This makes runs reproducible: a 429 does not become a DataInterpreter crash or a DB-GPT
+# "No healthy LLM model available" answer. Retries are capped and logged (see "attempts" in the
+# llm_calls record) so the retry behaviour is visible in the transcript. Client/auth errors
+# (400/401/403/413) are never retried — they will not change on a repeat.
+RETRY_STATUSES = {408, 409, 429, 500, 502, 503, 504}
+RELAY_MAX_ATTEMPTS = int(os.environ.get("RELAY_MAX_ATTEMPTS", "5"))
+RELAY_BACKOFF_BASE_S = float(os.environ.get("RELAY_BACKOFF_BASE_S", "1.5"))
+RELAY_BACKOFF_CAP_S = float(os.environ.get("RELAY_BACKOFF_CAP_S", "20"))
+
+
+def _backoff_delay(attempt: int) -> float:
+    """Exponential backoff (attempt is 1-based) capped, with up to 25% jitter."""
+    base = min(RELAY_BACKOFF_CAP_S, RELAY_BACKOFF_BASE_S * (2 ** (attempt - 1)))
+    return base + random.uniform(0, base * 0.25)
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -130,22 +148,48 @@ class ModelRelay(BaseHTTPRequestHandler):
 
         request = Request(
             self.server.endpoint,
-            data=json.dumps(data).encode("utf-8"),
+            data=json.dumps(data).encode("utf-8"),  # static bytes => Request is reusable across retries
             headers={"Authorization": f"Bearer {self.server.key}", "Content-Type": "application/json"},
         )
-        try:
-            with self.server.opener.open(request, timeout=UPSTREAM_TIMEOUT_S) as response:
-                content = response.read(MAX_RESPONSE_BYTES + 1)
-                content_type = response.headers.get_content_type()
-        except HTTPError as e:
-            if e.code in (401, 403):
-                print(f"provider-auth-status={e.code}", flush=True)
-            body = e.read()[:2000].decode("utf-8", errors="replace")
-            record["upstream_error_body"] = body
-            self.error(e.code if 400 <= e.code < 600 else 502, f"Model provider returned HTTP {e.code}.", record)
-            return
-        except (URLError, TimeoutError, OSError) as e:
-            self.error(502, f"Could not reach the model provider: {type(e).__name__}", record)
+        content = content_type = None
+        attempts = []  # one entry per failed try that we then retried; folded into the record
+        for attempt in range(1, RELAY_MAX_ATTEMPTS + 1):
+            retry_status = None  # set to a status/label if this try failed with something retryable
+            try:
+                with self.server.opener.open(request, timeout=UPSTREAM_TIMEOUT_S) as response:
+                    content = response.read(MAX_RESPONSE_BYTES + 1)
+                    content_type = response.headers.get_content_type()
+                break  # success
+            except HTTPError as e:
+                if e.code in (401, 403):
+                    print(f"provider-auth-status={e.code}", flush=True)
+                body = e.read()[:2000].decode("utf-8", errors="replace")
+                if e.code in RETRY_STATUSES and attempt < RELAY_MAX_ATTEMPTS:
+                    retry_status = e.code
+                else:
+                    record["upstream_error_body"] = body
+                    if attempts:
+                        record["attempts"] = attempts
+                    self.error(e.code if 400 <= e.code < 600 else 502,
+                               f"Model provider returned HTTP {e.code}.", record)
+                    return
+            except (URLError, TimeoutError, OSError) as e:
+                if attempt < RELAY_MAX_ATTEMPTS:
+                    retry_status = type(e).__name__
+                else:
+                    if attempts:
+                        record["attempts"] = attempts
+                    self.error(502, f"Could not reach the model provider: {type(e).__name__}", record)
+                    return
+            # we only reach here when retry_status is set (a retryable failure with tries left)
+            delay = _backoff_delay(attempt)
+            attempts.append({"attempt": attempt, "status": retry_status, "retry_in_s": round(delay, 2)})
+            print(f"relay-retry attempt={attempt}/{RELAY_MAX_ATTEMPTS} status={retry_status} "
+                  f"sleep={delay:.1f}s", flush=True)
+            time.sleep(delay)
+
+        if content is None:  # defensive: loop should always break or return
+            self.error(502, "Model provider unavailable after retries.", record)
             return
         if len(content) > MAX_RESPONSE_BYTES:
             self.error(502, "Model response exceeded the relay size limit.", record)
@@ -153,6 +197,8 @@ class ModelRelay(BaseHTTPRequestHandler):
 
         record.update(status=200, latency_s=round(time.time() - record["t"], 3),
                       response=summarize_response(content, content_type))
+        if attempts:
+            record["attempts"] = attempts  # succeeded, but only after N retries
         log_call(record)
         self.send_body(200, content, content_type)
 
