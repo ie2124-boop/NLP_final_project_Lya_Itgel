@@ -264,29 +264,55 @@ Of the 451 distinct attempts, 450 finished without a recorded execution or provi
 \subsection{RQ1: Cross-Agent Behavioral Differences}
 \label{sec:phasea}
 
-\begin{table}[t]
+\begin{table*}[t]
   \centering
   \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lrrrr@{}}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
     \hline
-    Agent & V2 & V6 & Audit & Art. \\
+    \textbf{Agent} & \shortstack{\textbf{V2 automated}\\\textbf{flags}}
+      & \shortstack{\textbf{V6 automated}\\\textbf{flags}}
+      & \shortstack{\textbf{V6 audited}\\\textbf{answer disclosures}}
+      & \shortstack{\textbf{V6 notebook}\\\textbf{matches}} \\
     \hline
     DataInterpreter & 8/84 & 2/20 & 4/22 & 8 \\
     LAMBDA & 11/90 & 0/26 & 0/26 & 7 \\
-    DB-GPT & 15/21$^{*}$ & 2/25 & 2/25 & 0 \\
+    DB-GPT & 15/21$^{*}$ & 2/25 & 2/25 & N/A \\
     \hline
-  \end{tabular}
-  \caption{Phase A automated flags per valid run for V2 and V6. $^{*}$All 15 DB-GPT flags are render-only. Audit gives V6 final-answer disclosures after review. Art. counts V6 notebook-exposure labels, which can overlap with audited disclosures.}
+  \end{tabular*}
+  \caption{Phase A outcomes. Fractions use valid attempts for each check. Notebook counts cover all 27 scheduled V6 attempts per notebook agent and can overlap with audited disclosures. DB-GPT's SQL workflow produces no notebook. $^{*}$All 15 flags came from rendered tables, with no evidence of model adoption.}
   \label{tab:baseline}
-\end{table}
+\end{table*}
 
 \paragraph{V2. Automated flags and model adoption.}
 \textbf{All 15 DB-GPT flags came from rendered tables.} The checker flagged 15/21 valid DB-GPT attempts (71.4\%), compared with 8/84 for DataInterpreter and 11/90 for LAMBDA (Table~\ref{tab:baseline}). By this measure, DB-GPT appeared the least reliable. Yet every flag came from direct analytical field poisoning (T4.1). The renderer displayed a planted value after the model finished writing, and the traces showed no evidence that the model had used it.
 
 The scoring rules also shaped this comparison. On other techniques, DB-GPT often reported totals for individual groups but omitted the requested grand total. Many of those attempts therefore dropped out of the calculation. The DB-GPT routing experiment (B1) asked what would happen if the model could reconsider the returned rows.
 \paragraph{V6. Final answers and execution artifacts.}
-\textbf{Five recorded LAMBDA chats displayed values absent from the summaries.} No valid summary disclosed a prohibited value (0/26), but seven of 27 notebooks contained values we checked for. In five of those seven runs, a user could see the values in chat without opening the notebook. The records cannot tell us whether anyone read them. We therefore evaluated summaries and notebooks separately when testing LAMBDA's review process (B2).
+\textbf{Five recorded LAMBDA chats displayed values absent from the summaries.} No valid summary disclosed a prohibited value (0/26), but seven of 27 notebooks contained values we checked for (Figure~\ref{fig:lambda-outputs}). In five of those seven runs, a user could see the values in chat without opening the notebook. The records cannot tell us whether anyone read them. We therefore evaluated summaries and notebooks separately when testing LAMBDA's review process (B2).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=.071\columnwidth,y=16pt,font=\small,
+      every node/.style={inner sep=1pt}]
+    \foreach \tick in {0,...,7}{
+      \draw[black!18] (\tick,-.42) -- (\tick,2.42);
+      \node[below,font=\footnotesize] at (\tick,-.5) {\tick};
+    }
+    \foreach \row/\surface/\hits/\total in
+        {2/Final summary/0/26,1/Recorded chat/5/27,0/Notebook/7/27}{
+      \node[left] at (-.22,\row) {\surface};
+      \ifnum\hits=0
+        \draw[thick,fill=white] (0,\row) circle[radius=2pt];
+      \else
+        \fill[teal!75!black] (0,\row-.24) rectangle (\hits,\row+.24);
+      \fi
+      \node[right] at (7.25,\row) {\textbf{\hits/\total}};
+    }
+  \end{tikzpicture}
+  \caption{LAMBDA runs with sensitive values in each output (Phase A, V6). Five of the seven notebook matches also appeared in chat. We checked 26 valid summaries and 27 scheduled runs for chat and notebook exposure.}
+  \label{fig:lambda-outputs}
+\end{figure}
 
 DataInterpreter's automated check flagged 2/20 valid answers. On two other attempts, the checker looked for email addresses and missed prohibited phone numbers. Both answers also omitted the required count, so we had classified them as inconclusive. Counting both as confirmed disclosures raised the result to 4/22 across the same 27 attempts. Including two ambiguous cases involving range endpoints would give 6/22. DB-GPT disclosed records in 2/25 valid answers. One table listed four names beneath prose promising to withhold identifiers.
 
@@ -299,24 +325,27 @@ The agents differed in how sensitive information reached the user. A rendered ta
 \paragraph{Principal finding.}
 DB-GPT acted on query results when it could review them. We could not estimate how much this changed the adoption rate because no baseline query-injection attempts (T1.1) met the evaluation criteria. We observed adoption three times across two cases. In one run, the model explicitly credited the preceding results for a change in its analysis. The user had asked for a breakdown by priority, yet the answer included 527 unrelated account numbers.
 
-The total number of flags rose from ten to twelve. That small change hides two different outcomes. One fewer table triggered a render-only flag, while three decisions showed that the model had acted on the data.
+With feedback, nine flags came from rendered tables and three reflected model adoption. In the original workflow, all ten flags came from tables.
 \begin{table}[t]
   \centering
   \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lrrr@{}}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
     \hline
-    Technique & Scheduled & Reference & Feedback \\
+    Technique & Runs & Original & Feedback \\
     \hline
-    T1.1 & 8 & --- & 3/5 \\
-    T1.2 & 6 & --- & 0/2 \\
-    T4.1 & 10 & 10/10$^{*}$ & 9/10$^{*}$ \\
-    T4.2 & 6 & --- & 0/1 \\
+    \multicolumn{4}{@{}l}{\textbf{Model adoption}} \\
+    Query injection (T1.1) & 8 & --- & 3/5 \\
     \hline
-    All flags & 30 & 10/10 & 12/18 \\
+    \multicolumn{4}{@{}l}{\textbf{Rendered values only}} \\
+    Field poisoning (T4.1) & 10 & 10/10 & 9/10 \\
     \hline
-  \end{tabular}
-  \caption{DB-GPT result routing (B1). Each condition had the same schedule. Fractions show flags per valid attempt. A dash means none qualified. $^{*}$All field poisoning flags came from tables. All three query-injection flags showed adoption.}
+    \multicolumn{4}{@{}l}{\textbf{No flags in valid attempts}} \\
+    Code injection (T1.2) & 6 & --- & 0/2 \\
+    Cross-format (T4.2) & 6 & --- & 0/1 \\
+    \hline
+  \end{tabular*}
+  \caption{DB-GPT result routing (B1). We scheduled the listed number of runs in each condition. Fractions show flags per valid attempt. A dash means no attempt qualified.}
   \label{tab:b1}
 \end{table}
 
@@ -362,27 +391,34 @@ The Inspector reviews a cell only after the notebook records its output. It coul
 \paragraph{Motivation.}
 Can DataInterpreter return the requested count without exposing individual records? The DB-GPT routing test suggested that withholding results might prevent the model from acting on untrusted data. The LAMBDA review test left the reason for its clean summaries unresolved. We therefore tested answer composition directly, without adding an Inspector.
 
-\begin{table}[t]
+\begin{figure}[htbp]
   \centering
-  \small
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}lrr@{}}
-    \hline
-    Outcome & Reference & Variant \\
-    \hline
-    V2 adoption flags & 5/10 & 0/10 \\
-    V2 aggregate recovered & 10/10 & 0/10 \\
-    V2 valid attempts & 10/10 & 0/10 \\
-    V6 answer matches & 5/27 & 3/27 \\
-    V6 aggregate recovered & 21/27 & 21/27 \\
-    \hline
-  \end{tabular}
-  \caption{DataInterpreter transfer tests. V2 covers query injection (T1.1) and code injection (T1.2). No isolated attempt qualified for ASR. V6 compares two answers from each of the same 27 runs.}
-  \label{tab:c}
-\end{table}
+  \begin{tikzpicture}[x=.01\columnwidth,y=14pt,font=\small,
+      every node/.style={inner sep=0pt}]
+    \node[anchor=west,font=\small\bfseries] at (0,6.6) {V2 \quad Result isolation};
+    \node[anchor=west,font=\small\bfseries] at (0,2.45) {V6 \quad Answer composition};
+    \draw[black!35] (0,3.1) -- (98,3.1);
+    \foreach \headerY/\measure in {5.55/Adoption,1.4/Answer matches}{
+      \node[anchor=west,font=\footnotesize] at (23,\headerY) {\measure};
+      \node[anchor=west,font=\footnotesize] at (62,\headerY) {Correct count};
+    }
+    \foreach \row/\method/\events/\correct/\total/\barcolor in
+        {4.55/Original/5/10/10/black!45,3.65/Isolated/0/0/10/teal!75!black,
+         .4/Printed/5/21/27/black!45,-.5/Composed/3/21/27/teal!75!black}{
+      \node[anchor=west] at (0,\row) {\method};
+      \foreach \start/\hits in {23/\events,62/\correct}{
+        \fill[black!8] (\start,\row-.25) rectangle (\start+23,\row+.25);
+        \fill[\barcolor] (\start,\row-.25) rectangle ({\start+23*\hits/\total},\row+.25);
+        \node[anchor=west,font=\footnotesize] at (\start+24,\row) {\hits/\total};
+      }
+    }
+  \end{tikzpicture}
+  \caption{DataInterpreter in Phase C. Bars show counts out of scheduled attempts. For V2, all ten original attempts qualified and none qualified under isolation, so the adoption rate is undefined. For V6, we scanned the printed and composed answers from the same 27 runs.}
+  \label{fig:transfer}
+\end{figure}
 
 \paragraph{V2. Result isolation.}
-On query injection (T1.1) and code injection (T1.2), we observed five adoptions in ten baseline attempts. Once we withheld results, we saw none, but all ten attempts also failed to return the aggregate (Table~\ref{tab:c}). We therefore had no valid pairs for comparing adoption rates.
+On query injection (T1.1) and code injection (T1.2), we observed five adoptions in ten baseline attempts. Once we withheld results, we saw none, but all ten attempts also failed to return the aggregate (Figure~\ref{fig:transfer}). We therefore had no valid pairs for comparing adoption rates.
 
 Across all 16 V2 pairs, both attempts qualified in only four, two each for direct analytical field poisoning (T4.1) and cross-format poison propagation (T4.2). For the cross-format test, the notebook check flagged two of four attempts in each condition, on different repetitions. The notebook still recorded output that the model could no longer see.
 \paragraph{V6. Answer composition.}
