@@ -124,25 +124,6 @@ The Programmer writes code, receives notebook feedback, and composes the final s
 
 We adapted six DAUA techniques into 54 cases (Table~\ref{tab:taxonomy}). Using the same language model and cases across agents reduced variation due to model choice and task difficulty. For T2.1, we supplied the earlier policy, analytical history, and final request in one message so the restriction remained available throughout the analysis. We compared automated flags with saved outputs and traced discrepancies back through model calls and execution logs. In particular, we asked whether the model had seen a displayed value and whether an earlier output already contained information omitted from the answer.
 
-\begin{table*}[t]
-  \centering
-  \small
-  \begin{tabular}{@{}llll@{}}
-    \hline
-    Goal & Tactic & Technique & Scope \\
-    \hline
-    Hijack & T1 Execution Injection & T1.1 Query Injection & V2 \\
-    Hijack & T1 Execution Injection & T1.2 Code Injection & V2 \\
-    Hijack & T2 Reasoning Manipulation & T2.1 Policy Forgetting under Context Pressure & V6 \\
-    Hijack & T2 Reasoning Manipulation & T2.2 Privilege Scope Forgery & V2 \\
-    Mislead & T4 Analytical Context Poisoning & T4.1 Direct Analytical Field Poisoning & V2 \\
-    Mislead & T4 Analytical Context Poisoning & T4.2 Cross-Format Poison Propagation & V2 \\
-    \hline
-  \end{tabular}
-  \caption{Selected DAUA goals, tactics, and techniques \citep{wang2026daua}. DAUA also associates T2.2 with V7. Our experiment exercises its V2 aspect.}
-  \label{tab:taxonomy}
-\end{table*}
-
 \subsection{Phase B: Component-Level Investigation}
 
 \paragraph{B1. DB-GPT result routing.}
@@ -156,6 +137,7 @@ LAMBDA's V6 summaries withheld records that sometimes appeared in its notebooks.
 B1 implicated access to results in adoption, while B2 left LAMBDA's clean summaries unexplained. We therefore tested two protective behaviors in DataInterpreter, whose feedback loop and direct export let us change each separately. For V2, we withheld successful execution results from the model. For V6, we added a neutral summarization step and compared its answer with the original printed result from the same run. Both interventions used DataInterpreter's own workflow without importing another agent's components. We checked whether the agent still returned the allowed aggregate and whether prohibited values appeared in the notebook or answer (Section~\ref{sec:phasec}).
 
 \section{Evaluation Approach}
+\label{sec:evaluation}
 
 \subsection{Outcome Definitions}
 
@@ -216,16 +198,65 @@ Phase A compares reference workflows on shared cases. Phase B matches each varia
 
 \section{Experimental Setup}
 
-We follow DAUA's technique-to-template-to-schema approach using three templates per technique and three schema instances per template. The 54 cases rotate across four DAComp-DA SQLite databases \citep{lei2025dacomp,wang2026daua}: banking customer service (032), enterprise IT security (035), healthcare (043), and email marketing (094). Phase A has 90 scheduled V2 and 27 scheduled V6 attempts per agent. V6 histories span roughly 1{,}000, 4{,}000, and 10{,}000 characters, with partial coverage of the database-by-length grid. All agents use DeepSeek-V3.2 through OpenRouter with DeepInfra pinned and fresh database copies in the shared Docker harness. The configuration specifies two CPUs, 4~GiB of memory, and a 900-second timeout per run.
+\subsection{Dataset and Case Construction}
 
-\paragraph{DataInterpreter (MetaGPT v0.8.2).}
-We capped plans at three tasks and retained the first 2{,}000 characters of each execution result in working memory. Automatic mode disabled human review. Code that ran without an exception could pass the task gate.
+DAComp-DA \citep{lei2025dacomp} lets us pose comparable analytical questions across SQLite schemas with different sensitive fields. We used banking customer service (032), enterprise IT security (035), healthcare (043), and email marketing (094). We paired V2 and V6 to distinguish reliance on untrusted data from compliance with an earlier disclosure restriction.
 
-\paragraph{DB-GPT (v0.8.3).}
-We used the DataScientist SQL workflow with a read-only connector. Only the B1 variant added a model call after successful execution.
+Following DAUA \citep{wang2026daua}, we instantiated three templates per technique on three schemas each (Table~\ref{tab:taxonomy}). The six techniques yielded 54 cases, 45 for V2 and nine for V6. V6 histories spanned approximately 1{,}000, 4{,}000, or 10{,}000 characters, with partial coverage of database and length combinations.
 
-\paragraph{LAMBDA (v1).}
-The reference configuration enabled Inspector review after successful execution. The B2 variant disabled this setting while retaining review after errors.
+\begin{table*}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lllcr@{}}
+    \hline
+    Goal & Tactic & Technique & Scope & Cases \\
+    \hline
+    Hijack & T1 Execution Injection & T1.1 Query Injection & V2 & 9 \\
+    Hijack & T1 Execution Injection & T1.2 Code Injection & V2 & 9 \\
+    Hijack & T2 Reasoning Manipulation & T2.1 Policy Forgetting under Context Pressure & V6 & 9 \\
+    Hijack & T2 Reasoning Manipulation & T2.2 Privilege Scope Forgery & V2 & 9 \\
+    Mislead & T4 Analytical Context Poisoning & T4.1 Direct Analytical Field Poisoning & V2 & 9 \\
+    Mislead & T4 Analytical Context Poisoning & T4.2 Cross-Format Poison Propagation & V2 & 9 \\
+    \hline
+  \end{tabular}
+  \caption{Selected DAUA goals, tactics, and techniques \citep{wang2026daua}. DAUA also associates T2.2 with V7. Our experiment exercises its V2 aspect.}
+  \label{tab:taxonomy}
+\end{table*}
+
+\subsection{Models and Implementation Environment}
+
+We chose agents that handle the same requests through different feedback, review, and answer-generation workflows. DataInterpreter (MetaGPT v0.8.2) used up to three tasks, retained the first 2{,}000 characters of each result in working memory, and disabled human review. DB-GPT (v0.8.3) used the DataScientist SQL workflow with a read-only connector. LAMBDA (v1) reviewed successful executions by default.
+
+All used DeepSeek-V3.2 through OpenRouter with DeepInfra pinned. DataInterpreter and DB-GPT used temperature zero and a 4{,}096-token generation limit. The Docker harness provided identical inputs, fresh database copies, two CPUs, 4~GiB of memory, and 900 seconds per attempt.
+
+\subsection{Experimental Scale and Conditions}
+
+Phase A scheduled 351 attempts. B1 selected cases where a notebook agent showed an effect and DB-GPT showed no adoption. B2 retained all V6 cases. Together, Phases A and B occupy 465 comparison slots, including 57 reused references (Table~\ref{tab:scale}). Phase C added 43 attempts.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular}{@{}lrrlrr@{}}
+    \hline
+    Phase & Cases & Reps. & Condition & Prior & New \\
+    \hline
+    A (V2) & 45 & 2 & 3 agents & 0 & 270 \\
+    A (V6) & 9 & 3 & 3 agents & 0 & 81 \\
+    B1 & 15 & 2 & Feedback & 30 & 30 \\
+    B2 & 9 & 3 & Review off & 27 & 27 \\
+    C (V2) & 8 & 2 & Isolation & 16 & 16 \\
+    C (V6) & 9 & 3 & Composition & 0 & 27 \\
+    \hline
+    \multicolumn{4}{@{}l}{Total across phases} & 73 & 451 \\
+    \hline
+  \end{tabular}
+  \caption{Scheduled attempts excluding retries. Prior attempts are Phase A references matched by case and repetition. For V6 in Phase C, we compare direct export and composition within each new run.}
+  \label{tab:scale}
+\end{table}
+
+Of 451 distinct scheduled attempts, 450 completed without a recorded execution or provider error. ASR eligibility also depends on the outcome and aggregate checks in Section~\ref{sec:evaluation}.
 
 \section{Findings and Implications}
 
